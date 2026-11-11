@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/logo.png" />
+    
+    <!-- Preconnect to Google Fonts for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SHM Technologies architects enterprise-grade software, AI systems, mobile applications, cybersecurity structures, cloud integrations, and smart CCTV networks." />
+    <meta name="keywords" content="SHM Technologies, Software Development, Web Development, AI, Cybersecurity, Cloud Solutions, CCTV, IT Consulting" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SHM Technologies | Innovating the Future" />
+    <meta property="og:description" content="SHM Technologies architects enterprise-grade software, AI systems, mobile applications, cybersecurity structures, cloud integrations, and smart CCTV networks." />
+    <meta property="og:image" content="./src/assets/logo.png" />
+    <meta property="og:url" content="https://shmtechnologies.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SHM Technologies | Innovating the Future" />
+    <meta name="twitter:description" content="SHM Technologies architects enterprise-grade software, AI systems, mobile applications, cybersecurity structures, cloud integrations, and smart CCTV networks." />
+    <meta name="twitter:image" content="./src/assets/logo.png" />
+    <script>
+      (function() {
+        try {
+          var path = window.location.pathname;
+          var theme = localStorage.getItem('theme');
+          if (path === '/' || !theme || theme === 'light') {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+          } else if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>SHM Technologies | Innovating the Future</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

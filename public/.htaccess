@@ -1,0 +1,33 @@
+# SHM Technologies - Hardened Apache Configuration
+
+# 1. GZIP Compression (Speed Optimization)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml image/x-icon
+</IfModule>
+
+# 2. Browser Caching Rules (Cache-Control Headers)
+<IfModule mod_headers.c>
+    # Static build bundles, images, and fonts are immutable (cached for 1 year)
+    <FilesMatch "\.(js|css|woff2|webp|png|jpg|jpeg|gif|ico|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    
+    # Configuration metadata and entry pages must revalidate instantly to avoid stale layouts
+    <FilesMatch "\.(html|xml|json|txt)$">
+        Header set Cache-Control "public, max-age=0, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# 3. HTML5 History API Routing (React Router Fallback)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Pass all /backend/* requests directly to backend - do NOT rewrite them
+    RewriteRule ^backend/ - [L]
+
+    # If the target file or directory is not physical on disk, route to index.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.html [L]
+</IfModule>

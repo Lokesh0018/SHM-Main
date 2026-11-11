@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="devBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1D36"/>
+      <stop offset="100%" stop-color="#08101E"/>
+    </linearGradient>
+    <linearGradient id="devCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182A46"/>
+      <stop offset="100%" stop-color="#0E1A2D"/>
+    </linearGradient>
+    <linearGradient id="devCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A8E8"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="devGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#00A8E8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="devDrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#devBg)"/>
+  <circle cx="200" cy="100" r="170" fill="url(#devGlow)"/>
+  <circle cx="650" cy="400" r="160" fill="url(#devGlow)"/>
+
+  <!-- Grid -->
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+
+  <!-- Top Badge -->
+  <rect x="40" y="30" width="150" height="28" rx="6" fill="#00A8E8" fill-opacity="0.15" stroke="#00A8E8" stroke-width="1"/>
+  <text x="52" y="49" fill="#00A8E8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">05 // DEVELOPMENT</text>
+
+  <!-- Main IDE & Live Split Screen Canvas -->
+  <g filter="url(#devDrop)" transform="translate(60, 75)">
+    <rect width="680" height="360" rx="14" fill="#0C1726" stroke="#22395C" stroke-width="1.5"/>
+    
+    <!-- Window Bar -->
+    <rect width="680" height="38" rx="14" fill="#14233A"/>
+    <circle cx="20" cy="19" r="4.5" fill="#EF4444" opacity="0.8"/>
+    <circle cx="34" cy="19" r="4.5" fill="#F59E0B" opacity="0.8"/>
+    <circle cx="48" cy="19" r="4.5" fill="#10B981" opacity="0.8"/>
+    <text x="75" y="23" fill="#94A3B8" font-family="sans-serif" font-size="11.5" font-weight="600">EnterpriseApp.tsx — SHM Full-Stack Engineering Workspace</text>
+    <rect x="560" y="8" width="105" height="22" rx="4" fill="#10B981" fill-opacity="0.2"/>
+    <text x="572" y="23" fill="#34D399" font-family="monospace" font-size="9.5" font-weight="bold">BUILD: PASSING</text>
+
+    <!-- Left Half: IDE Editor with clean React Component Code -->
+    <g transform="translate(15, 50)">
+      <rect width="320" height="295" rx="8" fill="#08101C" stroke="#1A2D4A" stroke-width="1"/>
+      
+      <!-- Tab Bar -->
+      <rect width="320" height="28" rx="8" fill="#0F1D30"/>
+      <rect x="10" y="4" width="100" height="20" rx="4" fill="#162B47"/>
+      <text x="20" y="18" fill="#38BDF8" font-family="monospace" font-size="9.5">App.tsx</text>
+      <text x="125" y="18" fill="#64748B" font-family="monospace" font-size="9.5">api.ts</text>
+      <text x="175" y="18" fill="#64748B" font-family="monospace" font-size="9.5">schema.sql</text>
+
+      <!-- Code Lines -->
+      <g transform="translate(15, 45)" font-family="monospace" font-size="10.5">
+        <text x="0" y="0" fill="#64748B">01</text>
+        <text x="25" y="0" fill="#F43F5E">import</text>
+        <text x="70" y="0" fill="#E2E8F0">{</text>
+        <text x="80" y="0" fill="#38BDF8">useState,</text>
+        <text x="145" y="0" fill="#38BDF8">useEffect</text>
+        <text x="210" y="0" fill="#E2E8F0">}</text>
+        <text x="225" y="0" fill="#F43F5E">from</text>
+        <text x="260" y="0" fill="#10B981">'react'</text>
+
+        <text x="0" y="20" fill="#64748B">02</text>
+        <text x="25" y="20" fill="#F43F5E">import</text>
+        <text x="70" y="20" fill="#E2E8F0">{</text>
+        <text x="80" y="20" fill="#FBBF24">fetchRealtimeFeed</text>
+        <text x="200" y="20" fill="#E2E8F0">}</text>
+        <text x="215" y="20" fill="#F43F5E">from</text>
+        <text x="250" y="20" fill="#10B981">'./api'</text>
+
+        <text x="0" y="40" fill="#64748B">03</text>
+
+        <text x="0" y="60" fill="#64748B">04</text>
+        <text x="25" y="60" fill="#F43F5E">export function</text>
+        <text x="125" y="60" fill="#38BDF8">EnterprisePortal</text>
+        <text x="235" y="60" fill="#E2E8F0">() {</text>
+
+        <text x="0" y="80" fill="#64748B">05</text>
+        <text x="35" y="80" fill="#F43F5E">const</text>
+        <text x="75" y="80" fill="#E2E8F0">[data, setData] =</text>
+        <text x="195" y="80" fill="#38BDF8">useState</text>
+        <text x="250" y="80" fill="#E2E8F0">(null);</text>
+
+        <text x="0" y="100" fill="#64748B">06</text>
+        <text x="35" y="100" fill="#F43F5E">const</text>
+        <text x="75" y="100" fill="#E2E8F0">pipeline =</text>
+        <text x="155" y="100" fill="#10B981">"production-ready"</text>
+        <text x="280" y="100" fill="#E2E8F0">;</text>
+
+        <text x="0" y="120" fill="#64748B">07</text>
+
+        <text x="0" y="140" fill="#64748B">08</text>
+        <text x="35" y="140" fill="#F43F5E">return</text>
+        <text x="80" y="140" fill="#E2E8F0">(</text>
+        <text x="90" y="140" fill="#38BDF8">&lt;DashboardView</text>
+        <text x="200" y="140" fill="#FBBF24">status</text>
+        <text x="245" y="140" fill="#E2E8F0">={</text>
+        <text x="255" y="140" fill="#10B981">"active"</text>
+        <text x="305" y="140" fill="#E2E8F0">} /&gt;</text>
+
+        <text x="0" y="160" fill="#64748B">09</text>
+        <text x="25" y="160" fill="#E2E8F0">);</text>
+
+        <text x="0" y="180" fill="#64748B">10</text>
+        <text x="25" y="180" fill="#E2E8F0">}</text>
+      </g>
+
+      <!-- Terminal Output Below -->
+      <g transform="translate(10, 230)">
+        <rect width="300" height="55" rx="4" fill="#040A12" stroke="#13233A"/>
+        <text x="10" y="16" fill="#10B981" font-family="monospace" font-size="9">✓ Vite v6.2.0 ready in 184ms</text>
+        <text x="10" y="32" fill="#38BDF8" font-family="monospace" font-size="9">➜ Local: http://localhost:5173/</text>
+        <text x="10" y="46" fill="#94A3B8" font-family="monospace" font-size="9">➜ WebSocket connected to backend API</text>
+      </g>
+    </g>
+
+    <!-- Right Half: Real Working Rendered Web Application -->
+    <g transform="translate(345, 50)">
+      <rect width="320" height="295" rx="8" fill="#101D30" stroke="#1E3352" stroke-width="1"/>
+      
+      <!-- App Header -->
+      <rect width="320" height="32" rx="8" fill="#152740"/>
+      <rect x="12" y="8" width="16" height="16" rx="3" fill="#00A8E8"/>
+      <text x="35" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">SHM Portal Live Preview</text>
+      <circle cx="295" cy="16" r="4" fill="#10B981"/>
+
+      <!-- Rendered Content -->
+      <g transform="translate(12, 42)">
+        <!-- Top Metrics Cards in Live View -->
+        <rect width="90" height="48" rx="6" fill="#172A45" stroke="#253F63"/>
+        <text x="8" y="16" fill="#94A3B8" font-family="sans-serif" font-size="8">API Calls</text>
+        <text x="8" y="34" fill="#38BDF8" font-family="sans-serif" font-size="12" font-weight="bold">1.2M / mo</text>
+
+        <rect x="100" width="90" height="48" rx="6" fill="#172A45" stroke="#253F63"/>
+        <text x="108" y="16" fill="#94A3B8" font-family="sans-serif" font-size="8">Response</text>
+        <text x="108" y="34" fill="#10B981" font-family="sans-serif" font-size="12" font-weight="bold">14.2 ms</text>
+
+        <rect x="200" width="95" height="48" rx="6" fill="#172A45" stroke="#253F63"/>
+        <text x="208" y="16" fill="#94A3B8" font-family="sans-serif" font-size="8">Build Status</text>
+        <text x="208" y="34" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">Synced</text>
+
+        <!-- Live Application Chart -->
+        <g transform="translate(0, 60)">
+          <rect width="295" height="95" rx="6" fill="#132238" stroke="#1D3352"/>
+          <text x="10" y="18" fill="#FFFFFF" font-family="sans-serif" font-size="9.5" font-weight="600">Real-Time Core Throughput</text>
+          
+          <!-- Chart curve -->
+          <path d="M 15 70 Q 70 30 130 50 T 210 25 T 280 40" fill="none" stroke="#00A8E8" stroke-width="2.5"/>
+          <line x1="15" y1="80" x2="280" y2="80" stroke="#22395C" stroke-width="1"/>
+        </g>
+
+        <!-- Live Form Input Component -->
+        <g transform="translate(0, 168)">
+          <rect width="295" height="68" rx="6" fill="#132238" stroke="#1D3352"/>
+          <text x="10" y="18" fill="#94A3B8" font-family="sans-serif" font-size="9">Interactive Component Form</text>
+          <rect x="10" y="26" width="180" height="28" rx="4" fill="#0C1626" stroke="#203657"/>
+          <text x="18" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="10">admin@shm.co</text>
+          <rect x="200" y="26" width="85" height="28" rx="4" fill="#00A8E8"/>
+          <text x="215" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">Submit</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

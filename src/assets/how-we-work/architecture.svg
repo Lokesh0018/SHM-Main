@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1D36"/>
+      <stop offset="100%" stop-color="#08101E"/>
+    </linearGradient>
+    <linearGradient id="archCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#182A46"/>
+      <stop offset="100%" stop-color="#0E1A2D"/>
+    </linearGradient>
+    <linearGradient id="archGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00A8E8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#00A8E8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="archDrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#archBg)"/>
+  <circle cx="200" cy="100" r="170" fill="url(#archGlow)"/>
+  <circle cx="650" cy="400" r="160" fill="url(#archGlow)"/>
+
+  <!-- Grid -->
+  <g opacity="0.08" stroke="#FFFFFF" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="200" y1="0" x2="200" y2="500"/>
+    <line x1="400" y1="0" x2="400" y2="500"/>
+    <line x1="600" y1="0" x2="600" y2="500"/>
+  </g>
+
+  <!-- Top Badge -->
+  <rect x="40" y="30" width="140" height="28" rx="6" fill="#00A8E8" fill-opacity="0.15" stroke="#00A8E8" stroke-width="1"/>
+  <text x="52" y="49" fill="#00A8E8" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">03 // ARCHITECTURE</text>
+
+  <!-- Main Board Canvas -->
+  <g filter="url(#archDrop)">
+    <rect x="60" y="80" width="680" height="360" rx="16" fill="url(#archCard)" stroke="#22395C" stroke-width="1.5"/>
+    
+    <!-- Window Bar -->
+    <rect x="60" y="80" width="680" height="42" rx="16" fill="#13233D"/>
+    <circle cx="85" cy="101" r="5" fill="#EF4444" opacity="0.8"/>
+    <circle cx="102" cy="101" r="5" fill="#F59E0B" opacity="0.8"/>
+    <circle cx="119" cy="101" r="5" fill="#10B981" opacity="0.8"/>
+    <text x="145" y="105" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Enterprise System Topology &amp; Multi-Tier Architecture</text>
+    <rect x="610" y="90" width="110" height="22" rx="4" fill="#00A8E8" fill-opacity="0.2"/>
+    <text x="620" y="105" fill="#38BDF8" font-family="monospace" font-size="10" font-weight="700">SCALABLE TIER</text>
+  </g>
+
+  <!-- 4-Tier Architecture Diagram: Client Layer -> API Layer -> Business Logic -> Storage & DB -->
+  <g transform="translate(90, 140)">
+    
+    <!-- Layer 1: Client Application Tier -->
+    <g transform="translate(0, 0)">
+      <rect width="135" height="260" rx="10" fill="#0D1829" stroke="#1D304A" stroke-width="1"/>
+      <rect x="12" y="12" width="110" height="24" rx="4" fill="#00A8E8" fill-opacity="0.2"/>
+      <text x="20" y="28" fill="#38BDF8" font-family="monospace" font-size="9" font-weight="bold">CLIENT LAYER</text>
+
+      <rect x="12" y="50" width="110" height="55" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="20" y="70" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">React 19 Web</text>
+      <text x="20" y="86" fill="#94A3B8" font-family="sans-serif" font-size="9">Vite SPA / SSR</text>
+      <text x="20" y="98" fill="#38BDF8" font-family="monospace" font-size="8">Tailwind / Framer</text>
+
+      <rect x="12" y="115" width="110" height="55" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="20" y="135" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Mobile Client</text>
+      <text x="20" y="151" fill="#94A3B8" font-family="sans-serif" font-size="9">Responsive PWA</text>
+      <text x="20" y="163" fill="#38BDF8" font-family="monospace" font-size="8">iOS / Android</text>
+
+      <rect x="12" y="180" width="110" height="65" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="20" y="200" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Admin Portal</text>
+      <text x="20" y="216" fill="#94A3B8" font-family="sans-serif" font-size="9">Role Controls</text>
+      <text x="20" y="232" fill="#10B981" font-family="monospace" font-size="8">Auth Guarded</text>
+    </g>
+
+    <!-- Connectors L1 -> L2 -->
+    <path d="M 140 80 L 175 80 M 140 145 L 175 145 M 140 215 L 175 215" stroke="#00A8E8" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+    <!-- Layer 2: API Gateway & Security Gateway -->
+    <g transform="translate(180, 0)">
+      <rect width="135" height="260" rx="10" fill="#0D1829" stroke="#1D304A" stroke-width="1"/>
+      <rect x="12" y="12" width="110" height="24" rx="4" fill="#F59E0B" fill-opacity="0.2"/>
+      <text x="18" y="28" fill="#FBBF24" font-family="monospace" font-size="9" font-weight="bold">API GATEWAY</text>
+
+      <rect x="12" y="50" width="110" height="95" rx="6" fill="#16273F" stroke="#243C5E"/>
+      <text x="20" y="70" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">FastAPI / REST</text>
+      <text x="20" y="86" fill="#94A3B8" font-family="sans-serif" font-size="9">Rate Limiting</text>
+      <text x="20" y="100" fill="#94A3B8" font-family="sans-serif" font-size="9">JWT Verification</text>
+      <text x="20" y="116" fill="#94A3B8" font-family="sans-serif" font-size="9">CORS Headers</text>
+      <text x="20" y="132" fill="#FBBF24" font-family="monospace" font-size="8">SSL TLS 1.3</text>
+
+      <rect x="12" y="155" width="110" height="90" rx="6" fill="#16273F" stroke="#243C5E"/>
+      <text x="20" y="175" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">WebSocket Hub</text>
+      <text x="20" y="191" fill="#94A3B8" font-family="sans-serif" font-size="9">Live Push Events</text>
+      <text x="20" y="207" fill="#94A3B8" font-family="sans-serif" font-size="9">Pub/Sub Channel</text>
+      <text x="20" y="230" fill="#34D399" font-family="monospace" font-size="8">&lt; 15ms Latency</text>
+    </g>
+
+    <!-- Connectors L2 -> L3 -->
+    <path d="M 320 100 L 355 100 M 320 200 L 355 200" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+    <!-- Layer 3: Microservices & Logic -->
+    <g transform="translate(360, 0)">
+      <rect width="130" height="260" rx="10" fill="#0D1829" stroke="#1D304A" stroke-width="1"/>
+      <rect x="10" y="12" width="110" height="24" rx="4" fill="#10B981" fill-opacity="0.2"/>
+      <text x="16" y="28" fill="#34D399" font-family="monospace" font-size="9" font-weight="bold">SERVICE CORE</text>
+
+      <rect x="10" y="50" width="110" height="55" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="18" y="70" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="700">Workflow Engine</text>
+      <text x="18" y="86" fill="#94A3B8" font-family="sans-serif" font-size="9">Async Task Queue</text>
+      <text x="18" y="98" fill="#34D399" font-family="monospace" font-size="8">Python / PHP</text>
+
+      <rect x="10" y="115" width="110" height="55" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="18" y="135" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="700">Analytics Worker</text>
+      <text x="18" y="151" fill="#94A3B8" font-family="sans-serif" font-size="9">Batch Processing</text>
+      <text x="18" y="163" fill="#34D399" font-family="monospace" font-size="8">Worker Pool</text>
+
+      <rect x="10" y="180" width="110" height="65" rx="6" fill="#14233A" stroke="#22395C"/>
+      <text x="18" y="200" fill="#FFFFFF" font-family="sans-serif" font-size="10.5" font-weight="700">AI Pipelines</text>
+      <text x="18" y="216" fill="#94A3B8" font-family="sans-serif" font-size="9">Embeddings &amp; LLM</text>
+      <text x="18" y="232" fill="#38BDF8" font-family="monospace" font-size="8">Vector Index</text>
+    </g>
+
+    <!-- Connectors L3 -> L4 -->
+    <path d="M 495 80 L 525 80 M 495 145 L 525 145 M 495 215 L 525 215" stroke="#10B981" stroke-width="1.5" stroke-dasharray="3,3" fill="none"/>
+
+    <!-- Layer 4: Storage & Distributed Databases -->
+    <g transform="translate(530, 0)">
+      <rect width="90" height="260" rx="10" fill="#0D1829" stroke="#1D304A" stroke-width="1"/>
+      <rect x="8" y="12" width="74" height="24" rx="4" fill="#38BDF8" fill-opacity="0.2"/>
+      <text x="14" y="28" fill="#7DD3FC" font-family="monospace" font-size="8.5" font-weight="bold">DATABASE</text>
+
+      <!-- DB 1 -->
+      <g transform="translate(10, 50)">
+        <path d="M 0 10 C 0 4 70 4 70 10 L 70 45 C 70 50 0 50 0 45 Z" fill="#192A44" stroke="#253D60"/>
+        <ellipse cx="35" cy="10" rx="35" ry="6" fill="#253E63" stroke="#38BDF8" stroke-width="1"/>
+        <text x="12" y="32" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Postgres</text>
+        <text x="14" y="44" fill="#94A3B8" font-family="sans-serif" font-size="8">Relational</text>
+      </g>
+
+      <!-- DB 2 -->
+      <g transform="translate(10, 115)">
+        <path d="M 0 10 C 0 4 70 4 70 10 L 70 45 C 70 50 0 50 0 45 Z" fill="#192A44" stroke="#253D60"/>
+        <ellipse cx="35" cy="10" rx="35" ry="6" fill="#253E63" stroke="#F59E0B" stroke-width="1"/>
+        <text x="16" y="32" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Redis</text>
+        <text x="14" y="44" fill="#94A3B8" font-family="sans-serif" font-size="8">In-Memory</text>
+      </g>
+
+      <!-- DB 3 -->
+      <g transform="translate(10, 180)">
+        <path d="M 0 10 C 0 4 70 4 70 10 L 70 55 C 70 60 0 60 0 55 Z" fill="#192A44" stroke="#253D60"/>
+        <ellipse cx="35" cy="10" rx="35" ry="6" fill="#253E63" stroke="#10B981" stroke-width="1"/>
+        <text x="14" y="32" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">S3 Cloud</text>
+        <text x="12" y="44" fill="#94A3B8" font-family="sans-serif" font-size="8">Object Files</text>
+      </g>
+    </g>
+
+  </g>
+</svg>
