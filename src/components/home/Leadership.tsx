@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, X, CheckCircle2 } from 'lucide-react';
+import { Sparkles, X, CheckCircle2, Globe } from 'lucide-react';
 
 function LinkedInIcon({ size = 16, className = '' }: { size?: number; className?: string }) {
   return (
@@ -31,6 +31,7 @@ export interface LeaderMember {
   fallbackImage: string;
   bio: string;
   linkedin: string;
+  portfolio?: string;
   highlights: string[];
 }
 
@@ -43,7 +44,8 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/coo.jpg',
     fallbackImage: '/images/team/leader_coo.jpg',
     bio: 'Rajmohan leads enterprise execution, corporate governance, technical strategy, and client delivery across global operations at SHM Technologies.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/desilla-rajmohan-67b6623a3/',
+    portfolio: 'https://rajmohandr.in/',
     highlights: ['Corporate Strategy', 'Enterprise Governance', 'Operations Delivery']
   },
   {
@@ -76,7 +78,7 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/sumithra.jpg',
     fallbackImage: '/images/team/sumithra.jpg',
     bio: 'Cybersecurity trainer and technical mentor specializing in network defense architectures, vulnerability assessment, ethical hacking concepts, and student training programs.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/sumithra-vadisala-b11baa3ba/',
     highlights: ['Cybersecurity Training', 'Network Defense', 'Threat Assessment']
   },
   {
@@ -87,7 +89,7 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/meghana.jpg',
     fallbackImage: '/images/team/meghana.jpg',
     bio: 'Data Analyst and Trainee specializing in exploratory data analysis, business intelligence dashboards, pattern modeling, and actionable data-driven reporting.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/seeram-meghana/',
     highlights: ['Data Analytics', 'Business Intelligence', 'Data Modeling']
   },
   {
@@ -120,7 +122,7 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/hariprasad.jpg',
     fallbackImage: '/images/team/hariprasad.jpg',
     bio: 'AI Engineer specializing in artificial intelligence models, machine learning algorithms, deep learning pipelines, and predictive enterprise intelligence systems.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/l-hariprasad-25765a414',
     highlights: ['Artificial Intelligence', 'Machine Learning', 'Deep Learning Pipelines']
   },
   {
@@ -131,13 +133,64 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/siva-sundar.jpg',
     fallbackImage: '/images/team/siva-sundar.jpg',
     bio: 'Creative visual designer and video editor specializing in brand identity systems, digital UI assets, motion graphics, and corporate promotional media production.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/sivasundarsrisailapu',
     highlights: ['Graphic Design', 'Video Editing', 'Motion Graphics']
   }
 ];
 
 export function Leadership() {
   const [selectedLeader, setSelectedLeader] = useState<LeaderMember | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef({ isDragging: false, startX: 0, scrollOffset: 0, currentOffset: 0, wasDragged: false, durationMs: 48000 });
+
+  const onMouseMove = useRef((e: MouseEvent) => {
+    if (!dragState.current.isDragging || !trackRef.current) return;
+    const dx = e.clientX - dragState.current.startX;
+    if (Math.abs(dx) > 3) dragState.current.wasDragged = true;
+    const track = trackRef.current;
+    const halfWidth = track.scrollWidth / 2;
+    let offset = dragState.current.scrollOffset + dx;
+    if (halfWidth > 0) {
+      offset = ((offset % halfWidth) - halfWidth) % halfWidth;
+    }
+    dragState.current.currentOffset = offset;
+    track.style.transform = `translate3d(${offset}px, 0, 0)`;
+  });
+
+  const onMouseUp = useRef(() => {
+    if (!dragState.current.isDragging || !trackRef.current) return;
+    dragState.current.isDragging = false;
+    const track = trackRef.current;
+    const halfWidth = track.scrollWidth / 2;
+    const offset = dragState.current.currentOffset;
+    const p = halfWidth > 0 ? Math.min(Math.max(-offset / halfWidth, 0), 1) : 0;
+    track.style.cursor = '';
+    track.style.transform = '';
+    track.style.animation = '';
+    track.style.animationDelay = `${-p * dragState.current.durationMs}ms`;
+    document.removeEventListener('mousemove', onMouseMove.current);
+    document.removeEventListener('mouseup', onMouseUp.current);
+  });
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('a')) return;
+    const track = trackRef.current;
+    if (!track) return;
+    e.preventDefault();
+    const matrix = new DOMMatrix(getComputedStyle(track).transform);
+    const durSec = parseFloat(getComputedStyle(track).animationDuration) || 48;
+    dragState.current.isDragging = true;
+    dragState.current.wasDragged = false;
+    dragState.current.startX = e.clientX;
+    dragState.current.scrollOffset = matrix.m41;
+    dragState.current.currentOffset = matrix.m41;
+    dragState.current.durationMs = durSec * 1000;
+    track.style.animation = 'none';
+    track.style.transform = `translate3d(${matrix.m41}px, 0, 0)`;
+    track.style.cursor = 'grabbing';
+    document.addEventListener('mousemove', onMouseMove.current);
+    document.addEventListener('mouseup', onMouseUp.current);
+  };
 
   return (
     <section
@@ -156,6 +209,11 @@ export function Leadership() {
           width: max-content;
           will-change: transform;
           animation: teamMarqueeScroll 48s linear infinite;
+        }
+
+        .team-marquee-track {
+          user-select: none;
+          -webkit-user-select: none;
         }
 
         .team-marquee-container:hover .team-marquee-track {
@@ -200,24 +258,18 @@ export function Leadership() {
 
       </div>
 
-      {/* CONTINUOUS SINGLE-LINE AUTO-SCROLLING TEAM MARQUEE */}
-      <div className="relative w-full overflow-hidden team-marquee-container py-3">
-        {/* Subtle Edge Gradient Masks for Smooth Fade In/Out */}
-        <div
-          className="absolute top-0 bottom-0 left-0 w-16 sm:w-28 md:w-44 bg-gradient-to-r from-[#F8FAFC] to-transparent z-20 pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute top-0 bottom-0 right-0 w-16 sm:w-28 md:w-44 bg-gradient-to-l from-[#F8FAFC] to-transparent z-20 pointer-events-none"
-          aria-hidden="true"
-        />
-
+      {/* CONTINUOUS SINGLE-LINE AUTO-SCROLLING TEAM MARQUEE — full bleed */}
+      <div className="relative overflow-hidden team-marquee-container py-3" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}>
         {/* Marquee Track with Duplicate Team Member Set for Seamless Infinite Loop */}
-        <div className="team-marquee-track items-stretch gap-6 sm:gap-7 py-3 px-4">
+        <div
+          ref={trackRef}
+          onMouseDown={handleMouseDown}
+          className="team-marquee-track items-stretch gap-6 sm:gap-7 py-3 cursor-grab"
+        >
           {[...LEADERSHIP_TEAM, ...LEADERSHIP_TEAM].map((member, index) => (
             <div
               key={`${member.id}-${index}`}
-              onClick={() => setSelectedLeader(member)}
+              onClick={() => { if (!dragState.current.wasDragged) setSelectedLeader(member); }}
               className="group shrink-0 w-[270px] sm:w-[290px] md:w-[305px] cursor-pointer relative overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-[#00A8E8] transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 select-none"
             >
               {/* Top Cyan Accent Sweep Line */}
@@ -241,17 +293,31 @@ export function Leadership() {
                 {/* Subtle Contrast Top Gradient for LinkedIn Icon */}
                 <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none" />
 
-                {/* LinkedIn Icon Badge */}
-                <a
-                  href={member.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/20 hover:bg-[#00A8E8]"
-                  title={`Connect with ${member.name} on LinkedIn`}
-                >
-                  <LinkedInIcon size={14} />
-                </a>
+                {/* Social Icon Badges */}
+                <div className="absolute top-3 right-3 z-10 flex flex-col gap-2">
+                  <a
+                    href={member.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/20 hover:bg-[#00A8E8]"
+                    title={`Connect with ${member.name} on LinkedIn`}
+                  >
+                    <LinkedInIcon size={14} />
+                  </a>
+                  {member.portfolio && (
+                    <a
+                      href={member.portfolio}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/20 hover:bg-[#00A8E8]"
+                      title={`Visit ${member.name}'s portfolio`}
+                    >
+                      <Globe size={14} />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Member Info Footer */}
@@ -316,14 +382,26 @@ export function Leadership() {
               </div>
 
               <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <a
-                  href={selectedLeader.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0B2545] hover:text-[#00A8E8] transition-colors"
-                >
-                  <LinkedInIcon size={16} /> View LinkedIn Profile
-                </a>
+                <div className="flex items-center gap-4">
+                  <a
+                    href={selectedLeader.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0B2545] hover:text-[#00A8E8] transition-colors"
+                  >
+                    <LinkedInIcon size={16} /> LinkedIn
+                  </a>
+                  {selectedLeader.portfolio && (
+                    <a
+                      href={selectedLeader.portfolio}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-extrabold text-[#0B2545] hover:text-[#00A8E8] transition-colors"
+                    >
+                      <Globe size={16} /> Portfolio
+                    </a>
+                  )}
+                </div>
                 <button
                   onClick={() => setSelectedLeader(null)}
                   className="px-4 py-2 bg-[#0B2545] text-white font-bold text-xs rounded-lg hover:bg-[#00A8E8] transition-colors"
