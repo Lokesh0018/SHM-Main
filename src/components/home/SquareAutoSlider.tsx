@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
@@ -9,8 +9,21 @@ import {
 export function SquareAutoSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const navigate = useNavigate();
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const slides = [
     {
@@ -59,18 +72,16 @@ export function SquareAutoSlider() {
     }
   ];
 
-  // Auto slide timer
   useEffect(() => {
-    if (isPaused) return;
-
+    if (isPaused || !isVisible) {
+      if (timerRef.current) { clearInterval(timerRef.current); timerRef.current = null; }
+      return;
+    }
     timerRef.current = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % slides.length);
     }, 3500);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [isPaused, slides.length]);
+    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+  }, [isPaused, isVisible, slides.length]);
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % slides.length);
@@ -83,7 +94,8 @@ export function SquareAutoSlider() {
   const activeSlide = slides[currentIndex];
 
   return (
-    <div 
+    <div
+      ref={containerRef}
       className="relative w-full max-w-[320px] sm:max-w-[340px] aspect-square rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col justify-between p-5 group/box cursor-pointer"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
