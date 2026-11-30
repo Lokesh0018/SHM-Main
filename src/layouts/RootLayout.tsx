@@ -7,7 +7,6 @@ import { Navbar } from '../components/common/Navbar';
 import { Footer } from '../components/common/Footer';
 import { Loader } from '../components/common/Loader';
 import { WhatsAppWidget } from '../components/common/WhatsAppWidget';
-import { CursorSpotlight } from '../components/ui/CursorSpotlight';
 
 /**
  * RootLayout defines the master template.
@@ -68,9 +67,6 @@ export function RootLayout() {
             transition={{ duration: 0.2, ease: "easeOut" }}
             className="flex flex-col min-h-screen w-full relative z-10"
           >
-            {/* Desktop Cursor Ambient Spotlight */}
-            <CursorSpotlight />
-
             {/* Navigation Header */}
             <Navbar />
 

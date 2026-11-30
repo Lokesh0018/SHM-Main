@@ -56,6 +56,9 @@ export function EarthCanvas() {
           <pointLight position={[-150, -100, -100]} intensity={2.0} color="#00A8E8" />
           <directionalLight position={[0, 100, 50]} intensity={1.8} color="#0B2545" />
 
+          {/* Depth cue: the mesh's back hemisphere fades into the page background (#F8FAFC, home is always light) */}
+          <fog attach="fog" args={['#F8FAFC', 260, 420]} />
+
           {/* The interactive globe */}
           <ParticleGlobe />
         </Canvas>

@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom'
 import { RootLayout } from '../layouts/RootLayout';
 import { lazy } from 'react';
 import { Home } from '../pages/Home';
+import { ErrorPage } from '../pages/ErrorPage';
 
 // Lazy loaded secondary public pages
 const AboutPage = lazy(() => import('../pages/AboutPage').then(m => ({ default: m.AboutPage })));
@@ -41,6 +42,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,

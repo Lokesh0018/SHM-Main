@@ -1,15 +1,31 @@
 import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
-import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock, Activity, Zap } from 'lucide-react';
+import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
+
+const CAPABILITIES = [
+  { icon: Cpu, label: 'Digital Solutions' },
+  { icon: Lock, label: 'Cyber Security' },
+  { icon: Sparkles, label: 'AI Systems' },
+  { icon: Globe, label: 'Cloud Engineering' }
+] as const;
+
+/** Calm ease-out used for every entrance so the hero moves as one system. */
+const EASE_OUT_QUINT = [0.22, 1, 0.36, 1] as const;
+
+// Tiny event bridge to the lazily loaded globe (keeps three.js out of the main bundle)
+const HERO_RIPPLE_EVENT = 'hero-sphere-ripple';
+const rippleFrom = (x: number, y: number) => () =>
+  window.dispatchEvent(new CustomEvent(HERO_RIPPLE_EVENT, { detail: { x, y, z: 0.55 } }));
 
 const EarthCanvas = lazy(() => import('../3d/EarthCanvas').then(m => ({ default: m.EarthCanvas })));
 
 const HERO_STATES = [
   {
     id: 'business',
+    label: 'For Businesses',
     titleLine1: 'Enterprise Software &',
     titleLine2: 'AI Solutions',
     desc: 'SHM Technologies engineers secure, scalable software solutions for modern businesses, from enterprise platforms and AI systems to cloud applications built for long-term growth.',
@@ -17,6 +33,7 @@ const HERO_STATES = [
   },
   {
     id: 'internship',
+    label: 'For Students',
     titleLine1: 'Build Your Future With',
     titleLine2: 'SHM Technologies',
     desc: 'Build real-world technology experience with SHM Technologies through hands-on internships, practical projects, and opportunities to learn from industry-focused development teams.',
@@ -42,12 +59,70 @@ function SynchronizedHeroNarrative({
   const [activeLine, setActiveLine] = useState<1 | 2 | null>(1);
   const [showCursor, setShowCursor] = useState(true);
   const [showBody, setShowBody] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const isPaused = isHovered || hasFocus;
+  const reduceMotion = useReducedMotion();
 
-  const isPausedRef = useRef(false);
-  useEffect(() => {
-    isPausedRef.current = isPaused;
-  }, [isPaused]);
+  // Live copies of the typed text so the eraser can start from whatever is on screen.
+  const typedRef = useRef({ line1: '', line2: '' });
+  typedRef.current = { line1: typedLine1, line2: typedLine2 };
+  // Lets a switch stop an in-progress typing run.
+  const cancelTypingRef = useRef<() => void>(() => {});
+  const isFirstRunRef = useRef(true);
+
+  // Switching: body fades out -> headline erases backwards (line 2, then line 1) -> new state types in.
+  const switchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+  }, []);
+  const goTo = useCallback((next: number) => {
+    if (next === stateIndex) return;
+    if (switchTimerRef.current) clearTimeout(switchTimerRef.current);
+    cancelTypingRef.current();
+    setShowBody(false);
+
+    if (reduceMotion) {
+      setStateIndex(next);
+      return;
+    }
+
+    let line1 = typedRef.current.line1;
+    let line2 = typedRef.current.line2;
+    const ERASE_MS = 14;
+
+    const eraseLine1 = () => {
+      if (line1.length > 0) {
+        line1 = line1.slice(0, -1);
+        setTypedLine1(line1);
+        switchTimerRef.current = setTimeout(eraseLine1, ERASE_MS);
+      } else {
+        switchTimerRef.current = setTimeout(() => setStateIndex(next), 90);
+      }
+    };
+    const eraseLine2 = () => {
+      if (line2.length > 0) {
+        line2 = line2.slice(0, -1);
+        setTypedLine2(line2);
+        switchTimerRef.current = setTimeout(eraseLine2, ERASE_MS);
+      } else {
+        setActiveLine(1);
+        switchTimerRef.current = setTimeout(eraseLine1, 60);
+      }
+    };
+
+    // Let the description/CTAs fade first, then bring the caret back and erase
+    switchTimerRef.current = setTimeout(() => {
+      setShowCursor(true);
+      if (line2.length > 0) {
+        setActiveLine(2);
+        eraseLine2();
+      } else {
+        setActiveLine(1);
+        eraseLine1();
+      }
+    }, 240);
+  }, [stateIndex, reduceMotion]);
 
   useEffect(() => {
     // Accessibility: Respect prefers-reduced-motion
@@ -64,6 +139,12 @@ function SynchronizedHeroNarrative({
     let charIndex1 = 0;
     let charIndex2 = 0;
     let timer: ReturnType<typeof setTimeout>;
+    cancelTypingRef.current = () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+    // Natural rhythm: small random variance per keystroke
+    const keyDelay = () => 26 + Math.random() * 18;
 
     const currentState = HERO_STATES[stateIndex];
 
@@ -79,12 +160,12 @@ function SynchronizedHeroNarrative({
       if (charIndex1 < currentState.titleLine1.length) {
         charIndex1++;
         setTypedLine1(currentState.titleLine1.slice(0, charIndex1));
-        timer = setTimeout(typeLine1, 48);
+        timer = setTimeout(typeLine1, keyDelay());
       } else {
         // Line 1 finished -> short natural pause -> switch to Line 2
         if (isMounted) {
           setActiveLine(2);
-          timer = setTimeout(typeLine2, 150);
+          timer = setTimeout(typeLine2, 120);
         }
       }
     };
@@ -94,7 +175,7 @@ function SynchronizedHeroNarrative({
       if (charIndex2 < currentState.titleLine2.length) {
         charIndex2++;
         setTypedLine2(currentState.titleLine2.slice(0, charIndex2));
-        timer = setTimeout(typeLine2, 48);
+        timer = setTimeout(typeLine2, keyDelay());
       } else {
         // Line 2 finished -> title complete
         if (isMounted) {
@@ -105,36 +186,16 @@ function SynchronizedHeroNarrative({
               setShowCursor(false);
               // Reveal matching description and CTA buttons
               setShowBody(true);
-              scheduleNextTransition();
             }
           }, 240);
         }
       }
     };
 
-    const scheduleNextTransition = () => {
-      const waitAndTransition = () => {
-        if (!isMounted) return;
-        if (isPausedRef.current) {
-          // If hovered, check again in 500ms
-          timer = setTimeout(waitAndTransition, 500);
-          return;
-        }
 
-        // Fade out body before resetting title
-        setShowBody(false);
-        timer = setTimeout(() => {
-          if (isMounted) {
-            setStateIndex(prev => (prev === 0 ? 1 : 0));
-          }
-        }, 320);
-      };
-
-      timer = setTimeout(waitAndTransition, 4800);
-    };
-
-    // Initial delay before typing starts
-    timer = setTimeout(typeLine1, 200);
+    // First load waits for the entrance; later switches start right after the erase
+    timer = setTimeout(typeLine1, isFirstRunRef.current ? 350 : 120);
+    isFirstRunRef.current = false;
 
     return () => {
       isMounted = false;
@@ -147,33 +208,37 @@ function SynchronizedHeroNarrative({
   return (
     <div
       className="flex flex-col select-text"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHasFocus(false);
+      }}
     >
       {/* ========================================================================= */}
       {/* 1. SYNCHRONIZED TYPEWRITER HEADING                                        */}
       {/* ========================================================================= */}
       <div className="relative mb-6">
         {/* Invisible Ghost Heading: Reserves max bounding box for 0 layout shift */}
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] text-transparent select-none pointer-events-none invisible"
+        <div
+          className="font-space-grotesk text-[2.5rem] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.05] text-transparent select-none pointer-events-none invisible"
           aria-hidden="true"
         >
           <span>Enterprise Software &</span>
           <br />
           <span className="inline-block mt-1">Next-Gen AI Solutions</span>
-        </h1>
+        </div>
 
         {/* Active Typewriter Layer */}
         <h1
-          className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.12] text-[#0B2545] dark:text-white absolute inset-0 z-10 text-left pointer-events-none"
+          className="font-space-grotesk text-[2.5rem] sm:text-5xl md:text-6xl xl:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.05] text-text-primary absolute inset-0 z-10 text-left pointer-events-none"
           aria-label={`${currentState.titleLine1} ${currentState.titleLine2}`}
         >
           {/* Line 1 */}
           <span>{typedLine1}</span>
           {showCursor && activeLine === 1 && (
             <span
-              className="inline-block w-[3px] sm:w-[4px] h-[0.82em] bg-[#00A8E8] ml-1.5 align-baseline animate-pulse shadow-[0_0_8px_rgba(0,168,232,0.7)]"
+              className="inline-block w-[3px] h-[0.8em] rounded-full bg-accent-cyan ml-1.5 align-baseline animate-caret"
               aria-hidden="true"
             />
           )}
@@ -182,12 +247,12 @@ function SynchronizedHeroNarrative({
           {(activeLine === 2 || activeLine === null || typedLine2.length > 0) && (
             <>
               <br />
-              <span className="inline-block mt-1 text-gradient-cyan-blue font-extrabold">
+              <span className={`inline-block mt-1 pb-1 hero-gradient-text ${!showCursor && !reduceMotion ? 'hero-sheen' : ''}`}>
                 {typedLine2}
               </span>
               {showCursor && activeLine === 2 && (
                 <span
-                  className="inline-block w-[3px] sm:w-[4px] h-[0.82em] bg-[#00A8E8] ml-1.5 align-baseline animate-pulse shadow-[0_0_8px_rgba(0,168,232,0.7)]"
+                  className="inline-block w-[3px] h-[0.8em] rounded-full bg-accent-cyan ml-1.5 align-baseline animate-caret"
                   aria-hidden="true"
                 />
               )}
@@ -199,53 +264,66 @@ function SynchronizedHeroNarrative({
       {/* ========================================================================= */}
       {/* 2. STATIC DOMAIN PILLS                                                    */}
       {/* ========================================================================= */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs font-semibold text-slate-600 dark:text-slate-300 mb-6">
-        <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[#0B2545] dark:text-slate-200 shadow-xs">
-          <Cpu size={12} className="text-[#00A8E8]" /> Digital Solutions
-        </span>
-        <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[#0B2545] dark:text-slate-200 shadow-xs">
-          <Lock size={12} className="text-[#00A8E8]" /> Cyber Security
-        </span>
-        <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[#0B2545] dark:text-slate-200 shadow-xs">
-          <Sparkles size={12} className="text-[#00A8E8]" /> AI Systems
-        </span>
-        <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-[#0B2545] dark:text-slate-200 shadow-xs">
-          <Globe size={12} className="text-[#00A8E8]" /> Cloud Engineering
-        </span>
-      </div>
+      <ul className="flex flex-wrap items-center gap-2 text-xs font-medium mb-7" aria-label="Core capabilities">
+        {CAPABILITIES.map(({ icon: Icon, label }, i) => (
+          <motion.li
+            key={label}
+            initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 + i * 0.05, ease: EASE_OUT_QUINT }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/70 backdrop-blur-sm border border-border text-text-secondary"
+          >
+            <Icon size={12} className="text-accent-cyan" aria-hidden="true" /> {label}
+          </motion.li>
+        ))}
+      </ul>
 
       {/* ========================================================================= */}
       {/* 3. SYNCHRONIZED DESCRIPTION & CTA BUTTONS                                 */}
       {/* ========================================================================= */}
-      <div className="relative w-full max-w-xl min-h-[160px] sm:min-h-[148px] md:min-h-[140px] flex flex-col justify-start">
-        <AnimatePresence mode="wait">
-          {showBody && (
+      {/* Both variants share one grid cell, so the block is always as tall as the
+          longer description: nothing below it moves when the text changes. Only
+          opacity animates (no layout, no movement), and the inactive variant is inert. */}
+      <div className="grid w-full max-w-xl">
+        {HERO_STATES.map((st) => {
+          const isActive = st.id === currentState.id;
+          const visible = isActive && showBody;
+          return (
             <motion.div
-              key={currentState.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full flex flex-col"
+              key={st.id}
+              className={`[grid-area:1/1] w-full flex flex-col ${visible ? '' : 'pointer-events-none'}`}
+              aria-hidden={!isActive}
+              inert={!isActive}
+              initial={false}
+              animate={
+                visible
+                  ? { opacity: 1, transition: { duration: 0.6, ease: EASE_OUT_QUINT } }
+                  : { opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }
+              }
             >
               {/* Description */}
-              <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 mb-8 max-w-xl font-medium leading-relaxed min-h-[4.5rem] sm:min-h-[3.6rem]">
-                {currentState.desc}
+              {/* grow: buttons sit at the bottom of the shared cell, so they keep the same position in both variants */}
+              <p className="grow text-base sm:text-lg text-text-secondary mb-8 max-w-[34rem] leading-relaxed">
+                {st.desc}
               </p>
 
               {/* State CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 min-h-[48px]">
-                {currentState.type === 'business' ? (
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+                {st.type === 'business' ? (
                   <>
                     <Magnet strength={12}>
                       <Button
                         variant="accent"
                         size="lg"
                         onClick={() => handleScrollTo('contact')}
-                        className="group gap-2 text-xs font-bold shadow-md hover:shadow-xl transition-all duration-300 relative overflow-hidden cursor-pointer"
+                        className="group gap-2 shadow-glow-cyan hover:shadow-xl relative overflow-hidden"
                       >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[320%]"
+                        />
                         <span>Request Proposal</span>
-                        <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                        <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
                       </Button>
                     </Magnet>
 
@@ -254,7 +332,7 @@ function SynchronizedHeroNarrative({
                         variant="secondary"
                         size="lg"
                         onClick={() => handleScrollTo('contact')}
-                        className="text-xs font-bold shadow-xs hover:shadow-md transition-all duration-300 cursor-pointer"
+                        className="dark:bg-white/5 dark:hover:bg-white/10 dark:text-white dark:border-white/20 dark:hover:border-white/40"
                       >
                         Book Consultation
                       </Button>
@@ -266,24 +344,80 @@ function SynchronizedHeroNarrative({
                       variant="primary"
                       size="lg"
                       onClick={() => navigate('/internship')}
-                      className="group gap-2 text-xs font-bold shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer"
+                      className="group gap-2 shadow-glow-cyan hover:shadow-xl dark:bg-accent-cyan dark:border-accent-cyan dark:text-[#040914]"
                     >
-                      <GraduationCap size={16} className="text-[#00A8E8] transition-transform duration-300 group-hover:rotate-12" />
+                      <GraduationCap size={16} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:-rotate-6" />
                       <span>Apply for Internship</span>
-                      <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                      <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
                     </Button>
                   </Magnet>
                 )}
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
+          );
+        })}
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 4. AUDIENCE SWITCHER: visible control + time-to-next indicator           */}
+      {/* ========================================================================= */}
+      <div className="mt-6 flex items-center gap-6" role="group" aria-label="Choose who this is for">
+        {HERO_STATES.map((st, i) => {
+          const active = i === stateIndex;
+          const runTimer = active && showBody && !reduceMotion;
+          return (
+            <button
+              key={st.id}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-pressed={active}
+              className="group min-h-11 py-2 text-left cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/60 focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+            >
+              <span
+                className={`block font-space-grotesk text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
+                  active ? 'text-text-primary' : 'text-text-muted group-hover:text-text-secondary'
+                }`}
+              >
+                {st.label}
+              </span>
+              <span className="mt-2 block h-[2px] w-24 sm:w-28 overflow-hidden rounded-full bg-border" aria-hidden="true">
+                {active && (
+                  <span
+                    key={`${stateIndex}-${runTimer}`}
+                    className={`block h-full w-full origin-left rounded-full bg-accent-cyan ${
+                      runTimer ? 'animate-hero-progress' : reduceMotion ? '' : 'scale-x-0'
+                    }`}
+                    style={runTimer ? { animationPlayState: isPaused ? 'paused' : 'running' } : undefined}
+                    onAnimationEnd={runTimer ? () => goTo((i + 1) % HERO_STATES.length) : undefined}
+                  />
+                )}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
 }
 
+/** Counts up to the target once, shortly after the badge appears. */
+function CountUp({ to, from, delay, decimals = 2, suffix = '' }: { to: number; from: number; delay: number; decimals?: number; suffix?: string }) {
+  const reduce = useReducedMotion();
+  const value = useMotionValue(reduce ? to : from);
+  const text = useTransform(value, (v) => `${v.toFixed(decimals)}${suffix}`);
+  useEffect(() => {
+    if (reduce) {
+      value.set(to);
+      return;
+    }
+    const controls = animate(value, to, { duration: 1.6, delay, ease: EASE_OUT_QUINT });
+    return () => controls.stop();
+  }, [reduce, to, delay, value]);
+  return <motion.span className="tabular-nums">{text}</motion.span>;
+}
+
 function TechnologyCoreVisual() {
+  const reduce = useReducedMotion();
   return (
     <div
       className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none"
@@ -294,32 +428,77 @@ function TechnologyCoreVisual() {
       }}
     >
       {/* Ambient Breathing Cyan Aura */}
-      <div className="absolute w-[360px] h-[360px] bg-[#00A8E8]/15 rounded-full blur-[90px] pointer-events-none animate-pulse-glow" />
+      <div className="absolute w-[360px] h-[360px] bg-accent-cyan/12 rounded-full blur-[90px] pointer-events-none" aria-hidden="true" />
+
+      {/* Soft contact shadow so the sphere reads as floating above the page */}
+      <div
+        className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[58%] h-[7%] rounded-[50%] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(11,37,69,0.18)_0%,rgba(11,37,69,0.06)_45%,transparent_72%)] blur-md"
+        aria-hidden="true"
+      />
 
       {/* Embedded 3D Earth Globe beneath HUD */}
       <div className="absolute inset-0 z-0 flex items-center justify-center opacity-85">
-        <Suspense fallback={<div className="w-10 h-10 border-4 border-[#00A8E8]/20 border-t-[#00A8E8] rounded-full animate-spin" />}>
+        <Suspense fallback={<div className="h-[60%] aspect-square rounded-full border border-border bg-accent-cyan/[0.03]" aria-hidden="true" />}>
           <EarthCanvas />
         </Suspense>
       </div>
 
       {/* Layer: Floating telemetry badges */}
       <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-4 right-4 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#00A8E8]/40 shadow-md text-[10px] font-orbitron font-bold text-[#0B2545]"
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 1.1, ease: EASE_OUT_QUINT }}
+        whileHover={{ y: -2 }}
+        onMouseEnter={rippleFrom(0.65, 0.65)}
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[9%] right-0 lg:-right-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
-        <Activity size={12} className="text-[#00A8E8] animate-pulse" />
-        <span>CORE SLA: 99.99%</span>
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
+          <Activity size={11} className="text-accent-cyan" />
+        </span>
+        <span aria-label="Core SLA 99.99%">CORE SLA: <CountUp from={95} to={99.99} delay={1.2} suffix="%" /></span>
       </motion.div>
 
       <motion.div
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute -bottom-2 left-6 z-20 hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[#00A8E8]/40 shadow-md text-[10px] font-orbitron font-bold text-[#0B2545]"
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 1.25, ease: EASE_OUT_QUINT }}
+        whileHover={{ y: -2 }}
+        onMouseEnter={rippleFrom(-0.6, -0.7)}
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[9%] left-0 lg:left-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
-        <Zap size={12} className="text-emerald-500" />
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/12" aria-hidden="true">
+          <Zap size={11} className="text-emerald-600" />
+        </span>
         <span>ZERO-LATENCY MESH</span>
+      </motion.div>
+
+      {/* Two more badges on the opposite corners (desktop only, to keep smaller screens uncluttered) */}
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 1.4, ease: EASE_OUT_QUINT }}
+        whileHover={{ y: -2 }}
+        onMouseEnter={rippleFrom(-0.75, 0.45)}
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[22%] left-0 lg:-left-2 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+      >
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/[0.08]" aria-hidden="true">
+          <ShieldCheck size={11} className="text-primary" />
+        </span>
+        <span>SECURE BY DESIGN</span>
+      </motion.div>
+
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 1.55, ease: EASE_OUT_QUINT }}
+        whileHover={{ y: -2 }}
+        onMouseEnter={rippleFrom(0.8, -0.35)}
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[24%] right-0 lg:-right-4 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+      >
+        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
+          <Sparkles size={11} className="text-accent-cyan" />
+        </span>
+        <span>AI-DRIVEN SYSTEMS</span>
       </motion.div>
     </div>
   );
@@ -332,7 +511,17 @@ function TechnologyCoreVisual() {
  */
 export function Hero() {
   const navigate = useNavigate();
+  const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
+
+  // As the hero scrolls away: copy drifts up and fades, globe drifts down and fades (size stays constant).
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  // Function form on purpose: the range form gets offloaded to a native ViewTimeline,
+  // which never advances here because body (overflow-x: hidden) becomes the scroller.
+  const copyOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(Math.max(v / 0.65, 0), 1));
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const visualOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(Math.max((v - 0.2) / 0.7, 0), 1));
   const rafRef = useRef<number | null>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -362,7 +551,7 @@ export function Hero() {
     <section
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative flex items-center pt-24 sm:pt-28 md:pt-32 pb-14 sm:pb-18 lg:pb-20 px-4 sm:px-6 overflow-hidden bg-[#F8FBFE] dark:bg-[#060e1a] transition-colors duration-300"
+      className="relative flex items-center pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 lg:pb-24 px-4 sm:px-6 overflow-hidden bg-background transition-colors duration-300"
     >
       {/* ========================================================================= */}
       {/* ATMOSPHERIC BACKGROUND LAYERS (NO GRID / NO CIRCUIT LINES)                */}
@@ -371,7 +560,7 @@ export function Hero() {
 
         {/* 1. Left Ambient Light Bloom (Calm, Soft Cool Cyan) */}
         <motion.div
-          animate={{
+          animate={reduce ? undefined : {
             x: [0, 8, 0],
             y: [0, 10, 0]
           }}
@@ -386,7 +575,7 @@ export function Hero() {
 
         {/* 2. Right Atmospheric Bloom & Halo behind SHM Core Visual */}
         <motion.div
-          animate={{
+          animate={reduce ? undefined : {
             x: [0, -10, 0],
             y: [0, -8, 0]
           }}
@@ -421,16 +610,22 @@ export function Hero() {
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
         {/* LEFT COLUMN: Synchronized Typewriter Typography & Narrative */}
-        <div className="lg:col-span-7 flex flex-col text-left">
+        <motion.div
+          className="lg:col-span-7 flex flex-col text-left"
+          style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
+        >
 
           {/* Step 1: Top tag badge */}
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full border border-[#00A8E8]/30 bg-[#00A8E8]/10 text-[#0B2545] dark:text-[#38bdf8] mb-6 text-xs font-bold font-orbitron tracking-widest uppercase shadow-xs transition-all hover:bg-[#00A8E8]/20 hover:border-[#00A8E8]/50 cursor-default"
+            transition={{ duration: 0.6, ease: EASE_OUT_QUINT }}
+            className="inline-flex items-center gap-2 self-start pl-1.5 pr-3.5 py-1.5 rounded-full border border-accent-cyan/25 bg-accent-cyan/[0.07] text-text-primary mb-7 text-[11px] font-semibold font-space-grotesk tracking-[0.18em] uppercase"
           >
-            <Globe size={13} className="animate-[spin_10s_linear_infinite] text-[#00A8E8]" />
+            <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/15" aria-hidden="true">
+              <span className="absolute h-2 w-2 rounded-full bg-accent-cyan animate-ping opacity-60" />
+              <span className="relative h-2 w-2 rounded-full bg-accent-cyan" />
+            </span>
             Enterprise Software Partner
           </motion.div>
 
@@ -439,16 +634,21 @@ export function Hero() {
             handleScrollTo={handleScrollTo}
             navigate={navigate}
           />
-        </div>
+        </motion.div>
 
         {/* RIGHT COLUMN: 3D Hologram Technology Core Visual */}
         <motion.div
           className="lg:col-span-5 w-full flex items-center justify-center relative"
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={reduce ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+          transition={{ duration: 1.2, ease: EASE_OUT_QUINT, delay: 0.3 }}
         >
-          <TechnologyCoreVisual />
+          <motion.div
+            className="w-full"
+            style={reduce ? undefined : { y: visualY, opacity: visualOpacity }}
+          >
+            <TechnologyCoreVisual />
+          </motion.div>
         </motion.div>
 
       </div>

@@ -223,6 +223,49 @@ html.dark {
     animation: pulseGlow 3s ease-in-out infinite;
   }
 
+  /* Hero audience switcher: duration doubles as the auto-rotate interval */
+  @keyframes heroProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Hero gradient headline; .hero-sheen sweeps a single highlight across it once */
+  .hero-gradient-text {
+    background-image:
+      linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, 0.85) 50%, transparent 58%),
+      linear-gradient(90deg, #00A8E8 0%, #0284C7 45%, #0B2545 100%);
+    background-size: 250% 100%, 100% 100%;
+    background-position: 150% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero-sheen {
+    animation: heroSheen 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 both;
+  }
+
+  @keyframes heroSheen {
+    from { background-position: 150% 0, 0 0; }
+    to { background-position: -60% 0, 0 0; }
+  }
+
+  /* Text caret: hard on/off blink like a real cursor */
+  @keyframes caretBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+
+  .animate-caret {
+    animation: caretBlink 1s steps(1, end) infinite;
+  }
+
+  .animate-hero-progress {
+    animation: heroProgress 4.8s linear forwards;
+  }
+
   /* Custom Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
