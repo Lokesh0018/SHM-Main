@@ -30,36 +30,57 @@ import networkingImg from '../../assets/collaboration/networking.jpg';
  * Centralized Service Visual Mapping
  * Dedicated animated GIF visuals for all 24 SHM Technologies engineering & digital services.
  */
+// WebM Video Assets — 5-second trimmed clips
+import enterpriseSoftwareVid from '../../assets/services/enterprise_software.webm';
+import customWebVid from '../../assets/services/custom_web.webm';
+import mobileAppsVid from '../../assets/services/mobile_apps.webm';
+import aiSolutionsVid from '../../assets/services/ai_solutions.webm';
+import cyberSecurityVid from '../../assets/services/cyber_security.webm';
+import cloudDevopsVid from '../../assets/services/cloud_devops.webm';
+import businessAutomationVid from '../../assets/services/business_automation.webm';
+import digitalTransformationVid from '../../assets/services/digital_transformation.webm';
+import itConsultingVid from '../../assets/services/it_consulting.webm';
+import ecommerceSolutionsVid from '../../assets/services/ecommerce_solutions.webm';
+import uiUxDesignVid from '../../assets/services/ui_ux_design.webm';
+import technicalSeoVid from '../../assets/services/technical_seo.webm';
+import cctvSurveillanceVid from '../../assets/services/cctv_surveillance.webm';
+import networkingVid from '../../assets/services/networking.webm';
+import turnkeyProjectsVid from '../../assets/services/turnkey_projects.webm';
+import intrusionDetectionVid from '../../assets/services/intrusion_detection.webm';
+import accessControlVid from '../../assets/services/access_control.webm';
+import switchesStorageVid from '../../assets/services/switches_storage.webm';
+import logisticsVid from '../../assets/services/logistics.webm';
+import electricalVid from '../../assets/services/electrical.webm';
+import fireFightingVid from '../../assets/services/fire_fighting.webm';
+import wirelessVid from '../../assets/services/wireless.webm';
+import hardwareToolsVid from '../../assets/services/hardware_tools.webm';
+import networkInfrastructureVid from '../../assets/services/network_infrastructure.webm';
+
 const serviceVisuals: Record<string, string> = {
-  // Services 01–12: Software, Web, Mobile, AI & Digital
-  enterprise_software: '/images/services/enterprise_software.gif',
-  custom_web: '/images/services/custom_web.gif',
-  mobile_apps: '/images/services/mobile_apps.gif',
-  ai_solutions: '/images/services/ai_solutions.gif',
-  cyber_security: '/images/services/cyber_security.gif',
-  cloud_devops: '/images/services/cloud_devops.gif',
-  business_automation: '/images/services/business_automation.gif',
-  digital_transformation: '/images/services/digital_transformation.gif',
-  it_consulting: '/images/services/it_consulting.gif',
-  ecommerce_solutions: '/images/services/ecommerce_solutions.gif',
-  ui_ux_design: '/images/services/ui_ux_design.gif',
-  technical_seo: '/images/services/technical_seo.gif',
-
-  // Services 13–14: Surveillance & Telephony
-  cctv_surveillance: '/images/services/cctv_surveillance.gif',
-  networking: '/images/services/networking.gif',
-
-  // Services 15–24: Infrastructure, Hardware & Systems
-  turnkey_projects: '/images/services/turnkey_projects.gif',
-  intrusion_detection: '/images/services/intrusion_detection.gif',
-  access_control: '/images/services/access_control.gif',
-  switches_storage: '/images/services/switches_storage.gif',
-  logistics: '/images/services/logistics.gif',
-  electrical_electronics: '/images/services/electrical.gif',
-  fire_fighting: '/images/services/fire_fighting.gif',
-  wireless_technology: '/images/services/wireless.gif',
-  hardware_tools: '/images/services/hardware_tools.gif',
-  network_infrastructure: '/images/services/network_infrastructure.gif',
+  enterprise_software: enterpriseSoftwareVid,
+  custom_web: customWebVid,
+  mobile_apps: mobileAppsVid,
+  ai_solutions: aiSolutionsVid,
+  cyber_security: cyberSecurityVid,
+  cloud_devops: cloudDevopsVid,
+  business_automation: businessAutomationVid,
+  digital_transformation: digitalTransformationVid,
+  it_consulting: itConsultingVid,
+  ecommerce_solutions: ecommerceSolutionsVid,
+  ui_ux_design: uiUxDesignVid,
+  technical_seo: technicalSeoVid,
+  cctv_surveillance: cctvSurveillanceVid,
+  networking: networkingVid,
+  turnkey_projects: turnkeyProjectsVid,
+  intrusion_detection: intrusionDetectionVid,
+  access_control: accessControlVid,
+  switches_storage: switchesStorageVid,
+  logistics: logisticsVid,
+  electrical_electronics: electricalVid,
+  fire_fighting: fireFightingVid,
+  wireless_technology: wirelessVid,
+  hardware_tools: hardwareToolsVid,
+  network_infrastructure: networkInfrastructureVid,
 };
 
 export interface ServiceItemData {
@@ -1255,20 +1276,6 @@ export function Services() {
                   })}
                 </motion.div>
               </AnimatePresence>
-
-              {/* Bottom Quick Help Prompt */}
-              <div className="relative mt-5 pt-4 flex items-center justify-between text-xs">
-                <div className="flex items-center gap-2 text-slate-400/80 dark:text-slate-500/80">
-                  <ChevronRight size={14} className="text-[#00A8E8]/50" />
-                  <span>Click any service to view full specifications</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#00A8E8] to-[#0284C7] opacity-40" />
-                  <span className="font-orbitron font-bold text-[10px] tracking-[0.18em] text-slate-400/60 dark:text-slate-600 uppercase">
-                    SHM Solutions
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -1497,13 +1504,14 @@ export function Services() {
                             </span>
                           </div>
                           <div className="relative w-full h-[190px] sm:h-[220px] rounded-xl overflow-hidden bg-slate-950/80 border border-white/[0.05] flex items-center justify-center">
-                            <img
+                            <video
                               key={`mobile-modal-visual-${activeService.id}`}
                               src={activeService.gif}
-                              alt={`${activeService.title} live demonstration`}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
                               className="w-full h-full object-cover object-center select-none"
-                              loading="eager"
-                              decoding="async"
                             />
                           </div>
                         </div>
@@ -1573,13 +1581,14 @@ export function Services() {
                         </div>
 
                         <div className="relative w-full h-[260px] lg:h-[280px] rounded-xl overflow-hidden bg-slate-950/80 border border-white/[0.05] flex items-center justify-center">
-                          <img
+                          <video
                             key={`desktop-modal-visual-${activeService.id}`}
                             src={activeService.gif}
-                            alt={`${activeService.title} live demonstration`}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
                             className="w-full h-full object-cover object-center select-none"
-                            loading="eager"
-                            decoding="async"
                           />
                         </div>
                       </div>
