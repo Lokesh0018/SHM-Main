@@ -30,7 +30,7 @@ export function ProductsPage() {
       />
 
       {/* PRODUCT CARDS — no duplicate heading / no extra white block */}
-      <section className="relative w-full bg-white px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8 lg:pb-12 lg:pt-7">
+      <section id="product-catalog" className="relative w-full scroll-mt-24 bg-white px-4 pb-10 pt-6 sm:px-6 sm:pb-12 sm:pt-7 lg:px-8 lg:pb-12 lg:pt-7">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.28]"
           aria-hidden="true"
