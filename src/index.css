@@ -230,6 +230,39 @@ html.dark {
   .animate-footer-aurora-b { animation: footerAuroraB 32s ease-in-out infinite; will-change: transform; }
   .animate-footer-ring { animation: footerRingSpin 8s linear infinite; }
 
+  /* Gallery hero: autoplay progress in the active dot */
+  @keyframes galleryDeckProgress {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  /* Clients hero: seamless logo marquee rows (track holds the list twice) */
+  @keyframes clientsMarqueeLeft {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  @keyframes clientsMarqueeRight {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+
+  .clients-marquee-track {
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+
+  .clients-marquee-row:hover .clients-marquee-track,
+  .clients-marquee-row:focus-within .clients-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clients-marquee-track { animation: none !important; transform: none !important; }
+    .clients-marquee-row { overflow-x: auto; }
+  }
+
   .animate-gradient-flow {
     background-size: 200% 200%;
     animation: gradientFlow 6s ease infinite;

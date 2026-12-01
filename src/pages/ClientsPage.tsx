@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -13,7 +13,8 @@ import {
   Factory,
   Landmark,
   ShoppingCart,
-  Cpu
+  Cpu,
+  ArrowDown
 } from 'lucide-react';
 import {
   collaborationClientsData,
@@ -74,113 +75,226 @@ const getLogoClass = (name: string): string => {
   return 'max-h-[32px] sm:max-h-[38px] max-w-[85%] scale-100';
 };
 
+interface ClientsHeroProps {
+  onSelectClient: (client: CollaborationClient) => void;
+  onBrowse: () => void;
+  onContact: () => void;
+}
+
+/** Number of industry sectors (excludes the 'ALL' filter). */
+const INDUSTRY_COUNT = collaborationCategories.filter((c) => c !== 'ALL').length;
+
+/** Only clients with a logo appear in the hero marquee (the full list stays in the directory below). */
+const MARQUEE_CLIENTS = collaborationClientsData.filter((c) => Boolean(c.logo));
+
+/** Split logo clients into 3 interleaved rows so each row mixes industries. */
+const MARQUEE_ROWS: CollaborationClient[][] = [0, 1, 2].map((r) =>
+  MARQUEE_CLIENTS.filter((_, i) => i % 3 === r)
+);
+
+interface MarqueeRowProps {
+  clients: CollaborationClient[];
+  direction: 'left' | 'right';
+  durationSec: number;
+  onSelectClient: (client: CollaborationClient) => void;
+}
+
+/** One infinitely scrolling row. The list is rendered twice; only the first copy is focusable/announced. */
+function MarqueeRow({ clients, direction, durationSec, onSelectClient }: MarqueeRowProps) {
+  return (
+    <div className="clients-marquee-row group/row relative w-full overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+      <ul
+        className="clients-marquee-track flex w-max gap-4 sm:gap-5"
+        style={{
+          animationName: direction === 'left' ? 'clientsMarqueeLeft' : 'clientsMarqueeRight',
+          animationDuration: `${durationSec}s`,
+        }}
+      >
+        {[0, 1].map((copy) =>
+          clients.map((client) => {
+            const hidden = copy === 1;
+            return (
+              <li key={`${copy}-${client.id || client.name}`} aria-hidden={hidden || undefined} className="shrink-0">
+                <button
+                  type="button"
+                  tabIndex={hidden ? -1 : 0}
+                  onClick={() => onSelectClient(client)}
+                  title={`${client.name} · ${client.category}`}
+                  aria-label={hidden ? undefined : `${client.name}, ${client.category}. View details`}
+                  className="group relative flex h-[72px] w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 shadow-[0_6px_18px_-8px_rgba(11,37,69,0.18)] transition-[border-color,box-shadow] duration-200 hover:border-[#00A8E8]/60 hover:shadow-[0_14px_30px_-10px_rgba(0,168,232,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] dark:border-white/10 dark:bg-[#071324] sm:h-[84px] sm:w-[176px]"
+                >
+                  <img
+                    src={client.logo}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className={`block w-auto object-contain transition-[filter,opacity] duration-300 grayscale-[35%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 ${getLogoClass(client.name)}`}
+                  />
+                  {/* Category strip revealed on hover/focus */}
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-[#0B2545] py-1 text-center text-[9.5px] font-bold uppercase tracking-wider text-[#7DD8FF] transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                    {client.category}
+                  </span>
+                </button>
+              </li>
+            );
+          })
+        )}
+      </ul>
+    </div>
+  );
+}
+
+/**
+ * Clients hero: SHM focal badge + narrative, followed by three opposing logo marquee rows.
+ * Motion is pure CSS (no per-frame React state); rows pause on hover/focus and become
+ * scrollable lists for reduced-motion users.
+ */
+function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) {
+  return (
+    <section
+      aria-labelledby="clients-heading"
+      className="relative isolate w-full overflow-hidden border-b border-slate-200/80 pt-32 pb-16 sm:pt-36 sm:pb-20 dark:border-white/10"
+    >
+      {/* Background artwork + soft veils so text and logos stay crisp over the (upscaled) image */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none select-none">
+        <img
+          src={clientsHeroBg}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="eager"
+          decoding="async"
+          draggable={false}
+        />
+        <div className="absolute inset-0 bg-white/40 dark:bg-[#060e1a]/80" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_35%,rgba(255,255,255,0.9),transparent_75%)] dark:bg-[radial-gradient(ellipse_50%_45%_at_50%_35%,rgba(6,14,26,0.9),transparent_75%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#f8fafc] to-transparent dark:from-[#060e1a]" />
+      </div>
+
+      {/* Narrative */}
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mb-6 flex items-center justify-center"
+        >
+          <div aria-hidden="true" className="absolute -inset-5 rounded-full border border-dashed border-[#00A8E8]/35 animate-[footerRingSpin_50s_linear_infinite]" />
+          <div className="relative h-[96px] w-[96px] rounded-full bg-gradient-to-br from-[#00A8E8] via-[#0B2545] to-[#5FD0FF] p-[3px] shadow-[0_16px_40px_-12px_rgba(11,37,69,0.45)] sm:h-[116px] sm:w-[116px]">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-white p-2.5 dark:bg-[#071324]">
+              <img src={shmLogo} alt="SHM Technologies" className="h-full w-full object-contain" />
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.span
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.05 }}
+          className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/30 bg-white/90 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#0077A8] shadow-sm backdrop-blur-sm dark:bg-[#07111e]/90 dark:text-[#38bdf8]"
+        >
+          <Sparkles size={13} aria-hidden="true" />
+          Our Clients
+        </motion.span>
+
+        <motion.h1
+          id="clients-heading"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 font-montserrat text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0B2545] dark:text-white sm:text-5xl lg:text-[56px]"
+        >
+          Trusted Across{' '}
+          <span className="bg-gradient-to-r from-[#00A8E8] to-[#0B2545] bg-clip-text text-transparent dark:from-[#38bdf8] dark:to-white">
+            Industries
+          </span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.16 }}
+          className="mt-4 max-w-xl text-base font-medium leading-relaxed text-slate-700 dark:text-slate-300 sm:text-lg"
+        >
+          Organizations across hospitality, banking, industry, finance, retail and technology.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.22 }}
+          className="mt-7 flex w-full flex-col items-center gap-5 sm:flex-row sm:justify-center"
+        >
+          <dl className="flex items-center gap-5 rounded-full border border-white/80 bg-white/80 px-6 py-2.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5">
+            <div className="flex items-baseline gap-1.5">
+              <dd className="font-montserrat text-xl font-extrabold text-[#0B2545] dark:text-white">{collaborationClientsData.length}+</dd>
+              <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Clients</dt>
+            </div>
+            <div className="h-5 w-px bg-slate-200 dark:bg-white/10" aria-hidden="true" />
+            <div className="flex items-baseline gap-1.5">
+              <dd className="font-montserrat text-xl font-extrabold text-[#0B2545] dark:text-white">{INDUSTRY_COUNT}</dd>
+              <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Industries</dt>
+            </div>
+          </dl>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <button
+              type="button"
+              onClick={onBrowse}
+              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0B2545] px-7 font-orbitron text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_10px_26px_-8px_rgba(11,37,69,0.6)] transition-colors duration-200 hover:bg-[#00A8E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2"
+            >
+              Browse All Clients
+              <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={onContact}
+              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0B2545]/20 bg-white/85 px-7 text-xs font-bold uppercase tracking-wider text-[#0B2545] backdrop-blur transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2 dark:border-white/25 dark:bg-white/5 dark:text-white"
+            >
+              Work With Us
+              <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Logo marquee: three rows, alternating directions and speeds */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="relative mt-14 space-y-3 sm:mt-16 sm:space-y-4"
+        role="region"
+        aria-label="Featured clients (hover or focus a row to pause)"
+      >
+        <MarqueeRow clients={MARQUEE_ROWS[0]} direction="left" durationSec={70} onSelectClient={onSelectClient} />
+        <MarqueeRow clients={MARQUEE_ROWS[1]} direction="right" durationSec={85} onSelectClient={onSelectClient} />
+        <MarqueeRow clients={MARQUEE_ROWS[2]} direction="left" durationSec={78} onSelectClient={onSelectClient} />
+      </motion.div>
+    </section>
+  );
+}
+
 export function ClientsPage() {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState<CollaborationCategory>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedClient, setSelectedClient] = useState<CollaborationClient | null>(null);
-  const [hoveredClient, setHoveredClient] = useState<string | null>(null);
   const [cols, setCols] = useState(5);
-  const [continuousProgress, setContinuousProgress] = useState(0);
 
-  // Responsive dimensions for the single shallow open arch
-  const [dimensions, setDimensions] = useState({
-    width: 1200,
-    spanX: 1220,
-    archHeight: 380,
-    peakY: 104,
-    isMobile: false,
-    isTablet: false
-  });
-
-  const heroRef = useRef<HTMLDivElement>(null);
-  const animRef = useRef<number | null>(null);
-  const lastTimeRef = useRef<number>(performance.now());
-  const hoveredRef = useRef<string | null>(null);
-  hoveredRef.current = hoveredClient;
-
-  // Responsive dimensions listener
+  // Directory column count (used for the card pattern)
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
-      const isMobile = w < 640;
-      const isTablet = w >= 640 && w < 1024;
-
-      if (isMobile) {
-        setCols(1);
-        setDimensions({
-          width: w,
-          spanX: Math.min(w * 0.94, 400),
-          archHeight: 210,
-          peakY: 88,
-          isMobile: true,
-          isTablet: false
-        });
-      } else if (isTablet) {
-        setCols(3);
-        setDimensions({
-          width: w,
-          spanX: Math.min(w * 0.92, 820),
-          archHeight: 310,
-          peakY: 100,
-          isMobile: false,
-          isTablet: true
-        });
-      } else {
-        setCols(5);
-        setDimensions({
-          width: Math.min(w, 1340),
-          spanX: Math.min(w * 0.90, 1220),
-          archHeight: 380,
-          peakY: 104,
-          isMobile: false,
-          isTablet: false
-        });
-      }
+      setCols(w < 640 ? 1 : w < 1024 ? 3 : 5);
     };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Continuous animation loop advancing virtual stream of all 59 clients
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery.matches) return;
-
-    let isVisible = true;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting;
-      },
-      { threshold: 0.05 }
-    );
-
-    if (heroRef.current) {
-      observer.observe(heroRef.current);
-    }
-
-    const animate = (currentTime: number) => {
-      const delta = (currentTime - lastTimeRef.current) / 1000;
-      lastTimeRef.current = currentTime;
-
-      // Slow, elegant speed: ~42 seconds for complete 59-client cycle
-      if (isVisible && !hoveredRef.current) {
-        const speed = 59 / 42; // ~1.40 clients/sec
-        setContinuousProgress((prev) => (prev + delta * speed) % 59);
-      }
-
-      animRef.current = requestAnimationFrame(animate);
-    };
-
-    lastTimeRef.current = performance.now();
-    animRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (animRef.current) cancelAnimationFrame(animRef.current);
-      observer.disconnect();
-    };
-  }, []);
+  const scrollToDirectory = () => {
+    document.getElementById('client-directory')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Compute exact category counts directly from dataset
   const categoryCounts = useMemo(() => {
@@ -209,71 +323,6 @@ export function ClientsPage() {
     });
   }, [selectedCategory, searchQuery]);
 
-  // VIRTUALIZED STREAM OF EXACTLY 8–10 SPACED CLIENTS ALONG ONE WIDE SHALLOW ARCH
-  const totalClients = collaborationClientsData.length; // 59 clients
-  const numVisibleSlots = dimensions.isMobile ? 4 : dimensions.isTablet ? 6 : 8;
-
-  const visibleArchCards = useMemo(() => {
-    const { spanX, archHeight, peakY, isMobile } = dimensions;
-    const cards = [];
-    const baseIndex = Math.floor(continuousProgress);
-    const fractionalProgress = continuousProgress - baseIndex;
-
-    // Render slots across the arc spanning u from 0 to 1 with extra entry/exit margin
-    for (let i = -1; i <= numVisibleSlots + 1; i++) {
-      // Normalized position u along the arc [0, 1]
-      const u = (i + fractionalProgress) / numVisibleSlots;
-
-      // Calculate client index in infinite continuous sequence
-      const rawIndex = (baseIndex - i) % totalClients;
-      const clientIndex = (rawIndex + totalClients) % totalClients;
-      const client = collaborationClientsData[clientIndex];
-
-      if (!client) continue;
-
-      // Parabolic wide shallow arch trajectory:
-      // u = 0.5 (center peak) -> y = peakY, x = 0
-      // u = 0.0 (far left)   -> y = peakY + archHeight, x = -spanX / 2
-      // u = 1.0 (far right)  -> y = peakY + archHeight, x = +spanX / 2
-      const normX = u - 0.5; // -0.5 to +0.5
-      const x = normX * spanX;
-      const y = peakY + 4 * archHeight * Math.pow(normX, 2);
-
-      // Tangent tilt angle: cards slope naturally with the curve
-      const slope = (8 * archHeight * normX) / spanX;
-      const maxTilt = isMobile ? 4 : 6;
-      const rotation = Math.max(-maxTilt, Math.min(maxTilt, slope * (isMobile ? 3.0 : 5.0)));
-
-      // Subtle scale and depth (top center apex is focal, outer edges slightly smaller)
-      const distFromCenter = Math.abs(normX) * 2; // 0 (center) to 1 (outer)
-      const isFocal = distFromCenter < 0.18;
-      const baseScale = 1.0 - distFromCenter * (isMobile ? 0.12 : 0.10);
-      const scale = isFocal ? baseScale * 1.04 : baseScale;
-
-      // Clean opacity hierarchy:
-      // Center focal: 100%, Near-center: 90-95%, Outer: 70-80%, Fading at edges
-      let opacity = 1 - distFromCenter * 0.25;
-      if (u < 0.06) {
-        opacity = Math.max(0, (u / 0.06) * 0.7);
-      } else if (u > 0.94) {
-        opacity = Math.max(0, ((1 - u) / 0.06) * 0.7);
-      }
-
-      cards.push({
-        client,
-        x,
-        y,
-        rotation,
-        scale,
-        opacity,
-        isFocal,
-        slotKey: `arch-slot-${client.id || client.name}-${i}`
-      });
-    }
-
-    return cards;
-  }, [dimensions, continuousProgress, numVisibleSlots, totalClients]);
-
   return (
     <div className="w-full flex flex-col bg-[#f8fafc] dark:bg-[#060e1a] min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden">
 
@@ -287,139 +336,17 @@ export function ClientsPage() {
         aria-hidden="true"
       />
 
-      {/* ========================================================================= */}
-      {/* 1. HERO: SHM FIXED CENTER FOCAL POINT + 59 CLIENTS ON ONE OPEN CURVED ARC  */}
-      {/* ========================================================================= */}
-      <section
-        ref={heroRef}
-        className="relative w-full min-h-[740px] sm:min-h-[800px] lg:min-h-[860px] pt-24 sm:pt-28 pb-12 sm:pb-16 flex flex-col items-center justify-center px-4 overflow-hidden border-b border-slate-200/80 dark:border-white/10"
-      >
-        {/* Attached Full-Width Crisp Background Artwork */}
-        <img
-          src={clientsHeroBg}
-          alt="SHM Technologies Clients Ecosystem Background"
-          className="absolute inset-0 w-full h-full object-cover object-center z-0 select-none pointer-events-none filter-none"
-          style={{
-            opacity: 1,
-            filter: 'none',
-            mixBlendMode: 'normal',
-          }}
-          loading="eager"
-          decoding="sync"
-          draggable={false}
-        />
-
-        {/* ========================================================================= */}
-        {/* CENTER FOCAL POINT: SHM TECHNOLOGIES LOGO PEDESTAL + HERO NARRATIVE        */}
-        {/* ========================================================================= */}
-        <div className="relative z-30 max-w-2xl mx-auto text-center px-4 mt-16 sm:mt-20 pointer-events-auto flex flex-col items-center">
-
-          {/* SHM TECHNOLOGIES FIXED CENTER CIRCULAR GLASS PEDESTAL */}
-          <div className="relative mb-4 flex items-center justify-center">
-            {/* Refined Circular Glass Container */}
-            <div className="relative w-[116px] h-[116px] sm:w-[136px] sm:h-[136px] md:w-40 md:h-40 lg:w-[166px] lg:h-[166px] rounded-full bg-white dark:bg-[#071324] border-2 border-white dark:border-[#00A8E8]/40 shadow-[0_10px_35px_rgba(0,168,232,0.25),0_4px_16px_rgba(11,37,69,0.10)] flex items-center justify-center p-3 sm:p-3.5 md:p-4 lg:p-4.5 backdrop-blur-xl">
-              <img
-                src={shmLogo}
-                alt="SHM Technologies Logo"
-                className="w-full h-full object-contain filter-none"
-              />
-            </div>
-          </div>
-
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#00A8E8]/30 bg-white/95 dark:bg-[#07111e]/95 text-[#00A8E8] text-xs font-extrabold font-orbitron tracking-widest uppercase shadow-xs mb-3 backdrop-blur-sm">
-            <Sparkles size={13} className="text-[#00A8E8] animate-pulse" />
-            <span>OUR CLIENTS</span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold tracking-tight text-[#0B2545] dark:text-white leading-[1.14] font-montserrat mb-3">
-            Trusted Across <br />
-            <span className="bg-gradient-to-r from-[#00A8E8] via-[#092c57] to-[#0B2545] dark:from-[#38bdf8] dark:via-[#60a5fa] dark:to-white bg-clip-text text-transparent">
-              Industries
-            </span>
-          </h1>
-
-          {/* Supporting Text */}
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-md mx-auto mb-3">
-            Organizations across hospitality, banking, industry, finance, retail and technology.
-          </p>
-
-          {/* Enterprise Tagline */}
-          <div className="inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-orbitron font-extrabold tracking-wider text-slate-400 dark:text-slate-500 uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00A8E8]" />
-            <span>DIFFERENT INDUSTRIES. A STRONGER TOMORROW.</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00A8E8]" />
-          </div>
-        </div>
-
-        {/* ========================================================================= */}
-        {/* ONE CONTINUOUS OPEN CURVED LOGO ARC — ALL 59 CLIENTS MOVING IN SEQUENCE   */}
-        {/* ========================================================================= */}
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          <div className="relative w-full h-full max-w-7xl">
-            {visibleArchCards.map(({ client, x, y, rotation, scale, opacity, isFocal, slotKey }) => {
-              if (opacity <= 0.01) return null;
-
-              const isHovered = hoveredClient === client.name;
-              const logoStyle = getLogoClass(client.name);
-
-              return (
-                <div
-                  key={slotKey}
-                  style={{
-                    left: '50%',
-                    top: `${y}px`,
-                    transform: `translate3d(calc(-50% + ${x}px), 0, 0) rotate(${isHovered ? 0 : rotation}deg) scale(${isHovered ? 1.08 : scale})`,
-                    opacity: isHovered ? 1 : opacity,
-                    zIndex: isHovered ? 60 : isFocal ? 48 : Math.round(42 - Math.abs(x) / 30),
-                    transition: isHovered ? 'transform 180ms ease, box-shadow 180ms ease' : 'none',
-                    willChange: 'transform'
-                  }}
-                  onMouseEnter={() => setHoveredClient(client.name)}
-                  onMouseLeave={() => setHoveredClient(null)}
-                  onClick={() => setSelectedClient(client)}
-                  className="absolute pointer-events-auto cursor-pointer"
-                >
-                  <div className={`w-[126px] sm:w-[136px] md:w-[144px] h-[60px] sm:h-[68px] md:h-[74px] px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-[#071324]/95 border transition-all duration-200 flex items-center justify-center select-none backdrop-blur-sm ${isHovered
-                    ? 'border-[#00A8E8] shadow-[0_16px_32px_-6px_rgba(0,168,232,0.28),0_8px_16px_-4px_rgba(11,37,69,0.12)] -translate-y-1'
-                    : isFocal
-                      ? 'border-[#00A8E8]/50 dark:border-[#00A8E8]/60 shadow-[0_8px_24px_-4px_rgba(0,168,232,0.20),0_4px_12px_rgba(11,37,69,0.08)]'
-                      : 'border-slate-200/90 dark:border-white/15 shadow-[0_4px_16px_-2px_rgba(11,37,69,0.06)] dark:shadow-[0_4px_16px_-2px_rgba(0,0,0,0.35)]'
-                    }`}>
-                    {client.logo ? (
-                      <img
-                        src={client.logo}
-                        alt={client.name}
-                        loading="eager"
-                        className={`w-auto object-contain block bg-transparent filter-none ${logoStyle}`}
-                      />
-                    ) : (
-                      <span className="font-orbitron font-bold text-[10.5px] text-[#0B2545] dark:text-white uppercase truncate">
-                        {client.name}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Premium Hover Tooltip displaying Client Name & Sector */}
-                  {isHovered && (
-                    <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#0B2545] text-white text-[10px] font-bold whitespace-nowrap shadow-xl border border-[#00A8E8]/50 z-50 pointer-events-none flex items-center gap-1.5">
-                      <span className="text-[#38bdf8] uppercase">{client.name}</span>
-                      <span className="text-slate-400">·</span>
-                      <span className="text-slate-300 text-[9px]">{client.category}</span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 1. HERO — SHM focal badge + all clients streaming along an open arch */}
+      <ClientsHero
+        onSelectClient={setSelectedClient}
+        onBrowse={scrollToDirectory}
+        onContact={() => navigate('/contact')}
+      />
 
       {/* ========================================================================= */}
       {/* 2. CLIENT ECOSYSTEM SECTION — SEARCH, CATEGORIES & 59-CLIENT DIRECTORY    */}
       {/* ========================================================================= */}
-      <section className="relative pt-14 sm:pt-18 pb-8 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full z-10">
+      <section id="client-directory" className="relative scroll-mt-24 pt-14 sm:pt-18 pb-8 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full z-10">
 
         {/* Section Intro Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
