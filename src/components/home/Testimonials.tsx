@@ -1,7 +1,21 @@
+import { useRef, useState, useEffect } from 'react';
 import { Card } from '../ui/Card';
 import { Quote, Star } from 'lucide-react';
 
 export function Testimonials() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const reviewsList = [
     {
       quote: "SHM Technologies rebuilt our complete freight ERP system. Our loading latency fell by over 45%, and the dashboard interface looks extremely professional and premium. Zero security concerns since deployment.",
@@ -48,7 +62,7 @@ export function Testimonials() {
   ];
 
   return (
-    <section className="relative py-24 md:py-32 px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200">
+    <section ref={sectionRef} className="relative py-24 md:py-32 px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200">
       {/* Background Lighting Glow */}
       <div className="absolute w-[450px] h-[450px] bg-[#00A8E8]/5 rounded-full blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
@@ -63,9 +77,18 @@ export function Testimonials() {
           width: max-content;
           will-change: transform;
           animation: marqueeScroll 35s linear infinite;
+          animation-play-state: paused;
+        }
+        .marquee-track.is-playing {
+          animation-play-state: running;
         }
         .marquee-container:hover .marquee-track {
           animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track {
+            animation: none !important;
+          }
         }
       `}</style>
 
@@ -84,13 +107,10 @@ export function Testimonials() {
           </p>
         </div>
 
-        {/* 1. CONTINUOUS AUTO-SCROLLING MARQUEE TRACK (ALL 6 REVIEWS) */}
-        <div className="relative w-full overflow-hidden mb-16 py-4 marquee-container">
-          {/* Gradient Edge Masks for Smooth Fade */}
-          <div className="absolute top-0 bottom-0 left-0 w-16 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
-          <div className="absolute top-0 bottom-0 right-0 w-16 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
+        {/* 1. CONTINUOUS AUTO-SCROLLING MARQUEE TRACK (ALL 6 REVIEWS) — full bleed */}
+        <div className="relative overflow-hidden mb-16 py-4 marquee-container" style={{ marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw' }}>
 
-          <div className="marquee-track flex gap-6">
+          <div className={`marquee-track flex gap-6 ${isInView ? 'is-playing' : ''}`}>
             {/* Duplicated array for seamless loop */}
             {[...reviewsList, ...reviewsList].map((rev, idx) => (
               <div 
