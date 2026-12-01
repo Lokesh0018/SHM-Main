@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Magnet } from '../ui/Magnet';
-import { Mail, Phone, MapPin, ArrowUp, ArrowRight, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUp, ArrowRight, Sparkles, CircleCheck } from 'lucide-react';
 
 function FooterAtomNetworkCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -316,38 +316,80 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16 p-7 sm:p-9 md:p-10 lg:py-11 lg:px-12 rounded-3xl bg-gradient-to-r from-[#0B2545] via-[#0D3059] to-[#123D63] text-white flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 shadow-2xl shadow-[#0B2545]/20 border border-white/12 relative overflow-hidden"
+          className="relative mb-16 overflow-hidden rounded-3xl border border-white/10 bg-[#0B2545] text-white shadow-[0_30px_80px_-30px_rgba(11,37,69,0.65)]"
         >
-          {/* Ambient Lighting Behind Corners (Strictly Decorative) */}
-          <div className="absolute -top-16 -left-16 w-64 h-64 bg-[#00A8E8]/14 rounded-full blur-[90px] pointer-events-none select-none" />
-          <div className="absolute -bottom-16 -right-16 w-64 h-64 bg-indigo-500/10 rounded-full blur-[90px] pointer-events-none select-none" />
+          {/* Decorative layers */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#0D3059] to-[#0F4470]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_65%)]"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-[#00A8E8]/25 blur-[110px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-indigo-500/15 blur-[110px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00A8E8]/70 to-transparent" />
 
-          {/* Left Content Column */}
-          <div className="relative z-10 text-left flex-1 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A8E8]/12 border border-[#00A8E8]/35 text-[#00A8E8] text-[10px] font-orbitron font-bold uppercase tracking-widest mb-3">
-              <Sparkles size={11} className="text-[#00A8E8]" />
-              LET'S BUILD SOMETHING GREAT
-            </span>
-            <h3 className="text-2xl sm:text-3xl md:text-[32px] lg:text-[35px] font-extrabold font-montserrat tracking-tight text-white leading-[1.2] mb-2.5">
-              Ready to Accelerate Your Digital Transformation?
-            </h3>
-            <p className="text-slate-200/85 text-xs sm:text-sm md:text-[14px] leading-relaxed font-normal max-w-xl">
-              Connect with our team to discuss your requirements, architecture, and the right technology solution for your business.
-            </p>
-          </div>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 p-7 sm:p-10 lg:p-14">
 
-          {/* Right CTA Button */}
-          <div className="relative z-10 shrink-0 w-full md:w-auto flex md:justify-end">
-            <Magnet strength={10}>
-              <button
-                onClick={() => navigate('/contact')}
-                className="group w-full md:w-auto cursor-pointer px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-xs font-orbitron font-extrabold uppercase tracking-wider text-[#0B2545] bg-[#00A8E8] hover:bg-white shadow-[0_4px_18px_rgba(0,168,232,0.35)] transition-all duration-300 hover:shadow-[0_4px_25px_rgba(0,168,232,0.55)] hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
-                aria-label="Start a project with SHM Technologies"
-              >
-                <span>START A PROJECT</span>
-                <ArrowRight size={15} className="text-[#0B2545] transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </Magnet>
+            {/* Left: message */}
+            <div className="lg:col-span-7 text-left">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/35 bg-[#00A8E8]/10 px-3.5 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#5FD0FF]">
+                <Sparkles size={12} aria-hidden="true" />
+                Let's Build Something Great
+              </span>
+              <h3 className="mt-5 font-montserrat text-[28px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white">
+                Ready to Accelerate Your{' '}
+                <span className="bg-gradient-to-r from-[#5FD0FF] to-[#00A8E8] bg-clip-text text-transparent">
+                  Digital Transformation?
+                </span>
+              </h3>
+              <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300">
+                Connect with our team to discuss your requirements, architecture, and the right technology solution for your business.
+              </p>
+
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-slate-200">
+                {['Reply within 24 hours', 'Dedicated solutions engineer', '24/7 SLA support'].map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <CircleCheck size={16} className="shrink-0 text-[#5FD0FF]" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right: actions */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:p-6 backdrop-blur-md">
+                <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Get started</p>
+                <div className="mt-4 flex flex-col gap-3">
+                  <Magnet strength={10} className="w-full">
+                    <button
+                      type="button"
+                      onClick={() => navigate('/contact')}
+                      className="group flex w-full min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#00A8E8] px-8 py-4 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#0B2545] shadow-[0_8px_24px_-6px_rgba(0,168,232,0.6)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2545]"
+                    >
+                      Start a Project
+                      <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                    </button>
+                  </Magnet>
+                  <a
+                    href="https://wa.me/918985756795"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2545]"
+                  >
+                    <Phone size={15} aria-hidden="true" />
+                    Talk to an Expert
+                  </a>
+                </div>
+                <p className="mt-4 text-center text-xs text-slate-400">
+                  Or email{' '}
+                  <a href="mailto:info@shmtechnologies.com" className="font-semibold text-slate-200 underline-offset-4 hover:text-white hover:underline">
+                    info@shmtechnologies.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
           </div>
         </motion.div>
 
