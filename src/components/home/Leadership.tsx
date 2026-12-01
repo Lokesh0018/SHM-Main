@@ -195,7 +195,7 @@ export function Leadership() {
   return (
     <section
       id="leadership"
-      className="relative py-20 md:py-28 px-4 sm:px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200"
+      className="relative py-20 md:py-28 px-4 sm:px-6 overflow-hidden border-t border-white/60 bg-gradient-to-br from-[#EEF4FB] via-[#F6FAFE] to-[#E7F1FA]"
     >
       {/* Infinite Auto-Marquee Animation Keyframes */}
       <style>{`
@@ -237,14 +237,15 @@ export function Leadership() {
       `}</style>
 
       {/* Background Lighting Beams */}
-      <div className="absolute w-[400px] h-[400px] bg-[#00A8E8]/5 rounded-full blur-[130px] top-1/4 -left-20 pointer-events-none" />
-      <div className="absolute w-[350px] h-[350px] bg-[#0B2545]/5 rounded-full blur-[110px] bottom-10 right-0 pointer-events-none" />
+      <div className="absolute w-[460px] h-[460px] bg-[#00A8E8]/20 rounded-full blur-[140px] top-1/4 -left-24 pointer-events-none" />
+      <div className="absolute w-[400px] h-[400px] bg-[#6D5BD0]/15 rounded-full blur-[130px] bottom-4 right-0 pointer-events-none" />
+      <div className="absolute w-[320px] h-[320px] bg-[#0B2545]/10 rounded-full blur-[120px] top-10 left-1/2 -translate-x-1/2 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
 
         {/* Header Section */}
         <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/20 text-[#0B2545] text-[11px] font-orbitron font-extrabold tracking-widest uppercase mb-3 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/50 backdrop-blur-md border border-white/60 ring-1 ring-[#00A8E8]/20 text-[#0B2545] text-[11px] font-orbitron font-extrabold tracking-widest uppercase mb-3 shadow-[0_4px_20px_-6px_rgba(0,168,232,0.35)]">
             <Sparkles size={13} className="animate-pulse text-[#00A8E8]" />
             Our Team
           </div>
@@ -270,7 +271,7 @@ export function Leadership() {
             <div
               key={`${member.id}-${index}`}
               onClick={() => { if (!dragState.current.wasDragged) setSelectedLeader(member); }}
-              className="group shrink-0 w-[270px] sm:w-[290px] md:w-[305px] cursor-pointer relative overflow-hidden rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-[#00A8E8] transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 select-none"
+              className="group shrink-0 w-[270px] sm:w-[290px] md:w-[305px] cursor-pointer relative overflow-hidden rounded-2xl bg-white/60 backdrop-blur-xl border border-white/50 ring-1 ring-slate-900/5 shadow-[0_8px_30px_-12px_rgba(11,37,69,0.25)] hover:shadow-[0_20px_50px_-12px_rgba(0,168,232,0.45)] hover:ring-[#00A8E8]/40 hover:border-white/70 transition-all duration-300 flex flex-col justify-between hover:-translate-y-2 select-none"
             >
               {/* Top Cyan Accent Sweep Line */}
               <div className="w-full h-[3px] bg-gradient-to-r from-[#00A8E8] via-[#0B2545] to-[#00A8E8] transition-transform duration-500 origin-left scale-x-0 group-hover:scale-x-100" />
@@ -300,7 +301,7 @@ export function Leadership() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/20 hover:bg-[#00A8E8]"
+                    className="w-8 h-8 rounded-full bg-[#0B2545]/70 backdrop-blur-md text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/30 hover:bg-[#00A8E8]"
                     title={`Connect with ${member.name} on LinkedIn`}
                   >
                     <LinkedInIcon size={14} />
@@ -311,7 +312,7 @@ export function Leadership() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="w-8 h-8 rounded-full bg-[#0B2545] text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/20 hover:bg-[#00A8E8]"
+                      className="w-8 h-8 rounded-full bg-[#0B2545]/70 backdrop-blur-md text-white flex items-center justify-center shadow-md transform scale-90 group-hover:scale-100 transition-all duration-300 border border-white/30 hover:bg-[#00A8E8]"
                       title={`Visit ${member.name}'s portfolio`}
                     >
                       <Globe size={14} />
@@ -321,7 +322,7 @@ export function Leadership() {
               </div>
 
               {/* Member Info Footer */}
-              <div className="p-4 bg-white flex flex-col justify-between flex-grow text-left relative z-10 border-t border-slate-100">
+              <div className="p-4 bg-white/40 backdrop-blur-md flex flex-col justify-between flex-grow text-left relative z-10 border-t border-white/50">
                 <div>
                   <h3 className="font-montserrat font-extrabold text-sm sm:text-base tracking-wide text-[#0B2545] group-hover:text-[#00A8E8] transition-colors leading-snug">
                     {member.name}
@@ -339,13 +340,15 @@ export function Leadership() {
       {/* LEADERSHIP MEMBER DETAIL MODAL */}
       <AnimatePresence>
         {selectedLeader && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B2545]/50 backdrop-blur-md">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white border border-slate-200 shadow-2xl rounded-2xl max-w-lg w-full p-6 sm:p-8 text-left relative overflow-hidden max-h-[90vh] overflow-y-auto"
+              className="bg-white/80 backdrop-blur-2xl border border-white/60 ring-1 ring-[#00A8E8]/10 shadow-[0_24px_70px_-20px_rgba(11,37,69,0.6)] rounded-2xl max-w-lg w-full p-6 sm:p-8 text-left relative overflow-hidden max-h-[90vh] overflow-y-auto"
             >
+              {/* Glass top-light sheen */}
+              <div className="pointer-events-none absolute -top-24 -right-16 w-56 h-56 rounded-full bg-[#00A8E8]/20 blur-3xl" />
               <button
                 onClick={() => setSelectedLeader(null)}
                 className="absolute top-4 right-4 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer"

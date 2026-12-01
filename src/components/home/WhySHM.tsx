@@ -2,10 +2,18 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { 
-  ShieldCheck, Cpu, BrainCircuit, LineChart, Users, Eye, 
-  HeartHandshake, ArrowRight, X, CheckCircle, ChevronDown, ChevronUp 
+import {
+  ShieldCheck, Cpu, BrainCircuit, LineChart, Users, Eye,
+  HeartHandshake, ArrowRight, X, CheckCircle, ChevronDown, ChevronUp
 } from 'lucide-react';
+
+import securityFirstImg from '../../assets/pillers/security_first.webp';
+import enterpriseArchImg from '../../assets/pillers/enterprise_architecture.webp';
+import aiAutomationsImg from '../../assets/pillers/ai_powered_automations.webp';
+import scalableSystemsImg from '../../assets/pillers/scalable_systems.webp';
+import solutionsTeamImg from '../../assets/pillers/solutions_team.webp';
+import transparentDevImg from '../../assets/pillers/transparent_dev.webp';
+import longTermSupportImg from '../../assets/pillers/long_term_support.webp';
 
 interface PointDetail {
   icon: React.ReactNode;
@@ -29,7 +37,7 @@ export function WhySHM() {
       icon: <ShieldCheck size={20} className="text-[#00A8E8]" />,
       title: "Security First Approach",
       desc: "Our codebases undergo rigorous white-hat auditing, pen-testing, and database boundary checks matching strict ISO-27001 guidelines.",
-      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600",
+      image: securityFirstImg,
       tag: "ISO-27001 Certified",
       details: {
         overview: "We treat cyberdefense as an integral part of development. Every API endpoint, SQL database connection, and user session token is protected against OWASP Top 10 security threats.",
@@ -45,7 +53,7 @@ export function WhySHM() {
       icon: <Cpu size={20} className="text-[#0B2545]" />,
       title: "Enterprise Architecture",
       desc: "We write clean, localized, dependency-free code in PHP 8.3 and React 19 designed for high speed and multi-tenant scaling.",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=600",
+      image: enterpriseArchImg,
       tag: "Sub-500ms Speeds",
       details: {
         overview: "Our modular software architecture separates business logic from presentation layers, ensuring seamless long-term maintenance, zero bloat, and fast response times.",
@@ -61,7 +69,7 @@ export function WhySHM() {
       icon: <BrainCircuit size={20} className="text-[#00A8E8]" />,
       title: "AI Powered Automations",
       desc: "We build custom LLM endpoints and automated workflows that process client logs, replacing slow paper processes.",
-      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600",
+      image: aiAutomationsImg,
       tag: "Custom AI Engines",
       details: {
         overview: "We integrate custom AI vector pipelines into enterprise portals to automate data processing, summarize customer logs, and generate real-time predictive analytics.",
@@ -77,7 +85,7 @@ export function WhySHM() {
       icon: <LineChart size={20} className="text-[#0B2545]" />,
       title: "Highly Scalable Systems",
       desc: "Deploying multi-tenant clusters protected by Cloudflare WAF that maintain sub-second loading speeds under high traffic spikes.",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600",
+      image: scalableSystemsImg,
       tag: "99.9% Uptime SLA",
       details: {
         overview: "Our cloud deployments use auto-scaling AWS containers and global Cloudflare CDN edges to handle millions of requests simultaneously without degradation.",
@@ -93,7 +101,7 @@ export function WhySHM() {
       icon: <Users size={20} className="text-[#00A8E8]" />,
       title: "Dedicated Solutions Team",
       desc: "You consult directly with our principal architects and cybersecurity auditors who supervise your system delivery sprint by sprint.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600",
+      image: solutionsTeamImg,
       tag: "Direct Access",
       details: {
         overview: "No middle managers or outsourced support. Your project is led directly by principal software architects and senior engineers who understand your domain.",
@@ -109,7 +117,7 @@ export function WhySHM() {
       icon: <Eye size={20} className="text-[#0B2545]" />,
       title: "Transparent Development",
       desc: "Get direct staging links, version logs, and pipeline monitoring so you track real project milestones in real time.",
-      image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&q=80&w=600",
+      image: transparentDevImg,
       tag: "Real-Time Tracking",
       details: {
         overview: "We maintain 100% transparency. Every sprint release is deployed to a staging environment where your executive stakeholders can test features in real-time.",
@@ -125,7 +133,7 @@ export function WhySHM() {
       icon: <HeartHandshake size={20} className="text-[#00A8E8]" />,
       title: "Long Term Support SLA",
       desc: "We issue strict maintenance covenants, secure continuous backup configs, and optimize API indexes to ensure 99.9% uptime.",
-      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=600",
+      image: longTermSupportImg,
       tag: "24/7 SLA Support",
       details: {
         overview: "We stand behind our code. Our SLA contracts guarantee continuous system monitoring, security patch deployments, and rapid incident response.",

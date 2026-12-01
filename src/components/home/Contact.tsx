@@ -110,9 +110,11 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 md:py-32 px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200">
+    <section id="contact" className="relative py-24 md:py-32 px-6 overflow-hidden border-t border-white/60 bg-gradient-to-br from-[#EEF4FB] via-[#F6FAFE] to-[#E7F1FA]">
       {/* Ambient Lighting Glow */}
-      <div className="absolute w-[450px] h-[450px] bg-[#00A8E8]/5 rounded-full blur-[120px] top-1/4 -right-40 pointer-events-none" />
+      <div className="absolute w-[500px] h-[500px] bg-[#00A8E8]/20 rounded-full blur-[130px] top-1/4 -right-40 pointer-events-none" />
+      <div className="absolute w-[420px] h-[420px] bg-[#6D5BD0]/12 rounded-full blur-[130px] bottom-0 -left-32 pointer-events-none" />
+      <div className="absolute w-[300px] h-[300px] bg-[#0B2545]/10 rounded-full blur-[120px] top-8 left-1/3 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch text-left">
@@ -134,19 +136,19 @@ export function Contact() {
               <div className="flex flex-wrap gap-2 mb-6 text-[10px] sm:text-xs font-orbitron font-bold uppercase tracking-wider">
                 <button
                   onClick={() => setInquiryType('proposal')}
-                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'proposal' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-md' : 'border-slate-300 text-slate-700 hover:border-[#0B2545] hover:text-[#0B2545] bg-white'}`}
+                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'proposal' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-[0_6px_20px_-6px_rgba(11,37,69,0.6)]' : 'border-white/60 text-slate-700 hover:border-[#00A8E8]/50 hover:text-[#0B2545] bg-white/50 backdrop-blur-md hover:bg-white/70'}`}
                 >
                   Request Proposal
                 </button>
                 <button
                   onClick={() => setInquiryType('consultation')}
-                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'consultation' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-md' : 'border-slate-300 text-slate-700 hover:border-[#0B2545] hover:text-[#0B2545] bg-white'}`}
+                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'consultation' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-[0_6px_20px_-6px_rgba(11,37,69,0.6)]' : 'border-white/60 text-slate-700 hover:border-[#00A8E8]/50 hover:text-[#0B2545] bg-white/50 backdrop-blur-md hover:bg-white/70'}`}
                 >
                   Book Consultation
                 </button>
                 <button
                   onClick={() => setInquiryType('meeting')}
-                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'meeting' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-md' : 'border-slate-300 text-slate-700 hover:border-[#0B2545] hover:text-[#0B2545] bg-white'}`}
+                  className={`px-3.5 py-2 rounded-lg border transition-all cursor-pointer ${inquiryType === 'meeting' ? 'bg-[#0B2545] text-white border-[#0B2545] shadow-[0_6px_20px_-6px_rgba(11,37,69,0.6)]' : 'border-white/60 text-slate-700 hover:border-[#00A8E8]/50 hover:text-[#0B2545] bg-white/50 backdrop-blur-md hover:bg-white/70'}`}
                 >
                   Schedule Meeting
                 </button>
@@ -156,9 +158,9 @@ export function Contact() {
               <div className="space-y-3.5 mb-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {/* Email Card */}
-                  <Card hoverGlow={false} sweep={false} className="!p-3.5 flex items-center justify-between gap-3 bg-white border-slate-200 shadow-sm">
+                  <Card hoverGlow={false} sweep={false} className="!p-3.5 flex items-center justify-between gap-3 bg-white/60 backdrop-blur-xl border-white/50 ring-1 ring-slate-900/5 shadow-[0_8px_30px_-14px_rgba(11,37,69,0.3)] hover:bg-white/75 transition-colors">
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="p-2.5 bg-[#00A8E8]/10 rounded-xl text-[#0B2545] border border-[#00A8E8]/20 shrink-0">
+                      <div className="p-2.5 bg-[#00A8E8]/15 rounded-xl text-[#0B2545] border border-[#00A8E8]/25 shrink-0">
                         <Mail size={16} />
                       </div>
                       <div className="truncate">
@@ -178,9 +180,9 @@ export function Contact() {
                   </Card>
 
                   {/* Phone & WhatsApp Card */}
-                  <Card hoverGlow={false} sweep={false} className="!p-3.5 flex items-center justify-between gap-3 bg-white border-slate-200 shadow-sm">
+                  <Card hoverGlow={false} sweep={false} className="!p-3.5 flex items-center justify-between gap-3 bg-white/60 backdrop-blur-xl border-white/50 ring-1 ring-slate-900/5 shadow-[0_8px_30px_-14px_rgba(11,37,69,0.3)] hover:bg-white/75 transition-colors">
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-600 border border-emerald-500/20 shrink-0">
+                      <div className="p-2.5 bg-emerald-500/15 rounded-xl text-emerald-600 border border-emerald-500/25 shrink-0">
                         <Phone size={16} />
                       </div>
                       <div className="truncate">
@@ -201,7 +203,7 @@ export function Contact() {
                 </div>
 
                 {/* Location & Hours Card — with embedded Maps */}
-                <Card hoverGlow={false} sweep={false} className="!p-0 overflow-hidden bg-white border-slate-200 shadow-sm">
+                <Card hoverGlow={false} sweep={false} className="!p-0 overflow-hidden bg-white/60 backdrop-blur-xl border-white/50 ring-1 ring-slate-900/5 shadow-[0_8px_30px_-14px_rgba(11,37,69,0.3)]">
                   <div className="p-3.5 flex items-center gap-3.5">
                     <div className="p-2.5 bg-[#0B2545]/10 rounded-xl text-[#0B2545] border border-[#0B2545]/20 shrink-0">
                       <MapPin size={18} />
@@ -237,7 +239,11 @@ export function Contact() {
 
           {/* RIGHT COLUMN: The Validated Contact Form */}
           <div className="lg:col-span-7">
-            <Card hoverGlow={true} sweep={false} className="relative overflow-hidden bg-white border-slate-200 shadow-lg p-8">
+            <Card hoverGlow={true} sweep={false} className="relative overflow-hidden bg-white/70 backdrop-blur-2xl border-white/60 ring-1 ring-[#00A8E8]/10 shadow-[0_24px_70px_-24px_rgba(11,37,69,0.5)] p-8">
+              {/* Glass corner sheen */}
+              <div className="pointer-events-none absolute -top-28 -left-20 w-64 h-64 rounded-full bg-[#00A8E8]/15 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-28 -right-16 w-64 h-64 rounded-full bg-[#6D5BD0]/12 blur-3xl" />
+              <div className="relative z-10">
 
               {/* Submission State Panels */}
               {status === 'success' ? (
@@ -346,6 +352,7 @@ export function Contact() {
                   </Button>
                 </form>
               )}
+              </div>
             </Card>
           </div>
 
