@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -922,38 +922,35 @@ function CompactServiceRow({
     <button
       type="button"
       onClick={onOpenDetails}
-      className="group w-full text-left p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 dark:hover:border-[#00A8E8]/60 shadow-xs hover:shadow-lg hover:shadow-[#00A8E8]/10 transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]"
+      className="group w-full text-left p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04] hover:bg-white hover:border-[#00A8E8]/35 dark:hover:bg-white/[0.04] dark:hover:border-[#00A8E8]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.15)] dark:hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.1)] transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50 hover:-translate-y-[2px]"
       aria-label={`View details for ${service.title}`}
     >
       <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-        {/* Number Badge */}
-        <div className="shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-[#00A8E8]/15 border border-slate-200/90 dark:border-slate-700/80 group-hover:border-[#00A8E8]/40 transition-colors flex items-center justify-center">
-          <span className="font-orbitron text-[11px] sm:text-xs font-black text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] transition-colors">
+        <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100/60 dark:from-slate-800/60 dark:to-slate-800/30 group-hover:from-[#00A8E8]/[0.08] group-hover:to-[#00A8E8]/[0.15] border border-slate-200/60 dark:border-slate-700/40 group-hover:border-[#00A8E8]/30 transition-all duration-300 flex items-center justify-center">
+          <span className="font-orbitron text-xs sm:text-[13px] font-black text-slate-500 dark:text-slate-400 group-hover:text-[#00A8E8] transition-colors">
             {service.originalNumber}
           </span>
         </div>
 
-        {/* Icon & Title / Short Subtitle */}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-[#00A8E8] shrink-0 opacity-80 group-hover:opacity-100 transition-opacity">
+          <div className="flex items-center gap-2.5 mb-1">
+            <span className="text-[#00A8E8] shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
               {service.icon}
             </span>
-            <h4 className="font-montserrat font-bold text-sm sm:text-base text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8] transition-colors truncate">
+            <h4 className="font-montserrat font-bold text-sm sm:text-[15px] text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8] transition-colors truncate leading-snug">
               {service.title}
             </h4>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 font-normal truncate hidden sm:block">
+          <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400/70 font-normal line-clamp-1 hidden sm:block pl-[30px]">
             {service.desc}
           </p>
         </div>
       </div>
 
-      {/* Action Indicator Pill */}
-      <div className="shrink-0 flex items-center gap-1 text-[11px] font-orbitron font-bold text-slate-400 dark:text-slate-500 group-hover:text-[#00A8E8] transition-colors pl-2">
-        <span className="hidden md:inline uppercase tracking-wider text-[10px]">Details</span>
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-[#00A8E8] text-slate-600 dark:text-slate-300 group-hover:text-white transition-all flex items-center justify-center shadow-xs group-hover:scale-105">
-          <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+      <div className="shrink-0 flex items-center gap-2 pl-2">
+        <span className="hidden lg:inline font-orbitron text-[10px] font-bold uppercase tracking-widest text-slate-300 dark:text-slate-600 group-hover:text-[#00A8E8] transition-colors">Details</span>
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 dark:bg-slate-800/40 group-hover:bg-gradient-to-br group-hover:from-[#00A8E8] group-hover:to-[#0284C7] text-slate-400 dark:text-slate-500 group-hover:text-white transition-all duration-300 flex items-center justify-center group-hover:shadow-[0_4px_14px_-3px_rgba(0,168,232,0.35)]">
+          <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
         </div>
       </div>
     </button>
@@ -965,6 +962,23 @@ export function Services() {
   const [activeCategoryId, setActiveCategoryId] = useState<string>(SERVICE_CATEGORIES[0].id);
   const [mobileExpandedCatId, setMobileExpandedCatId] = useState<string | null>(SERVICE_CATEGORIES[0].id);
   const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
+
+  const handleCategoryChange = useCallback((catId: string) => {
+    setActiveCategoryId(catId);
+    requestAnimationFrame(() => {
+      if (rightPanelRef.current) {
+        rightPanelRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+        const rect = rightPanelRef.current.getBoundingClientRect();
+        if (rect.top < 80 || rect.top > window.innerHeight * 0.4) {
+          window.scrollTo({
+            top: window.scrollY + rect.top - 96,
+            behavior: 'smooth',
+          });
+        }
+      }
+    });
+  }, []);
 
   // Close modals on Escape key and lock body/html scroll without layout shift
   useEffect(() => {
@@ -1009,19 +1023,19 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative py-16 sm:py-20 lg:py-24 px-4 sm:px-6 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300"
+      className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#f0f5fa] via-[#f8fafc] to-[#f0f5fa] dark:from-[#040a14] dark:via-[#060e1a] dark:to-[#040a14] overflow-hidden border-t border-slate-200/60 dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Lighting Layers with Atmospheric Depth */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#e3edf7]/80 dark:from-[#040f1e]/90 via-[#f0f5fa]/40 dark:via-[#060e1a]/50 to-transparent" />
-        <div className="absolute -top-10 -left-32 sm:-left-48 w-[450px] sm:w-[750px] h-[450px] sm:h-[750px] rounded-full bg-[#00A8E8]/7 dark:bg-[#00A8E8]/10 blur-[130px] sm:blur-[160px]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] sm:w-[700px] h-[400px] sm:h-[700px] rounded-full bg-[#0284c7]/5 dark:bg-[#0284c7]/8 blur-[140px] sm:blur-[170px]" />
-        <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-[500px] sm:w-[1000px] h-[350px] rounded-full bg-[#0B2545]/4 dark:bg-[#00A8E8]/6 blur-[140px]" />
+        <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#e3edf7]/60 dark:from-[#040f1e]/80 via-transparent to-transparent" />
+        <div className="absolute -top-20 -left-40 sm:-left-56 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] rounded-full bg-[#00A8E8]/[0.06] dark:bg-[#00A8E8]/[0.08] blur-[150px] sm:blur-[180px]" />
+        <div className="absolute top-1/4 right-0 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-[#0284c7]/[0.04] dark:bg-[#0284c7]/[0.06] blur-[140px] sm:blur-[170px]" />
+        <div className="absolute -bottom-20 left-1/3 w-[500px] sm:w-[900px] h-[350px] rounded-full bg-[#0B2545]/[0.03] dark:bg-[#00A8E8]/[0.05] blur-[160px]" />
         <div
-          className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
+          className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
           style={{
-            backgroundImage: `radial-gradient(currentColor 1px, transparent 1px)`,
-            backgroundSize: '36px 36px'
+            backgroundImage: `radial-gradient(currentColor 0.8px, transparent 0.8px)`,
+            backgroundSize: '32px 32px'
           }}
         />
       </div>
@@ -1029,39 +1043,67 @@ export function Services() {
       <div className="max-w-7xl mx-auto w-full relative z-10">
 
         {/* Section Header */}
-        <div className="mb-10 sm:mb-12">
+        <div className="mb-14 sm:mb-16 lg:mb-14">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl text-left"
+            className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 lg:gap-12"
           >
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#00A8E8]" />
-              <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase">
-                Our Services
-              </span>
-              <span className="text-slate-300 dark:text-slate-700">/</span>
-              <span className="font-mono text-xs text-slate-500 uppercase">24 Enterprise Solutions</span>
+            <div className="max-w-3xl text-left">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#00A8E8]/[0.08] to-[#0284C7]/[0.05] dark:from-[#00A8E8]/[0.12] dark:to-[#0284C7]/[0.08] border border-[#00A8E8]/[0.12] dark:border-[#00A8E8]/[0.15] shadow-[0_1px_6px_-2px_rgba(0,168,232,0.1)]">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A8E8] opacity-50" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A8E8]" />
+                  </span>
+                  <span className="font-orbitron font-bold text-[11px] tracking-[0.16em] text-[#00A8E8] uppercase">
+                    Our Services
+                  </span>
+                </div>
+                <div className="h-5 w-px bg-gradient-to-b from-transparent via-slate-300/60 to-transparent dark:via-slate-700/60" />
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest">24 Enterprise Solutions</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-5 leading-[1.06] font-montserrat">
+                Technology Solutions Built{' '}
+                <br className="hidden sm:block" />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00A8E8] via-[#0ea5e9] to-[#0284C7]">
+                  Around Your Business
+                </span>
+              </h2>
+              <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300/90 leading-[1.7] max-w-2xl">
+                Explore our unified engineering, cloud, security, and digital ecosystem across 6 core domains. Select any category to view specialized services and technical capabilities.
+              </p>
             </div>
-            
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3 leading-tight font-montserrat">
-              Technology Solutions Built Around Your Business
-            </h2>
-            <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
-              Explore our unified engineering, cloud, security, and digital ecosystem across 6 core domains. Select any category to view specialized services and technical capabilities.
-            </p>
+
+            {/* Stats Capsules — desktop only */}
+            <div className="hidden lg:flex items-center gap-4 shrink-0 pb-2">
+              {[
+                { value: '6', label: 'Core Domains', icon: <Layers size={14} /> },
+                { value: '24', label: 'Services', icon: <Sparkles size={14} /> },
+                { value: '100%', label: 'In-House', icon: <Building2 size={14} /> },
+              ].map((stat) => (
+                <div key={stat.label} className="group flex flex-col items-center px-6 py-3.5 rounded-2xl bg-gradient-to-b from-white to-slate-50/80 dark:from-[#0A1424] dark:to-[#0A1424]/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-[0_4px_16px_-4px_rgba(0,20,60,0.08)] dark:shadow-[0_4px_16px_-4px_rgba(0,168,232,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(0,168,232,0.15)] transition-shadow duration-300">
+                  <span className="font-orbitron font-extrabold text-xl text-[#00A8E8] leading-none">{stat.value}</span>
+                  <div className="flex items-center gap-1 mt-1.5">
+                    <span className="text-slate-400 dark:text-slate-500">{stat.icon}</span>
+                    <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
 
         {/* ========================================================================= */}
         {/* 1. DESKTOP & TABLET SERVICE EXPLORER (Two-Column Interactive Experience)  */}
         {/* ========================================================================= */}
-        <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-start">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-start">
 
           {/* LEFT COLUMN: Compact Category Navigation (6 Domain Cards) */}
-          <div className="lg:col-span-5 flex flex-col space-y-3">
+          <div className="lg:col-span-5 flex flex-col space-y-2 p-3 pt-[88px] rounded-3xl bg-slate-50/60 dark:bg-[#060e1a]/40 border border-slate-100 dark:border-white/[0.03]">
             {SERVICE_CATEGORIES.map((cat) => {
               const isSelected = activeCategoryId === cat.id;
 
@@ -1069,121 +1111,163 @@ export function Services() {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setActiveCategoryId(cat.id)}
+                  onClick={() => handleCategoryChange(cat.id)}
                   aria-expanded={isSelected}
                   aria-controls={`service-category-panel-${cat.id}`}
-                  className={`group relative text-left p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] ${
+                  className={`group relative text-left p-4 rounded-2xl transition-all duration-300 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${
                     isSelected
-                      ? 'bg-white dark:bg-[#07111e] border-[#00A8E8] shadow-lg shadow-[#00A8E8]/10 -translate-y-0.5'
-                      : 'bg-white/70 dark:bg-[#07111e]/60 border-slate-200/80 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 hover:bg-white dark:hover:bg-[#07111e]'
+                      ? 'bg-gradient-to-br from-white to-[#f8fbff] dark:from-[#0a1628] dark:to-[#0c1a30] border-[#00A8E8]/60 shadow-[0_8px_32px_-8px_rgba(0,168,232,0.2)] dark:shadow-[0_8px_32px_-8px_rgba(0,168,232,0.12)]'
+                      : 'bg-white/80 dark:bg-[#07111e]/50 border-slate-200/60 dark:border-white/[0.06] hover:border-[#00A8E8]/35 dark:hover:border-[#00A8E8]/20 hover:bg-white dark:hover:bg-[#0a1628]/60 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
                   }`}
                 >
-                  {/* Left Active Accent Bar */}
                   {isSelected && (
                     <motion.div
                       layoutId="activeCategoryIndicator"
-                      className="absolute left-0 top-3 bottom-3 w-1.5 bg-[#00A8E8] rounded-r-full"
+                      className="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-[#00A8E8] to-[#0284C7] rounded-r-full"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
 
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`font-orbitron font-extrabold text-xs px-2 py-0.5 rounded-md border ${
-                        isSelected
-                          ? 'bg-[#00A8E8]/15 text-[#00A8E8] border-[#00A8E8]/30'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200/80 dark:border-slate-700'
-                      }`}>
-                        {cat.number}
-                      </span>
-                      <h3 className={`font-montserrat font-extrabold text-base transition-colors leading-snug ${
-                        isSelected
-                          ? 'text-[#00A8E8] dark:text-[#38bdf8]'
-                          : 'text-[#0B2545] dark:text-white group-hover:text-[#00A8E8]'
-                      }`}>
-                        {cat.name}
-                      </h3>
-                    </div>
-
-                    <span className={`shrink-0 font-orbitron text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
                       isSelected
-                        ? 'bg-[#0B2545] text-white dark:bg-sky-950 dark:text-sky-300'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                        ? 'bg-gradient-to-br from-[#00A8E8] to-[#0284C7] text-white [&_svg]:text-white shadow-md shadow-[#00A8E8]/25'
+                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 group-hover:text-[#00A8E8]'
                     }`}>
-                      {cat.serviceIds.length.toString().padStart(2, '0')} Services
-                    </span>
+                      {cat.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className={`font-montserrat font-extrabold text-[14px] transition-colors leading-snug truncate ${
+                          isSelected
+                            ? 'text-[#0B2545] dark:text-white'
+                            : 'text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8]'
+                        }`}>
+                          {cat.name}
+                        </h3>
+                        <span className={`shrink-0 font-orbitron text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider transition-all duration-300 ${
+                          isSelected
+                            ? 'bg-gradient-to-r from-[#0B2545] to-[#0a3060] text-white dark:from-[#0B2545]/90 dark:to-[#0a3060]/90 dark:text-sky-200'
+                            : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500'
+                        }`}>
+                          {cat.serviceIds.length.toString().padStart(2, '0')}
+                        </span>
+                      </div>
+                      <p className={`text-[11px] leading-relaxed line-clamp-1 mt-0.5 transition-colors ${
+                        isSelected ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400 dark:text-slate-500'
+                      }`}>
+                        {cat.shortDesc}
+                      </p>
+                    </div>
                   </div>
-
-                  <p className="text-xs text-slate-600 dark:text-slate-400 font-normal leading-relaxed pl-8 line-clamp-2">
-                    {cat.shortDesc}
-                  </p>
                 </button>
               );
             })}
           </div>
 
-          {/* RIGHT COLUMN: Active Category Services Panel (Compact, Easy-to-Scan Rows) */}
-          <div className="lg:col-span-7 flex flex-col">
+          {/* RIGHT COLUMN: Active Category Services Panel — 2-Column Card Grid with GIF Thumbnails */}
+          <div ref={rightPanelRef} className="lg:col-span-7 flex flex-col lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
             <div
               id={`service-category-panel-${activeCategory.id}`}
-              className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white/90 via-white to-slate-50/90 dark:from-[#07111e] dark:via-[#060e1a] dark:to-[#050b14] border border-slate-200/90 dark:border-white/10 shadow-xl shadow-slate-200/50 dark:shadow-none min-h-[460px] flex flex-col justify-between"
+              className="relative overflow-hidden"
             >
-              <div>
-                {/* Active Category Header Bar */}
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-slate-200/80 dark:border-white/10">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#00A8E8]/10 border border-[#00A8E8]/30 flex items-center justify-center">
-                      {activeCategory.icon}
+              {/* Active Category Header Bar */}
+              <div className="flex items-center justify-between p-4 mb-5 rounded-2xl bg-gradient-to-r from-slate-50 to-white dark:from-[#0a1628] dark:to-[#0c1a30] border border-slate-100 dark:border-white/[0.05]">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00A8E8] to-[#0284C7] text-white [&_svg]:text-white flex items-center justify-center shadow-[0_4px_16px_-4px_rgba(0,168,232,0.4)]">
+                    {activeCategory.icon}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2.5 mb-1">
+                      <span className="font-orbitron text-[11px] font-bold text-[#00A8E8] tracking-wide">
+                        Domain {activeCategory.number}
+                      </span>
+                      <div className="h-3.5 w-px bg-gradient-to-b from-transparent via-slate-300/50 to-transparent dark:via-slate-700/50" />
+                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                        {activeCategory.serviceIds.length} Available Services
+                      </span>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-orbitron text-xs font-bold text-[#00A8E8]">
-                          Domain {activeCategory.number}
-                        </span>
-                        <span className="text-slate-300 dark:text-slate-700">•</span>
-                        <span className="text-xs font-mono text-slate-500 uppercase">
-                          {activeCategory.serviceIds.length} Available Services
-                        </span>
-                      </div>
-                      <h3 className="font-montserrat font-extrabold text-xl text-[#0B2545] dark:text-white">
-                        {activeCategory.name}
-                      </h3>
-                    </div>
+                    <h3 className="font-montserrat font-extrabold text-xl sm:text-[22px] text-[#0B2545] dark:text-white leading-tight">
+                      {activeCategory.name}
+                    </h3>
                   </div>
                 </div>
-
-                {/* Instantaneously Transitioning Services Stack */}
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={activeCategory.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.14, ease: "easeOut" }}
-                    className="space-y-3"
-                  >
-                    {activeCategory.serviceIds.map((sId) => {
-                      const service = SERVICES_MAP[sId];
-                      if (!service) return null;
-
-                      return (
-                        <CompactServiceRow
-                          key={service.id}
-                          service={service}
-                          onOpenDetails={() => setSelectedServiceId(service.id)}
-                        />
-                      );
-                    })}
-                  </motion.div>
-                </AnimatePresence>
+                <div className="hidden xl:flex items-center gap-1.5 text-[10px] font-orbitron font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                  <Check size={12} className="text-emerald-500" />
+                  Active Domain
+                </div>
               </div>
 
+              {/* 2-Column Service Card Grid */}
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.div
+                  key={activeCategory.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.14, ease: "easeOut" }}
+                  className="grid grid-cols-2 gap-4"
+                >
+                  {activeCategory.serviceIds.map((sId) => {
+                    const service = SERVICES_MAP[sId];
+                    if (!service) return null;
+
+                    return (
+                      <button
+                        key={service.id}
+                        type="button"
+                        onClick={() => setSelectedServiceId(service.id)}
+                        className="group relative text-left rounded-2xl bg-white dark:bg-[#0b1729] border border-slate-200/60 dark:border-white/[0.06] hover:border-[#00A8E8]/40 dark:hover:border-[#00A8E8]/25 shadow-sm hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.18)] dark:hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.1)] transition-all duration-300 cursor-pointer overflow-hidden hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50 flex flex-col"
+                        aria-label={`View details for ${service.title}`}
+                      >
+                        {/* GIF Thumbnail */}
+                        <div className="relative h-36 xl:h-40 overflow-hidden bg-slate-100 dark:bg-slate-800/60">
+                          <ControlledServiceGif
+                            src={service.gif}
+                            alt={service.title}
+                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                          <span className="absolute top-3 left-3 font-orbitron text-[10px] font-bold text-white bg-gradient-to-r from-[#00A8E8] to-[#0284C7] px-2.5 py-1 rounded-lg shadow-md shadow-[#00A8E8]/30">
+                            {service.originalNumber}
+                          </span>
+                          <div className="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-[#00A8E8] flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
+                            <ArrowRight size={15} />
+                          </div>
+                        </div>
+
+                        {/* Card Content */}
+                        <div className="flex-1 px-4 py-3.5 border-t border-slate-100 dark:border-white/[0.04]">
+                          <div className="flex items-center gap-2 mb-1.5">
+                            <span className="text-[#00A8E8] shrink-0">
+                              {service.icon}
+                            </span>
+                            <h4 className="font-montserrat font-bold text-[13px] text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8] transition-colors leading-snug truncate">
+                              {service.title}
+                            </h4>
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400/70 leading-relaxed line-clamp-2 pl-7">
+                            {service.desc}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              </AnimatePresence>
+
               {/* Bottom Quick Help Prompt */}
-              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-medium">
-                <span>Click any service to view architectural specifications and demonstration.</span>
-                <span className="font-orbitron font-bold text-[11px] text-[#00A8E8]">
-                  SHM Solutions
-                </span>
+              <div className="relative mt-5 pt-4 flex items-center justify-between text-xs">
+                <div className="flex items-center gap-2 text-slate-400/80 dark:text-slate-500/80">
+                  <ChevronRight size={14} className="text-[#00A8E8]/50" />
+                  <span>Click any service to view full specifications</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-[#00A8E8] to-[#0284C7] opacity-40" />
+                  <span className="font-orbitron font-bold text-[10px] tracking-[0.18em] text-slate-400/60 dark:text-slate-600 uppercase">
+                    SHM Solutions
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -1193,7 +1277,7 @@ export function Services() {
         {/* ========================================================================= */}
         {/* 2. MOBILE INTERACTIVE ACCORDION (100% Touch-Optimized, No Overflows)      */}
         {/* ========================================================================= */}
-        <div className="lg:hidden flex flex-col space-y-3.5">
+        <div className="lg:hidden flex flex-col space-y-3">
           {SERVICE_CATEGORIES.map((cat) => {
             const isExpanded = mobileExpandedCatId === cat.id;
 
@@ -1202,8 +1286,8 @@ export function Services() {
                 key={cat.id}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isExpanded
-                    ? 'bg-white dark:bg-[#07111e] border-[#00A8E8]/70 shadow-md shadow-[#00A8E8]/10'
-                    : 'bg-white/80 dark:bg-[#07111e]/70 border-slate-200/90 dark:border-white/10'
+                    ? 'bg-white dark:bg-[#08111f] border-[#00A8E8]/60 shadow-[0_4px_20px_-6px_rgba(0,168,232,0.14)] dark:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
+                    : 'bg-white/80 dark:bg-[#07111e]/60 border-slate-200/70 dark:border-white/[0.06]'
                 }`}
               >
                 {/* Touch-Friendly Category Header Button */}
@@ -1214,7 +1298,7 @@ export function Services() {
                   }}
                   aria-expanded={isExpanded}
                   aria-controls={`mobile-panel-${cat.id}`}
-                  className="w-full text-left p-4 sm:p-4.5 flex items-center justify-between gap-3 min-h-[56px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]"
+                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[60px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <span className={`font-orbitron font-black text-xs px-2 py-0.5 rounded-md border shrink-0 ${
@@ -1238,10 +1322,10 @@ export function Services() {
                   </div>
 
                   {/* Expand / Collapse Icon Pill */}
-                  <div className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 border transition-colors ${
+                  <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-300 ${
                     isExpanded
-                      ? 'bg-[#00A8E8] text-white border-[#00A8E8]'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                      ? 'bg-[#00A8E8] text-white border-[#00A8E8] shadow-[0_2px_8px_-2px_rgba(0,168,232,0.4)]'
+                      : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-700/60'
                   }`}>
                     {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
                   </div>
@@ -1258,7 +1342,7 @@ export function Services() {
                       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="p-3.5 sm:p-4 pt-1 sm:pt-1 space-y-2.5 border-t border-slate-100 dark:border-white/5">
+                      <div className="p-3.5 sm:p-4 pt-2 sm:pt-2 space-y-2.5 border-t border-slate-100/80 dark:border-white/[0.04]">
                         <p className="text-xs text-slate-600 dark:text-slate-400 mb-2 px-1">
                           {cat.shortDesc}
                         </p>
@@ -1302,7 +1386,7 @@ export function Services() {
               data-lenis-prevent-touch="true"
               onWheel={(e) => e.stopPropagation()}
               onTouchMove={(e) => e.stopPropagation()}
-              className="modal-overlay fixed inset-0 z-[99999] flex items-center justify-center p-2.5 sm:p-5 md:p-6 bg-[#051223]/80 backdrop-blur-[8px] overflow-hidden"
+              className="modal-overlay fixed inset-0 z-[99999] flex items-center justify-center p-2.5 sm:p-5 md:p-6 bg-[#030a14]/75 backdrop-blur-sm overflow-hidden"
               onClick={() => setSelectedServiceId(null)}
             >
               {/* Modal Shell Container - Content-driven natural height with viewport max bounds */}
@@ -1320,30 +1404,29 @@ export function Services() {
                 data-lenis-prevent-touch="true"
                 onWheel={(e) => e.stopPropagation()}
                 onTouchMove={(e) => e.stopPropagation()}
-                className="modal-shell relative z-10 my-auto flex h-auto max-h-[92dvh] sm:max-h-[860px] w-full max-w-[1140px] min-h-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-white/12 bg-white dark:bg-[#07111e] text-left shadow-[0_25px_70px_-15px_rgba(0,0,0,0.6),0_0_45px_rgba(0,168,232,0.14)]"
+                className="modal-shell relative z-10 my-auto flex h-auto max-h-[92dvh] sm:max-h-[860px] w-full max-w-[1140px] min-h-0 flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/60 dark:border-white/[0.08] bg-white dark:bg-[#0a1628] text-left shadow-[0_32px_80px_-16px_rgba(0,0,0,0.5),0_0_50px_rgba(0,168,232,0.1)]"
               >
                 {/* 1. FIXED MODAL HEADER */}
-                <header className="modal-header flex-none shrink-0 flex items-center justify-between px-4 sm:px-7 md:px-8 py-3.5 sm:py-4 border-b border-slate-200/80 dark:border-white/10 bg-white/95 dark:bg-[#07111e]/95 backdrop-blur-md z-20">
+                <header className="modal-header flex-none shrink-0 flex items-center justify-between px-4 sm:px-7 md:px-8 py-3 sm:py-3.5 border-b border-slate-200/60 dark:border-white/[0.06] bg-white/98 dark:bg-[#0a1628]/98 backdrop-blur-xl z-20">
                   <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap pr-4">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#0B2545] text-white text-[10px] font-orbitron font-bold shadow-xs border border-white/15">
+                    <span className="px-2.5 py-1 rounded-lg bg-gradient-to-br from-[#0B2545] to-[#0a3060] text-white text-[10px] font-orbitron font-bold shadow-md shadow-[#0B2545]/30 border border-white/10">
                       {activeService.originalNumber}
                     </span>
-                    <span className="font-orbitron font-extrabold text-[11px] sm:text-xs tracking-widest text-[#00A8E8] uppercase">
+                    <span className="font-orbitron font-bold text-[10px] sm:text-[11px] tracking-[0.15em] text-[#00A8E8] uppercase">
                       {activeService.eyebrow}
                     </span>
                     <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase hidden sm:inline">
-                      SHM Engineering Service
+                    <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase hidden sm:inline tracking-wide">
+                      SHM Engineering
                     </span>
                   </div>
 
-                  {/* Clean Accessible Close Button */}
                   <button
                     onClick={() => setSelectedServiceId(null)}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-slate-200/90 dark:border-white/10 bg-slate-100/90 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors text-slate-700 dark:text-slate-200 cursor-pointer flex items-center justify-center shadow-xs shrink-0"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.04] hover:bg-red-50 dark:hover:bg-red-500/10 hover:border-red-200 dark:hover:border-red-500/20 hover:text-red-500 transition-all text-slate-500 dark:text-slate-400 cursor-pointer flex items-center justify-center shrink-0"
                     aria-label="Close service detail dialog"
                   >
-                    <X size={18} />
+                    <X size={17} />
                   </button>
                 </header>
 
@@ -1364,19 +1447,19 @@ export function Services() {
 
                     {/* LEFT COLUMN: Service Info, Tech Stack, Capabilities */}
                     <div className="lg:col-span-7 flex flex-col w-full">
-                      <h3 className="text-2xl sm:text-3xl lg:text-[30px] font-extrabold font-montserrat text-[#0B2545] dark:text-white leading-tight mb-1.5">
+                      <h3 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold font-montserrat text-[#0B2545] dark:text-white leading-tight mb-2">
                         {activeService.title}
                       </h3>
 
-                      <p className="text-xs sm:text-[13.5px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-3.5">
+                      <p className="text-[13px] sm:text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed mb-4">
                         {activeService.modalDetails.description}
                       </p>
 
                       {/* Technology / Architecture Stack */}
-                      <div className="mb-3.5">
-                        <div className="flex items-center gap-1.5 mb-1.5">
+                      <div className="mb-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]">
+                        <div className="flex items-center gap-1.5 mb-2">
                           <Layers size={13} className="text-[#00A8E8]" />
-                          <h4 className="font-orbitron font-extrabold text-[10px] sm:text-[10.5px] tracking-wider text-[#0B2545] dark:text-slate-300 uppercase">
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
                             Technologies &amp; Architecture
                           </h4>
                         </div>
@@ -1386,9 +1469,9 @@ export function Services() {
                             return (
                               <span
                                 key={tIdx}
-                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-orbitron font-extrabold tracking-wider border uppercase transition-colors shadow-2xs ${badgeStyle.bg} ${badgeStyle.border} ${badgeStyle.text}`}
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10px] font-orbitron font-bold tracking-wider border uppercase ${badgeStyle.bg} ${badgeStyle.border} ${badgeStyle.text}`}
                               >
-                                <span className={`w-1.5 h-1.5 rounded-full ${badgeStyle.dot}`} />
+                                <span className={`w-1 h-1 rounded-full ${badgeStyle.dot}`} />
                                 {tag}
                               </span>
                             );
@@ -1398,19 +1481,22 @@ export function Services() {
 
                       {/* MOBILE VISUAL PREVIEW */}
                       <div className="lg:hidden mb-4">
-                        <div className="w-full rounded-[18px] bg-gradient-to-br from-[#071322] via-slate-950 to-[#040911] border border-white/15 dark:border-white/10 shadow-[0_0_20px_rgba(0,168,232,0.1)] overflow-hidden flex flex-col p-3">
-                          <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10 mb-2">
+                        <div className="w-full rounded-2xl bg-gradient-to-br from-[#0a1a2e] via-[#071322] to-[#040c18] border border-white/[0.08] shadow-lg overflow-hidden flex flex-col p-2.5">
+                          <div className="flex items-center justify-between px-2 py-1 border-b border-white/[0.06] mb-2">
                             <div className="flex items-center gap-2">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#00A8E8] animate-ping" />
-                              <span className="text-[10px] sm:text-[11px] font-orbitron font-extrabold tracking-wider text-[#00A8E8] uppercase">
-                                Live Visual
+                              <span className="relative flex h-1.5 w-1.5">
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                              </span>
+                              <span className="text-[10px] font-orbitron font-bold tracking-[0.12em] text-white/70 uppercase">
+                                Preview
                               </span>
                             </div>
-                            <span className="text-[11px] sm:text-xs font-montserrat font-medium text-slate-400 truncate max-w-[160px] text-right">
+                            <span className="text-[10px] font-mono text-white/30 truncate max-w-[140px] text-right">
                               {activeService.title}
                             </span>
                           </div>
-                          <div className="relative w-full h-[190px] sm:h-[220px] rounded-xl overflow-hidden bg-slate-950 border border-white/10 flex items-center justify-center">
+                          <div className="relative w-full h-[190px] sm:h-[220px] rounded-xl overflow-hidden bg-slate-950/80 border border-white/[0.05] flex items-center justify-center">
                             <img
                               key={`mobile-modal-visual-${activeService.id}`}
                               src={activeService.gif}
@@ -1424,20 +1510,22 @@ export function Services() {
                       </div>
 
                       {/* WHAT WE BUILD Section */}
-                      <div className="mb-3.5">
-                        <div className="flex items-center gap-1.5 mb-2">
-                          <CheckCircle2 size={14} className="text-[#00A8E8]" />
-                          <h4 className="font-orbitron font-extrabold text-[10.5px] sm:text-[11px] tracking-wider text-[#0B2545] dark:text-slate-100 uppercase">
+                      <div className="mb-4">
+                        <div className="flex items-center gap-1.5 mb-2.5">
+                          <CheckCircle2 size={14} className="text-emerald-500" />
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
                             What We Build &amp; Deploy
                           </h4>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           {activeService.modalDetails.whatWeBuild.map((item, idx) => (
                             <div
                               key={idx}
-                              className="flex items-start gap-2 py-1.5 px-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-800 text-xs sm:text-[12px] text-slate-700 dark:text-slate-200 leading-snug"
+                              className="flex items-start gap-2.5 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-50/50 to-transparent dark:from-emerald-500/[0.04] dark:to-transparent border border-emerald-200/40 dark:border-emerald-500/[0.08] text-[12.5px] text-slate-700 dark:text-slate-200 leading-snug"
                             >
-                              <Check size={13} className="text-emerald-500 dark:text-emerald-400 shrink-0 mt-0.5" />
+                              <div className="shrink-0 w-4.5 h-4.5 rounded-md bg-emerald-500/10 dark:bg-emerald-500/15 flex items-center justify-center mt-0.5">
+                                <Check size={11} className="text-emerald-600 dark:text-emerald-400" />
+                              </div>
                               <span>{item}</span>
                             </div>
                           ))}
@@ -1446,17 +1534,17 @@ export function Services() {
 
                       {/* KEY CAPABILITIES Section */}
                       <div className="mb-1">
-                        <div className="flex items-center gap-1.5 mb-1.5">
+                        <div className="flex items-center gap-1.5 mb-2">
                           <Sparkles size={13} className="text-[#00A8E8]" />
-                          <h4 className="font-orbitron font-extrabold text-[10px] sm:text-[10.5px] tracking-wider text-[#0B2545] dark:text-slate-300 uppercase">
-                            Key Capabilities &amp; Standards
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
+                            Key Capabilities
                           </h4>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           {activeService.modalDetails.keyCapabilities.map((cap, cIdx) => (
                             <span
                               key={cIdx}
-                              className="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 text-[9.5px] font-mono font-bold uppercase border border-slate-200/90 dark:border-slate-700"
+                              className="px-2.5 py-1 rounded-lg bg-slate-100/80 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 text-[10px] font-mono font-semibold uppercase border border-slate-200/60 dark:border-white/[0.06] tracking-wide"
                             >
                               {cap}
                             </span>
@@ -1466,21 +1554,25 @@ export function Services() {
                     </div>
 
                     {/* DESKTOP RIGHT COLUMN: Live Animated Visual Screen */}
-                    <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center w-full px-2 py-1">
-                      <div className="w-full max-w-[400px] rounded-[22px] bg-gradient-to-br from-[#071322] via-slate-950 to-[#040911] border border-slate-200/80 dark:border-white/15 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5),0_0_35px_rgba(0,168,232,0.12)] overflow-hidden flex flex-col p-3.5 relative">
-                        <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-white/10 mb-2.5">
+                    <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-start w-full pt-1">
+                      <div className="w-full rounded-2xl bg-gradient-to-br from-[#0a1a2e] via-[#071322] to-[#040c18] border border-white/[0.08] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col p-3 relative">
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#00A8E8]/[0.03] to-transparent pointer-events-none" />
+                        <div className="relative flex items-center justify-between px-2 py-1.5 border-b border-white/[0.06] mb-2">
                           <div className="flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#00A8E8] animate-ping" />
-                            <span className="text-[10px] sm:text-[11px] font-orbitron font-extrabold tracking-wider text-white uppercase">
-                              Live Demonstration
+                            <span className="relative flex h-1.5 w-1.5">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                            </span>
+                            <span className="text-[10px] font-orbitron font-bold tracking-[0.12em] text-white/70 uppercase">
+                              Preview
                             </span>
                           </div>
-                          <span className="text-[11px] font-mono text-[#38bdf8]">
-                            SHM Engineering Lab
+                          <span className="text-[10px] font-mono text-white/30 tracking-wide">
+                            SHM Lab
                           </span>
                         </div>
 
-                        <div className="relative w-full h-[240px] lg:h-[270px] rounded-xl overflow-hidden bg-slate-950 border border-white/10 flex items-center justify-center">
+                        <div className="relative w-full h-[260px] lg:h-[280px] rounded-xl overflow-hidden bg-slate-950/80 border border-white/[0.05] flex items-center justify-center">
                           <img
                             key={`desktop-modal-visual-${activeService.id}`}
                             src={activeService.gif}
@@ -1497,13 +1589,13 @@ export function Services() {
                 </main>
 
                 {/* 3. FIXED CTA FOOTER */}
-                <footer className="modal-footer flex-none shrink-0 px-4 sm:px-7 md:px-8 py-3.5 sm:py-4.5 bg-slate-50/95 dark:bg-[#050e18]/95 border-t border-slate-200/80 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 z-20">
+                <footer className="modal-footer flex-none shrink-0 px-4 sm:px-7 md:px-8 py-3.5 sm:py-4 bg-slate-50/80 dark:bg-[#060e1a]/80 backdrop-blur-sm border-t border-slate-200/50 dark:border-white/[0.05] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 z-20">
                   <div className="flex flex-col">
-                    <h4 className="text-[13.5px] sm:text-[15px] font-extrabold font-montserrat text-[#0B2545] dark:text-white">
+                    <h4 className="text-sm sm:text-[15px] font-bold font-montserrat text-[#0B2545] dark:text-white">
                       Ready to discuss your project?
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
-                      Let's understand your requirement and explore the right technology approach.
+                    <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-500">
+                      Let's explore the right technology approach together.
                     </p>
                   </div>
                   <button
@@ -1511,10 +1603,10 @@ export function Services() {
                       setSelectedServiceId(null);
                       navigate('/contact');
                     }}
-                    className="group cursor-pointer px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-[13px] font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#0B2545] via-[#092c57] to-[#00A8E8] hover:from-[#081d37] hover:to-[#00b4f0] border border-[#0B2545]/20 shadow-[0_2px_10px_rgba(11,37,69,0.18)] hover:shadow-[0_4px_16px_rgba(0,168,232,0.28)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
+                    className="group cursor-pointer px-6 py-2.5 sm:py-2.5 rounded-xl text-xs sm:text-[12px] font-bold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284C7] hover:from-[#00b4f0] hover:to-[#0294d8] shadow-[0_2px_12px_rgba(0,168,232,0.25)] hover:shadow-[0_4px_20px_rgba(0,168,232,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
                   >
                     <span>Get Free Consultation</span>
-                    <ChevronRight size={15} className="text-[#00A8E8] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </footer>
               </motion.div>

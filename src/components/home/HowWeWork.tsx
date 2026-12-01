@@ -200,7 +200,7 @@ export function HowWeWork() {
     <section
       id="how-we-work"
       ref={sectionRef}
-      className="relative min-h-dvh lg:h-dvh lg:max-h-[1080px] flex flex-col px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden transition-colors duration-300"
+      className="relative lg:h-dvh lg:max-h-[1080px] flex flex-col px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-14 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden transition-colors duration-300"
     >
       {/* Background mesh */}
       <div className="absolute inset-0 pointer-events-none z-0" aria-hidden="true">
@@ -253,11 +253,44 @@ export function HowWeWork() {
           </div>
         </motion.div>
 
+        {/* ── Mobile stage selector — compact grid showing all 9 ── */}
+        <div className="lg:hidden mb-4 shrink-0">
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+            {STAGES.map((stage, idx) => {
+              const isActive = activeStageIndex === idx;
+              return (
+                <button
+                  key={stage.id}
+                  onClick={() => { setIsPaused(true); setActiveStageIndex(idx); }}
+                  className={`flex flex-col items-center gap-0.5 px-1 py-2 rounded-xl text-center transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gradient-to-b from-[#00A8E8] to-[#0284C7] text-white shadow-md shadow-[#00A8E8]/25'
+                      : 'bg-white dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700'
+                  }`}
+                >
+                  <span className="font-orbitron font-bold text-[10px] leading-none">{stage.step}</span>
+                  <span className="text-[9px] sm:text-[10px] font-semibold leading-tight truncate w-full">{stage.title}</span>
+                </button>
+              );
+            })}
+          </div>
+          {/* Mobile progress bar */}
+          <div className="mt-2 h-[2px] rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+            <motion.div
+              key={`mprog-${activeStageIndex}-${isPaused}`}
+              initial={{ width: "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ duration: isPaused ? 0 : 4, ease: "linear" }}
+              className="h-full bg-[#00A8E8]"
+            />
+          </div>
+        </div>
+
         {/* ── Main content: stages list (left) + visual (right) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 flex-1 min-h-0">
 
-          {/* Left — 9 compact stage rows */}
-          <div className="order-2 lg:order-1 flex flex-col min-h-0 overflow-hidden">
+          {/* Left — 9 compact stage rows (desktop only) */}
+          <div className="hidden lg:flex order-1 flex-col min-h-0 overflow-hidden">
             <div className="flex flex-col gap-0.5 overflow-y-auto scrollbar-none flex-1 pr-1">
               {STAGES.map((stage, idx) => {
                 const isActive = activeStageIndex === idx;
@@ -329,8 +362,8 @@ export function HowWeWork() {
             </div>
           </div>
 
-          {/* Right — Visual panel (fills remaining height) */}
-          <div className="order-1 lg:order-2 flex flex-col min-h-0">
+          {/* Right — Visual panel */}
+          <div className="lg:order-2 flex flex-col min-h-0">
             <div className="flex-1 min-h-0 rounded-2xl sm:rounded-3xl bg-white dark:bg-[#091220] border border-slate-200/60 dark:border-slate-700/40 shadow-2xl shadow-slate-900/[0.08] dark:shadow-black/[0.3] overflow-hidden flex flex-col ring-1 ring-black/[0.03] dark:ring-white/[0.03]">
 
               <AnimatePresence mode="wait">
@@ -342,8 +375,8 @@ export function HowWeWork() {
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="flex-1 min-h-0 flex flex-col"
                 >
-                  {/* Photo — reduced height */}
-                  <div className="relative h-[55%] sm:h-[58%] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  {/* Photo */}
+                  <div className="relative h-48 sm:h-56 lg:h-[58%] overflow-hidden bg-slate-100 dark:bg-slate-800">
                     <img
                       src={currentStage.image}
                       alt={currentStage.imageAlt}
@@ -369,14 +402,14 @@ export function HowWeWork() {
                   </div>
 
                   {/* Info panel */}
-                  <div className="flex-1 flex flex-col justify-center px-5 py-4 sm:px-6 sm:py-5 border-t border-slate-100 dark:border-slate-800/70 bg-gradient-to-b from-transparent to-slate-50/50 dark:to-slate-900/20">
+                  <div className="flex-1 flex flex-col justify-center px-4 py-3.5 sm:px-6 sm:py-5 border-t border-slate-100 dark:border-slate-800/70 bg-gradient-to-b from-transparent to-slate-50/50 dark:to-slate-900/20">
                     <span className="text-[9px] font-orbitron font-bold text-[#00A8E8] uppercase tracking-[0.2em] mb-1.5">
                       {currentStage.category}
                     </span>
-                    <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                    <p className="text-[13px] sm:text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed mb-3 sm:mb-4">
                       {currentStage.desc}
                     </p>
-                    <div className="flex flex-wrap gap-x-5 gap-y-2">
+                    <div className="flex flex-wrap gap-x-4 sm:gap-x-5 gap-y-2">
                       {currentStage.deliverables.map((del) => (
                         <span key={del} className="inline-flex items-center gap-1.5 text-[11px] sm:text-[12px] font-medium text-slate-700 dark:text-slate-300">
                           <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
