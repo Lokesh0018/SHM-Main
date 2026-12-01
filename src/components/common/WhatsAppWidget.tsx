@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
-// Official WhatsApp brand SVG Icon helper
+// Official WhatsApp brand glyph (Simple Icons)
 function WhatsAppIcon({ size = 20, className = "" }: { size?: number; className?: string }) {
   return (
     <svg
@@ -11,8 +11,9 @@ function WhatsAppIcon({ size = 20, className = "" }: { size?: number; className?
       height={size}
       fill="currentColor"
       className={className}
+      aria-hidden="true"
     >
-      <path d="M12.012 2c-5.506 0-9.988 4.482-9.988 9.988 0 1.76.459 3.473 1.332 4.992L2 22l5.163-1.355c1.472.803 3.129 1.228 4.842 1.228h.005c5.506 0 9.988-4.482 9.988-9.988C22 6.482 17.518 2 12.012 2zm6.275 14.184c-.255.72-1.488 1.4-2.032 1.488-.5.08-1.152.128-3.328-.736-2.784-1.104-4.576-3.92-4.712-4.104-.136-.184-1.112-1.48-1.112-2.824 0-1.344.704-2.008.952-2.28.248-.272.544-.336.728-.336h.52c.168 0 .392.008.568.424.184.432.632 1.544.688 1.656.056.112.096.24.016.4-.08.16-.168.328-.272.456-.112.12-.24.256-.344.368-.112.112-.232.232-.104.456.128.224.568.936 1.224 1.52.848.752 1.56.984 1.784 1.104.224.12.352.096.48-.048.128-.152.56-1.144.712-1.392.152-.24.312-.2.52-.12.208.08 1.32.624 1.544.736.224.112.376.168.432.264.056.096.056.552-.2 1.272z" />
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg>
   );
 }
@@ -62,7 +63,9 @@ export function WhatsAppWidget() {
               </div>
 
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close chat"
                 className="p-1 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer relative z-10"
               >
                 <X size={18} />
@@ -101,24 +104,39 @@ export function WhatsAppWidget() {
         )}
       </AnimatePresence>
 
-      {/* Floating Action Trigger Button */}
+      {/* Floating Action Trigger Button — compact, icon only */}
       <motion.button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.95 }}
-        className="relative group flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all cursor-pointer border-2 border-white"
-        aria-label="Contact on WhatsApp"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.94 }}
+        className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#2EE07A] to-[#1DA851] text-white ring-4 ring-white shadow-[0_10px_28px_-6px_rgba(29,168,81,0.6)] transition-shadow duration-200 hover:shadow-[0_14px_32px_-6px_rgba(29,168,81,0.75)] focus:outline-none focus-visible:ring-[#0B2545]/40"
+        aria-label={isOpen ? 'Close WhatsApp chat' : 'Chat with us on WhatsApp'}
+        aria-expanded={isOpen}
+        title="Chat on WhatsApp"
       >
-        <WhatsAppIcon size={24} className="animate-pulse" />
-        <span className="hidden sm:inline-block font-extrabold text-xs tracking-wider uppercase">
-          WhatsApp Us
-        </span>
+        {/* Soft attention ring (hidden while open; disabled for reduced motion) */}
+        {!isOpen && (
+          <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[#25D366]/40 motion-safe:animate-ping [animation-duration:2.4s]" />
+        )}
 
-        {/* Notification Ping Badge */}
-        <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-          <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-white" />
-        </span>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={isOpen ? 'close' : 'wa'}
+            initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
+            animate={{ opacity: 1, rotate: 0, scale: 1 }}
+            exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
+            transition={{ duration: 0.18 }}
+            className="relative flex"
+          >
+            {isOpen ? <X size={24} strokeWidth={2.5} aria-hidden="true" /> : <WhatsAppIcon size={28} />}
+          </motion.span>
+        </AnimatePresence>
+
+        {/* Online status dot */}
+        {!isOpen && (
+          <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-300" />
+        )}
       </motion.button>
     </div>
   );

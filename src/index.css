@@ -210,6 +210,26 @@ html.dark {
     50% { transform: translateY(-8px); }
   }
 
+  /* Footer: slow drifting aurora blobs + rotating logo ring */
+  @keyframes footerAuroraA {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(8%, -6%, 0) scale(1.08); }
+    66% { transform: translate3d(-5%, 5%, 0) scale(0.95); }
+  }
+
+  @keyframes footerAuroraB {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-10%, -8%, 0) scale(1.12); }
+  }
+
+  @keyframes footerRingSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  .animate-footer-aurora-a { animation: footerAuroraA 26s ease-in-out infinite; will-change: transform; }
+  .animate-footer-aurora-b { animation: footerAuroraB 32s ease-in-out infinite; will-change: transform; }
+  .animate-footer-ring { animation: footerRingSpin 8s linear infinite; }
+
   .animate-gradient-flow {
     background-size: 200% 200%;
     animation: gradientFlow 6s ease infinite;
