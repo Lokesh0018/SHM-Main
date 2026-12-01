@@ -163,7 +163,8 @@ export function Navbar() {
     isProductDetailPage ||
     location.pathname === '/careers' ||
     location.pathname.startsWith('/careers/') ||
-    location.pathname === '/contact';
+    location.pathname === '/contact' ||
+    location.pathname === '/services';
 
   const getNavColor = (isActive: boolean) => {
     if (isActive) {
