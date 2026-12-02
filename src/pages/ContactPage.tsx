@@ -1,7 +1,7 @@
 import { Contact } from '../components/home/Contact';
 import { FAQ } from '../components/home/FAQ';
-import { Mail, Phone, MapPin, MessageSquare } from 'lucide-react';
-import contactHeroBg from '../assets/contact-hero-bg.jpg';
+import { Mail, Phone, MapPin, MessageSquare, ArrowRight, ArrowDown, Clock } from 'lucide-react';
+import contactHeroBg from '../assets/contact-hero-bg.webp';
 
 // Structured Content Config for easily editing text and metadata later
 export const contactHeroContent = {
@@ -26,7 +26,7 @@ export const contactHeroContent = {
       id: "email",
       icon: "mail",
       title: "Email Us",
-      description: "Drop us a message",
+      description: "info@shmtechnologies.com",
       href: "mailto:info@shmtechnologies.com",
       target: undefined,
       rel: undefined
@@ -35,7 +35,7 @@ export const contactHeroContent = {
       id: "phone",
       icon: "phone",
       title: "Call Us",
-      description: "Speak to our team",
+      description: "+91 8985756795",
       href: "tel:+918985756795",
       target: undefined,
       rel: undefined
@@ -44,7 +44,7 @@ export const contactHeroContent = {
       id: "location",
       icon: "location",
       title: "Visit Us",
-      description: "Our office location",
+      description: "Madhurawada, Visakhapatnam",
       href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
         "SHM Technologies, R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, Andhra Pradesh 530048"
       )}`,
@@ -55,7 +55,7 @@ export const contactHeroContent = {
       id: "chat",
       icon: "chat",
       title: "Chat With Us",
-      description: "We're here 24/7",
+      description: "Message us on WhatsApp",
       href: `https://wa.me/918985756795?text=${encodeURIComponent(
         "Hello SHM Technologies! I would like to connect with your team."
       )}`,
@@ -67,7 +67,7 @@ export const contactHeroContent = {
 
 /**
  * Dedicated Contact Page (/contact)
- * Features full-width cinematic hero background with responsive HTML content and interactive cards
+ * Photo-backed hero with clear calls to action and real contact channels, then the form and FAQ
  */
 export function ContactPage() {
   return (
@@ -84,108 +84,124 @@ export function ContactPage() {
       />
 
       {/* ========================================================================= */}
-      {/* 1. CONTACT HERO SECTION: LET'S BUILD WHAT'S NEXT TOGETHER                 */}
+      {/* 1. CONTACT HERO: photo-backed, left-aligned message + contact channels    */}
       {/* ========================================================================= */}
       <section
-        className="relative w-full min-h-screen min-h-[720px] overflow-hidden flex items-center bg-cover border-b border-slate-200/80 dark:border-white/10 select-none"
-        style={{
-          backgroundImage: `url(${contactHeroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: '55% center',
-          backgroundRepeat: 'no-repeat'
-        }}
+        aria-labelledby="contact-hero-heading"
+        className="relative isolate flex min-h-[680px] w-full items-center overflow-hidden border-b border-slate-200/80 dark:border-white/10 lg:min-h-[760px]"
       >
-        {/* Full Hero Background Artwork Layer */}
+        {/* Background photo */}
         <img
           src={contactHeroBg}
-          alt="SHM Technologies Corporate Workspace - Contact Solutions Team"
-          className="absolute inset-0 w-full h-full object-cover object-[55%_center] z-0 select-none pointer-events-none filter-none"
-          style={{
-            opacity: 1,
-            filter: 'none',
-            mixBlendMode: 'normal',
-          }}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 h-full w-full select-none object-cover object-[68%_center] lg:object-[60%_center]"
           loading="eager"
-          decoding="sync"
+          decoding="async"
           draggable={false}
         />
 
-        {/* Top Navbar subtle readability shadow gradient overlay */}
-        <div
-          className="absolute top-0 left-0 right-0 h-28 pointer-events-none z-1"
-          style={{
-            background: 'linear-gradient(180deg, rgba(6,14,26,0.45) 0%, transparent 100%)'
-          }}
-          aria-hidden="true"
-        />
+        {/* Readability overlays: strong on the text side, lighter over the team on the right */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute inset-0 bg-[#06101f]/55 lg:bg-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06101f]/95 via-[#06101f]/75 to-[#06101f]/10 lg:via-[#06101f]/60 lg:to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#06101f]/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#06101f]/80 to-transparent" />
+          <div className="absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-[#00A8E8]/15 blur-[120px]" />
+        </div>
 
-        {/* Subtle Left-Side Blue/Dark Atmospheric Readability Gradient Overlay */}
-        <div 
-          className="absolute top-0 left-0 w-full sm:w-4/5 md:w-3/4 lg:w-3/5 max-w-3xl h-full pointer-events-none z-1"
-          style={{
-            background: 'linear-gradient(90deg, rgba(6,14,26,0.72) 0%, rgba(6,14,26,0.48) 32%, rgba(6,14,26,0.18) 60%, transparent 85%)'
-          }}
-          aria-hidden="true" 
-        />
+        <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pt-36 lg:px-8 lg:pb-20 lg:pt-40">
+          <div className="flex max-w-2xl flex-col items-start text-left">
 
-        {/* Hero Content Layer */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-14 sm:pb-16 select-text">
-          <div className="max-w-xl lg:max-w-2xl flex flex-col items-start text-left">
-            
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 text-xs font-bold font-orbitron tracking-widest text-[#00A8E8] uppercase mb-4">
-              <span className="w-5 h-[2px] bg-[#00A8E8]" />
-              <span>{contactHeroContent.eyebrow}</span>
-            </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/40 bg-[#00A8E8]/15 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#7DD8FF] backdrop-blur-md">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-[#00A8E8] opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00A8E8]" />
+              </span>
+              {contactHeroContent.eyebrow}
+            </span>
 
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12] mb-4 font-montserrat drop-shadow-md">
-              {contactHeroContent.title.line1} <br />
-              {contactHeroContent.title.line2} <br />
-              <span className="text-[#00A8E8]">
+            {/* Heading */}
+            <h1
+              id="contact-hero-heading"
+              className="mt-6 font-montserrat text-[40px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[60px]"
+            >
+              {contactHeroContent.title.line1}{' '}
+              <span className="sm:block">{contactHeroContent.title.line2}</span>{' '}
+              <span className="bg-gradient-to-r from-[#5FD0FF] to-[#00A8E8] bg-clip-text text-transparent">
                 {contactHeroContent.title.accent}
               </span>
             </h1>
 
-            {/* Supporting Copy */}
-            <p className="text-sm sm:text-base text-slate-200 font-medium leading-relaxed max-w-lg mb-8 drop-shadow-sm whitespace-pre-line">
+            {/* Supporting copy */}
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
               {contactHeroContent.description}
             </p>
 
-            {/* 4 Interactive Contact Action Cards */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 max-w-2xl w-full">
-              {contactHeroContent.actions.map((action) => {
-                return (
+            {/* Primary actions */}
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+              <button
+                type="button"
+                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#00A8E8] px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#04223F] shadow-[0_10px_28px_-8px_rgba(0,168,232,0.7)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101f]"
+              >
+                Send a Message
+                <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
+              </button>
+              <a
+                href={contactHeroContent.actions.find((a) => a.id === 'chat')?.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-8 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101f]"
+              >
+                WhatsApp Us
+                <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </div>
+
+            {/* Contact channels */}
+            <ul className="mt-10 grid w-full grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Ways to reach us">
+              {contactHeroContent.actions.map((action) => (
+                <li key={action.id}>
                   <a
-                    key={action.id}
                     href={action.href}
                     target={action.target}
                     rel={action.rel}
-                    className="group relative flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl bg-slate-900/60 dark:bg-slate-900/70 border border-white/15 hover:border-[#00A8E8]/70 hover:bg-slate-900/85 hover:shadow-[0_8px_24px_rgba(0,168,232,0.20)] hover:-translate-y-1 transition-all duration-300 backdrop-blur-md cursor-pointer text-left focus:outline-none focus:ring-2 focus:ring-[#00A8E8]"
+                    className="group flex h-full items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-colors duration-200 hover:border-[#00A8E8]/60 hover:bg-white/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]"
                   >
-                    <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/15 border border-[#00A8E8]/30 flex items-center justify-center text-[#00A8E8] group-hover:scale-110 group-hover:bg-[#00A8E8]/25 transition-all mb-2.5 shrink-0">
-                      {action.icon === 'mail' && <Mail size={17} className="text-[#00A8E8]" />}
-                      {action.icon === 'phone' && <Phone size={17} className="text-[#00A8E8]" />}
-                      {action.icon === 'location' && <MapPin size={17} className="text-[#00A8E8]" />}
-                      {action.icon === 'chat' && <MessageSquare size={17} className="text-[#00A8E8]" />}
-                    </div>
-                    <div>
-                      <h3 className="text-xs sm:text-sm font-extrabold text-white group-hover:text-[#00A8E8] transition-colors font-montserrat tracking-tight">
-                        {action.title}
-                      </h3>
-                      <p className="text-[11px] text-slate-300 font-medium mt-0.5 leading-snug line-clamp-1">
-                        {action.description}
-                      </p>
-                    </div>
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
+                        action.icon === 'chat'
+                          ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-300'
+                          : 'border-[#00A8E8]/35 bg-[#00A8E8]/15 text-[#7DD8FF]'
+                      }`}
+                    >
+                      {action.icon === 'mail' && <Mail size={19} aria-hidden="true" />}
+                      {action.icon === 'phone' && <Phone size={19} aria-hidden="true" />}
+                      {action.icon === 'location' && <MapPin size={19} aria-hidden="true" />}
+                      {action.icon === 'chat' && <MessageSquare size={19} aria-hidden="true" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-bold uppercase tracking-widest text-slate-400">{action.title}</span>
+                      <span className="mt-0.5 block truncate text-sm font-bold text-white sm:text-[15px]">{action.description}</span>
+                    </span>
+                    <ArrowRight size={16} className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
                   </a>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ul>
 
-            {/* Subtle Brand Bottom Line */}
-            <div className="flex items-center gap-3 text-[11px] font-orbitron font-bold tracking-widest text-slate-400 uppercase mt-8 pt-4 border-t border-white/10 select-none">
-              <span className="w-5 h-[2px] bg-[#00A8E8]" />
-              <span>PEOPLE &nbsp;|&nbsp; TECHNOLOGY &nbsp;|&nbsp; IMPACT</span>
+            {/* Response note + brand line */}
+            <div className="mt-8 flex w-full flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-5">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-slate-300">
+                <Clock size={15} className="text-[#7DD8FF]" aria-hidden="true" />
+                Typically replies within 24 hours
+              </span>
+              <span className="inline-flex items-center gap-2 font-orbitron text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                <span className="h-[2px] w-5 bg-[#00A8E8]" aria-hidden="true" />
+                People · Technology · Impact
+              </span>
             </div>
 
           </div>
