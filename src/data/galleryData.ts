@@ -1,6 +1,6 @@
 /**
  * Gallery content: photos grouped by campus event.
- * Images live in /public/images/gallery/<event>/ as WebP — `<name>.webp` (≤2400px, lightbox)
+ * Images live in /public/images/gallery/<event>/ as WebP — `<name>.webp` (up to 3840px wide, lightbox)
  * and `<name>-thumb.webp` (≤960px, grids / hero deck).
  */
 
@@ -124,6 +124,26 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     ],
   },
   {
+    id: 'lbrce',
+    kind: 'campus' as const,
+    label: 'LBRCE',
+    title: 'SHM Technologies Campus Session',
+    location: 'Mylavaram',
+    summary:
+      'A company presentation to a packed seminar hall at Lakireddy Bali Reddy College of Engineering — introducing SHM Technologies, our leadership and the work we do, followed by interaction with students.',
+    highlights: ['Company presentation', 'Packed seminar hall', 'Student interaction'],
+    cover: 'lbrce-campus-administrative-building',
+    coverPosition: '50% 45%',
+    photos: [
+      photo('lbrce', 'lbrce-company-presentation', 'Company presentation', 'SHM speaker presenting the company leadership slide on stage beside the LBRCE lectern', 3840, 2160),
+      photo('lbrce', 'lbrce-seminar-hall-audience', 'A packed seminar hall', 'Seminar hall at LBRCE filled with students attending the SHM session', 3840, 2160),
+      photo('lbrce', 'lbrce-campus-administrative-building', 'LBRCE campus', 'Domed administrative building at Lakireddy Bali Reddy College of Engineering with the “I love LBRCE” sign in front', 3840, 2880),
+      photo('lbrce', 'lbrce-shm-team-on-campus', 'SHM team on campus', 'Three SHM team members seated together on campus during the visit', 3840, 2160),
+      photo('lbrce', 'lbrce-students-in-seminar-hall', 'Students in the hall', 'Students seated in the LBRCE seminar hall with an SHM team member standing at the front', 3840, 2160),
+      photo('lbrce', 'lbrce-speaker-addressing-students', 'Addressing the students', 'SHM speaker addressing students from the stage at LBRCE', 3840, 2160),
+    ],
+  },
+  {
     id: 'vinayaka-chaturthi',
     kind: 'celebration' as const,
     label: 'Vinayaka Chaturthi',
@@ -161,6 +181,7 @@ const HIGHLIGHT_IDS = [
   'sankethika-kali-linux-demo',
   'vinayaka-chaturthi-pooja-offering',
   'bits-ai-workshop-speaker-felicitation',
+  'lbrce-company-presentation',
 ];
 
 export const GALLERY_HIGHLIGHTS: GalleryPhoto[] = HIGHLIGHT_IDS
