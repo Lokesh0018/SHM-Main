@@ -440,7 +440,6 @@ const NAV_LINKS = [
   { name: 'Services & Tech Stack', path: '/services' },
   { name: 'Our Products', path: '/products' },
   { name: 'Our Clients', path: '/clients' },
-  { name: 'Careers', path: '/careers' },
   { name: 'Contact Us', path: '/contact' },
 ];
 
@@ -501,7 +500,7 @@ const SOCIAL_LINKS: { name: string; href: string; hover: string; icon: ReactNode
 
 function FooterHeading({ children }: { children: ReactNode }) {
   return (
-    <h4 className="mb-5 flex items-center gap-2.5 font-montserrat text-xs font-extrabold uppercase tracking-widest text-[#0B2545]">
+    <h4 className="mb-3 flex items-center gap-2.5 font-montserrat text-xs font-extrabold uppercase tracking-widest text-[#0B2545] sm:mb-5">
       <span className="h-3.5 w-1 rounded-full bg-[#00A8E8]" aria-hidden="true" />
       {children}
     </h4>
@@ -512,7 +511,7 @@ function FooterLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link
       to={to}
-      className="group relative inline-flex py-0.5 text-sm font-medium text-slate-600 transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:text-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 rounded"
+      className="group relative inline-flex py-2 text-sm font-medium leading-snug text-slate-600 sm:py-0.5 transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:text-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 rounded"
     >
       {children}
       <span
@@ -536,7 +535,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative z-10 border-t border-slate-200 bg-slate-100 pt-16 pb-10 px-4 sm:px-6 overflow-hidden">
+    <footer className="relative z-10 border-t border-slate-200 bg-slate-100 pt-10 pb-28 px-4 sm:pt-16 sm:pb-10 sm:px-6 overflow-hidden">
       {/* Animated aurora + data-network background */}
       <FooterNetworkBackground />
 
@@ -553,7 +552,7 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mb-16 overflow-hidden rounded-3xl border border-white/10 bg-[#0B2545] text-white shadow-[0_30px_80px_-30px_rgba(11,37,69,0.65)]"
+          className="relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0B2545] text-white shadow-[0_30px_80px_-30px_rgba(11,37,69,0.65)] sm:mb-16 sm:rounded-3xl"
         >
           {/* Decorative layers */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#0D3059] to-[#0F4470]" />
@@ -582,7 +581,7 @@ export function Footer() {
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-indigo-500/15 blur-[110px]" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00A8E8]/70 to-transparent" />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 p-7 sm:p-10 lg:p-14">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-8 lg:gap-12 p-5 sm:p-10 lg:p-14">
 
             {/* Left: message */}
             <div className="lg:col-span-7 text-left">
@@ -590,7 +589,7 @@ export function Footer() {
                 <Sparkles size={12} aria-hidden="true" />
                 Let's Build Something Great
               </span>
-              <h3 className="mt-5 font-montserrat text-[28px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white">
+              <h3 className="mt-4 sm:mt-5 font-montserrat text-[26px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white">
                 Ready to Accelerate Your{' '}
                 <span className="bg-gradient-to-r from-[#5FD0FF] to-[#00A8E8] bg-clip-text text-transparent">
                   Digital Transformation?
@@ -600,7 +599,7 @@ export function Footer() {
                 Connect with our team to discuss your requirements, architecture, and the right technology solution for your business.
               </p>
 
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-slate-200">
+              <ul className="mt-5 grid grid-cols-1 gap-2.5 text-sm font-medium text-slate-200 sm:mt-6 sm:flex sm:flex-wrap sm:gap-x-6">
                 {['Reply within 24 hours', 'Dedicated solutions engineer', '24/7 SLA support'].map((item) => (
                   <li key={item} className="flex items-center gap-2">
                     <CircleCheck size={16} className="shrink-0 text-[#5FD0FF]" aria-hidden="true" />
@@ -612,7 +611,7 @@ export function Footer() {
 
             {/* Right: actions */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:p-6 backdrop-blur-md">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 sm:p-6 backdrop-blur-md">
                 <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Get started</p>
                 <div className="mt-4 flex flex-col gap-3">
                   <Magnet strength={10} className="w-full">
@@ -647,10 +646,10 @@ export function Footer() {
           </div>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-10 gap-y-12 pb-14 text-left">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-12 pb-10 sm:pb-14 text-left">
 
           {/* COLUMN 1: Brand */}
-          <div className="sm:col-span-2 lg:col-span-4 flex flex-col">
+          <div className="col-span-2 lg:col-span-4 flex flex-col border-b border-slate-200/80 pb-8 sm:border-0 sm:pb-0">
             <Link
               to="/"
               onClick={scrollToTop}
@@ -703,7 +702,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`SHM Technologies on ${name}`}
                     title={name}
-                    className={`flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${hover}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-10 sm:w-10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${hover}`}
                   >
                     {icon}
                   </a>
@@ -713,9 +712,9 @@ export function Footer() {
           </div>
 
           {/* COLUMN 2: Business Solutions */}
-          <nav aria-label="Business solutions" className="lg:col-span-3">
+          <nav aria-label="Business solutions" className="col-span-1 lg:col-span-3">
             <FooterHeading>Business Solutions</FooterHeading>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5 sm:space-y-3">
               {SOLUTION_LINKS.map((name) => (
                 <li key={name}>
                   <FooterLink to="/services">{name}</FooterLink>
@@ -725,9 +724,9 @@ export function Footer() {
           </nav>
 
           {/* COLUMN 3: Navigation */}
-          <nav aria-label="Footer navigation" className="lg:col-span-2">
+          <nav aria-label="Footer navigation" className="col-span-1 lg:col-span-2">
             <FooterHeading>Company</FooterHeading>
-            <ul className="space-y-3">
+            <ul className="space-y-0.5 sm:space-y-3">
               {NAV_LINKS.map((item) => (
                 <li key={item.path}>
                   <FooterLink to={item.path}>{item.name}</FooterLink>
@@ -737,9 +736,9 @@ export function Footer() {
           </nav>
 
           {/* COLUMN 4: Contact & Office Info */}
-          <div className="sm:col-span-2 lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <FooterHeading>Get in Touch</FooterHeading>
-            <address className="not-italic">
+            <address className="not-italic rounded-2xl border border-slate-200/80 bg-white/70 p-4 backdrop-blur-sm sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <ul className="space-y-4 text-sm">
                 <li>
                   <a
@@ -796,16 +795,16 @@ export function Footer() {
         </div>
 
         {/* BOTTOM BAR */}
-        <div className="flex flex-col-reverse items-center justify-between gap-5 border-t border-slate-200 pt-7 md:flex-row">
+        <div className="flex flex-col-reverse items-center justify-between gap-5 border-t border-slate-200 pt-6 sm:pt-7 md:flex-row">
           <p className="text-center text-xs font-medium text-slate-600 md:text-left">
             © {new Date().getFullYear()} SHM Technologies. All rights reserved.
           </p>
 
           <div className="flex flex-col-reverse items-center gap-4 sm:flex-row sm:gap-6">
-            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-slate-600">
               {LEGAL_LINKS.map((name) => (
                 <li key={name}>
-                  <Link to="/" className="rounded transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60">
+                  <Link to="/" className="inline-flex min-h-[40px] items-center rounded transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 sm:min-h-0">
                     {name}
                   </Link>
                 </li>
@@ -815,7 +814,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-xs font-bold uppercase tracking-wider text-[#0B2545] shadow-sm transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
+              className="group inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 sm:h-10 sm:px-4 text-xs font-bold uppercase tracking-wider text-[#0B2545] shadow-sm transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
               aria-label="Scroll to top of page"
             >
               Back to top

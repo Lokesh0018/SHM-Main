@@ -15,9 +15,7 @@ const prefetchRoutes = {
   products: () => import('../../pages/ProductsPage'),
   clients: () => import('../../pages/ClientsPage'),
   gallery: () => import('../../pages/GalleryPage'),
-  careers: () => import('../../pages/Careers'),
   contact: () => import('../../pages/ContactPage'),
-  internship: () => import('../../pages/InternshipPage'),
 };
 
 /**
@@ -51,9 +49,7 @@ export function Navbar() {
       prefetchRoutes.products();
       prefetchRoutes.clients();
       prefetchRoutes.gallery();
-      prefetchRoutes.careers();
       prefetchRoutes.contact();
-      prefetchRoutes.internship();
     }, 1200);
 
     return () => clearTimeout(idleTimer);
@@ -156,13 +152,10 @@ export function Navbar() {
   }, []);
 
   const isProductsActive = location.pathname.startsWith('/products');
-  const isCareersActive = location.pathname.startsWith('/careers');
   const isContactActive = location.pathname === '/contact';
   const isProductDetailPage = location.pathname.startsWith('/products/');
   const isDarkHeroPage =
     isProductDetailPage ||
-    location.pathname === '/careers' ||
-    location.pathname.startsWith('/careers/') ||
     location.pathname === '/contact' ||
     location.pathname === '/services';
 
@@ -328,23 +321,6 @@ export function Navbar() {
               </Link>
             </motion.div>
 
-            {/* 07. Careers */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.20 }}>
-              <Link
-                to="/careers"
-                onMouseEnter={() => prefetchRoutes.careers()}
-                onFocus={() => prefetchRoutes.careers()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
-                  isCareersActive
-                )}`}
-              >
-                <span>Careers</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  isCareersActive ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </motion.div>
 
             {/* 08. Contact */}
             <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.23 }}>
@@ -364,26 +340,6 @@ export function Navbar() {
               </Link>
             </motion.div>
 
-            {/* 09. Internship */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.26 }}>
-              <Link
-                to="/internship"
-                onMouseEnter={() => prefetchRoutes.internship()}
-                onFocus={() => prefetchRoutes.internship()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
-                  location.pathname.startsWith('/internship')
-                )}`}
-              >
-                <span>Internship</span>
-                <span className="text-[9px] font-bold font-orbitron tracking-wider uppercase bg-[#00AEEF] text-white px-1.5 py-0.2 rounded-full shadow-[0_1px_4px_rgba(0,174,239,0.25)]">
-                  NEW
-                </span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname.startsWith('/internship') ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </motion.div>
 
           </nav>
 
@@ -592,23 +548,6 @@ export function Navbar() {
                   <ChevronRight size={16} className={`transition-transform ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
-                {/* 07. Careers */}
-                <Link
-                  to="/careers"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.careers()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    isCareersActive
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${isCareersActive ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
-                    <span>Careers</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${isCareersActive ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
 
                 {/* 08. Contact */}
                 <Link
@@ -628,26 +567,6 @@ export function Navbar() {
                   <ChevronRight size={16} className={`transition-transform ${location.pathname === '/contact' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
-                {/* 09. Internship */}
-                <Link
-                  to="/internship"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.internship()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname.startsWith('/internship')
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname.startsWith('/internship') ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
-                    <span>Internship</span>
-                    <span className="text-[9px] font-extrabold tracking-widest uppercase bg-[#00A8E8] text-white px-2 py-0.5 rounded-full shadow-xs">
-                      NEW
-                    </span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname.startsWith('/internship') ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
 
               </nav>
 

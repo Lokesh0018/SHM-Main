@@ -1,9 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
-import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Globe, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
 
 const CAPABILITIES = [
   { icon: Cpu, label: 'Digital Solutions' },
@@ -30,28 +29,18 @@ const HERO_STATES = [
     titleLine2: 'AI Solutions',
     desc: 'SHM Technologies engineers secure, scalable software solutions for modern businesses, from enterprise platforms and AI systems to cloud applications built for long-term growth.',
     type: 'business'
-  },
-  {
-    id: 'internship',
-    label: 'For Students',
-    titleLine1: 'Build Your Future With',
-    titleLine2: 'SHM Technologies',
-    desc: 'Build real-world technology experience with SHM Technologies through hands-on internships, practical projects, and opportunities to learn from industry-focused development teams.',
-    type: 'internship'
   }
 ];
 
 /**
  * Synchronized Hero Narrative Component
  * Coordinates character-by-character typewriter title, auto-dismissing cursor, 
- * matching description, and synchronized CTA buttons between Business and Internship states.
+ * matching description, and synchronized CTA buttons.
  */
 function SynchronizedHeroNarrative({
-  handleScrollTo,
-  navigate
+  handleScrollTo
 }: {
   handleScrollTo: (id: string) => void;
-  navigate: (path: string) => void;
 }) {
   const [stateIndex, setStateIndex] = useState(0);
   const [typedLine1, setTypedLine1] = useState('');
@@ -338,20 +327,7 @@ function SynchronizedHeroNarrative({
                       </Button>
                     </Magnet>
                   </>
-                ) : (
-                  <Magnet strength={12}>
-                    <Button
-                      variant="primary"
-                      size="lg"
-                      onClick={() => navigate('/internship')}
-                      className="group gap-2 shadow-glow-cyan hover:shadow-xl dark:bg-accent-cyan dark:border-accent-cyan dark:text-[#040914]"
-                    >
-                      <GraduationCap size={16} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:-rotate-6" />
-                      <span>Apply for Internship</span>
-                      <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
-                    </Button>
-                  </Magnet>
-                )}
+                ) : null}
               </div>
             </motion.div>
           );
@@ -361,6 +337,7 @@ function SynchronizedHeroNarrative({
       {/* ========================================================================= */}
       {/* 4. AUDIENCE SWITCHER: visible control + time-to-next indicator           */}
       {/* ========================================================================= */}
+      {HERO_STATES.length > 1 && (
       <div className="mt-6 flex items-center gap-6" role="group" aria-label="Choose who this is for">
         {HERO_STATES.map((st, i) => {
           const active = i === stateIndex;
@@ -396,6 +373,7 @@ function SynchronizedHeroNarrative({
           );
         })}
       </div>
+      )}
     </div>
   );
 }
@@ -510,7 +488,6 @@ function TechnologyCoreVisual() {
  * synchronized typewriter heading with matching description + CTA states, and interactive 3D technology core.
  */
 export function Hero() {
-  const navigate = useNavigate();
   const reduce = useReducedMotion();
   const heroRef = useRef<HTMLElement>(null);
 
@@ -630,10 +607,7 @@ export function Hero() {
           </motion.div>
 
           {/* Step 2: Synchronized Narrative (Title, Pills, Description, CTA) */}
-          <SynchronizedHeroNarrative
-            handleScrollTo={handleScrollTo}
-            navigate={navigate}
-          />
+          <SynchronizedHeroNarrative handleScrollTo={handleScrollTo} />
         </motion.div>
 
         {/* RIGHT COLUMN: 3D Hologram Technology Core Visual */}

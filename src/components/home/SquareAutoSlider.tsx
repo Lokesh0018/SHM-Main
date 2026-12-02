@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { 
-  GraduationCap, Sparkles, Shield, Cpu, 
+  Sparkles, Shield, Cpu, 
   ChevronLeft, ChevronRight, ArrowUpRight, Play, Pause 
 } from 'lucide-react';
 
@@ -26,17 +26,6 @@ export function SquareAutoSlider() {
   }, []);
 
   const slides = [
-    {
-      id: 'internship',
-      badge: 'NEW BATCH OPEN 2026',
-      badgeColor: 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30',
-      icon: <GraduationCap className="w-6 h-6 text-[#00A8E8]" />,
-      title: 'Software & AI Internship',
-      description: '3-6 Months hands-on experience in React, AI, & Cybersecurity with performance stipend.',
-      ctaText: 'Apply Internship',
-      link: '/internship',
-      gradient: 'from-[#00A8E8]/10 via-[#0B2545]/5 to-transparent'
-    },
     {
       id: 'ai-solutions',
       badge: 'NEXT-GEN TECH',

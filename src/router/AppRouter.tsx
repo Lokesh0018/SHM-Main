@@ -11,12 +11,7 @@ const ProductsPage = lazy(() => import('../pages/ProductsPage').then(m => ({ def
 const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
 const ClientsPage = lazy(() => import('../pages/ClientsPage').then(m => ({ default: m.ClientsPage })));
 const GalleryPage = lazy(() => import('../pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
-const Careers = lazy(() => import('../pages/Careers').then(m => ({ default: m.Careers })));
-const JobDetailsPage = lazy(() => import('../pages/JobDetailsPage').then(m => ({ default: m.JobDetailsPage })));
 const ContactPage = lazy(() => import('../pages/ContactPage').then(m => ({ default: m.ContactPage })));
-const InternshipPage = lazy(() => import('../pages/InternshipPage').then(m => ({ default: m.InternshipPage })));
-const InternshipDetailsPage = lazy(() => import('../pages/InternshipDetailsPage').then(m => ({ default: m.InternshipDetailsPage })));
-const InternshipSuccessPage = lazy(() => import('../pages/InternshipSuccessPage').then(m => ({ default: m.InternshipSuccessPage })));
 
 // Preload route chunks during background idle time for instantaneous 0ms route switching
 if (typeof window !== 'undefined') {
@@ -26,9 +21,7 @@ if (typeof window !== 'undefined') {
     import('../pages/ProductsPage');
     import('../pages/ClientsPage');
     import('../pages/GalleryPage');
-    import('../pages/Careers');
     import('../pages/ContactPage');
-    import('../pages/InternshipPage');
   };
 
   if ('requestIdleCallback' in window) {
@@ -81,52 +74,8 @@ const router = createBrowserRouter([
         element: <GalleryPage />,
       },
       {
-        path: 'careers',
-        element: <Careers />,
-      },
-      {
-        path: 'careers/:jobSlug',
-        element: <JobDetailsPage />,
-      },
-      {
         path: 'contact',
         element: <ContactPage />,
-      },
-      {
-        path: 'internship',
-        element: <InternshipPage />,
-      },
-      {
-        path: 'internships',
-        element: <Navigate to="/internship" replace />,
-      },
-      {
-        path: 'internship/:internshipId',
-        element: <InternshipDetailsPage />,
-      },
-      {
-        path: 'internships/:internshipId',
-        element: <InternshipDetailsPage />,
-      },
-      {
-        path: 'internship/apply/:internshipId',
-        element: <InternshipPage />,
-      },
-      {
-        path: 'internships/apply/:internshipId',
-        element: <InternshipPage />,
-      },
-      {
-        path: 'internships/application-success/:applicationId',
-        element: <InternshipSuccessPage />,
-      },
-      {
-        path: 'internship/application-success/:applicationId',
-        element: <InternshipSuccessPage />,
-      },
-      {
-        path: 'internships/application-success',
-        element: <InternshipSuccessPage />,
       },
       {
         path: '*',
