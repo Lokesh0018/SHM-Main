@@ -1,15 +1,27 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, lazy, Suspense } from 'react';
 import { Hero } from '../components/home/Hero';
 import { TrustedBy } from '../components/home/TrustedBy';
 import { About } from '../components/home/About';
 import { HowWeWork } from '../components/home/HowWeWork';
-import { Leadership } from '../components/home/Leadership';
-import { Services } from '../components/home/Services';
-import { Industries } from '../components/home/Industries';
-import { WhySHM } from '../components/home/WhySHM';
-import { Testimonials } from '../components/home/Testimonials';
-import { FAQ } from '../components/home/FAQ';
-import { Contact } from '../components/home/Contact';
+
+// Below-the-fold sections load as separate, non-blocking chunks (keeps the form
+// libraries, service media and testimonial code off the critical path).
+const Leadership = lazy(() => import('../components/home/Leadership').then((m) => ({ default: m.Leadership })));
+const Services = lazy(() => import('../components/home/Services').then((m) => ({ default: m.Services })));
+const Industries = lazy(() => import('../components/home/Industries').then((m) => ({ default: m.Industries })));
+const WhySHM = lazy(() => import('../components/home/WhySHM').then((m) => ({ default: m.WhySHM })));
+const Testimonials = lazy(() => import('../components/home/Testimonials').then((m) => ({ default: m.Testimonials })));
+const FAQ = lazy(() => import('../components/home/FAQ').then((m) => ({ default: m.FAQ })));
+const Contact = lazy(() => import('../components/home/Contact').then((m) => ({ default: m.Contact })));
+
+/** Lightweight placeholder while lower sections stream in; keeps the #contact anchor available. */
+function SectionsFallback() {
+  return (
+    <div aria-hidden="true" className="min-h-[100vh] w-full">
+      <section id="contact" className="min-h-[60vh]" />
+    </div>
+  );
+}
 
 /**
  * Main Home page component.
@@ -38,6 +50,7 @@ export function Home() {
       {/* How SHM turns problems into working software */}
       <HowWeWork />
 
+      <Suspense fallback={<SectionsFallback />}>
       {/* Executive Leadership & Technical Minds */}
       <Leadership />
 
@@ -54,6 +67,7 @@ export function Home() {
       <Testimonials />
       <FAQ />
       <Contact />
+      </Suspense>
     </div>
   );
 }

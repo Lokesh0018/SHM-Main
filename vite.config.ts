@@ -18,24 +18,24 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id: string) {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router-dom')) {
-              return 'vendor-react';
-            }
-            if (id.includes('three') || id.includes('@react-three')) {
-              return 'vendor-3d';
-            }
-            if (id.includes('framer-motion') || id.includes('gsap')) {
-              return 'vendor-animation';
-            }
-            if (id.includes('recharts')) {
-              return 'vendor-charts';
-            }
-            if (id.includes('react-hook-form') || id.includes('@hookform') || id.includes('zod')) {
-              return 'vendor-forms';
-            }
-            return 'vendor'; // Default chunk for other dependencies
+          if (!id.includes('node_modules')) return undefined;
+          const path = id.replace(/\\/g, '/');
+          // Match exact package folders. (A plain `includes('react')` also caught `@react-three/*`,
+          // which dragged three.js into the always-loaded React chunk on every page.)
+          // three.js / @react-three are deliberately NOT given a manual chunk: they're only imported by
+          // the lazy-loaded globe, so the bundler keeps them in that lazy chunk. (Forcing a 'vendor-3d'
+          // chunk made it host shared helpers, which then got preloaded on every page.)
+          if (/\/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler|@remix-run)\//.test(path)) {
+            return 'vendor-react';
           }
+          if (/\/node_modules\/(framer-motion|motion-dom|motion-utils)\//.test(path)) {
+            return 'vendor-animation';
+          }
+          if (/\/node_modules\/(react-hook-form|@hookform|zod)\//.test(path)) {
+            return 'vendor-forms';
+          }
+          // Everything else: let the bundler place it next to the code that actually uses it.
+          return undefined;
         }
       }
     }

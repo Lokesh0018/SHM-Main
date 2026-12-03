@@ -318,7 +318,7 @@ export function Loader({ onComplete }: LoaderProps) {
           {/* White Circular SHM Logo Image */}
           <img
             className="loader-logo-img"
-            src="/logo.png"
+            src="/logo-384.webp"
             alt="SHM Technologies"
           />
 

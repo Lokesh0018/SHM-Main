@@ -77,7 +77,7 @@ export function AboutPage() {
               <div className="relative z-10 mx-auto h-28 w-28 rounded-full bg-gradient-to-br from-[#00A8E8] via-[#0B2545] to-[#5FD0FF] p-[3px] shadow-[0_18px_40px_-14px_rgba(11,37,69,0.5)]">
                 <div className="h-full w-full overflow-hidden rounded-full bg-white">
                   <img
-                    src="/logo.png"
+                    src="/logo-384.webp"
                     alt="SHM Technologies logo"
                     width={112}
                     height={112}

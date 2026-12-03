@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
 import { AlertTriangle, ArrowLeft, ChevronDown, Home, RefreshCw, WifiOff } from 'lucide-react';
-import logo from '../assets/logo.png';
 
 const RELOAD_FLAG = 'shm:chunk-reload';
 
@@ -105,7 +104,7 @@ export function ErrorPage() {
 
       <header className="relative z-10 px-4 sm:px-8 pt-6">
         <a href="/" className="inline-flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan">
-          <img src={logo} alt="SHM Technologies home" className="h-9 w-auto" />
+          <img src="/logo-384.webp" alt="SHM Technologies home" className="h-9 w-auto" />
         </a>
       </header>
 

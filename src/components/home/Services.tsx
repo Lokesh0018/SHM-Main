@@ -13,18 +13,18 @@ import {
 import { ControlledServiceGif } from '../ui/ControlledServiceGif';
 
 // Local High-Resolution Photography Assets
-import turnkeyImg from '../../assets/collaboration/turnkey.jpg';
-import intrusionImg from '../../assets/collaboration/intrusion.jpg';
-import accessControlImg from '../../assets/collaboration/access-control.jpg';
-import switchesStorageImg from '../../assets/collaboration/switches-storage.jpg';
-import logisticsImg from '../../assets/collaboration/logistics.jpg';
-import electricalImg from '../../assets/collaboration/electrical.jpg';
-import fireFightingImg from '../../assets/collaboration/fire-fighting.jpg';
-import wirelessImg from '../../assets/collaboration/wireless.jpg';
-import hardwareToolsImg from '../../assets/collaboration/hardware-tools.jpg';
-import cctvImg from '../../assets/collaboration/cctv.jpg';
-import networkInfraImg from '../../assets/collaboration/network-infra.jpg';
-import networkingImg from '../../assets/collaboration/networking.jpg';
+import turnkeyImg from '../../assets/collaboration/turnkey.webp';
+import intrusionImg from '../../assets/collaboration/intrusion.webp';
+import accessControlImg from '../../assets/collaboration/access-control.webp';
+import switchesStorageImg from '../../assets/collaboration/switches-storage.webp';
+import logisticsImg from '../../assets/collaboration/logistics.webp';
+import electricalImg from '../../assets/collaboration/electrical.webp';
+import fireFightingImg from '../../assets/collaboration/fire-fighting.webp';
+import wirelessImg from '../../assets/collaboration/wireless.webp';
+import hardwareToolsImg from '../../assets/collaboration/hardware-tools.webp';
+import cctvImg from '../../assets/collaboration/cctv.webp';
+import networkInfraImg from '../../assets/collaboration/network-infra.webp';
+import networkingImg from '../../assets/collaboration/networking.webp';
 
 /**
  * Centralized Service Visual Mapping

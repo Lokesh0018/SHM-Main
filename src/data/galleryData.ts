@@ -137,7 +137,7 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     photos: [
       photo('lbrce', 'lbrce-company-presentation', 'Company presentation', 'SHM speaker presenting the company leadership slide on stage beside the LBRCE lectern', 3840, 2160),
       photo('lbrce', 'lbrce-seminar-hall-audience', 'A packed seminar hall', 'Seminar hall at LBRCE filled with students attending the SHM session', 3840, 2160),
-      photo('lbrce', 'lbrce-campus-administrative-building', 'LBRCE campus', 'Domed administrative building at Lakireddy Bali Reddy College of Engineering with the “I love LBRCE” sign in front', 3840, 2880),
+      photo('lbrce', 'lbrce-campus-administrative-building', 'LBRCE campus', 'Domed administrative building at Lakireddy Bali Reddy College of Engineering with the “I love LBRCE” sign in front', 3840, 2160),
       photo('lbrce', 'lbrce-shm-team-on-campus', 'SHM team on campus', 'Three SHM team members seated together on campus during the visit', 3840, 2160),
       photo('lbrce', 'lbrce-students-in-seminar-hall', 'Students in the hall', 'Students seated in the LBRCE seminar hall with an SHM team member standing at the front', 3840, 2160),
       photo('lbrce', 'lbrce-speaker-addressing-students', 'Addressing the students', 'SHM speaker addressing students from the stage at LBRCE', 3840, 2160),
@@ -164,6 +164,25 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
       photo('vinayaka-chaturthi', 'vinayaka-chaturthi-aarti-at-entrance', 'Aarti at the entrance', 'Aarti being performed at the office entrance as the team looks on', 1351, 2400),
     ],
   },
+  {
+    id: 'araku',
+    kind: 'celebration' as const,
+    label: 'Araku Valley Trip',
+    title: 'Team Trip to Araku Valley',
+    location: 'Araku Valley',
+    summary:
+      'A team getaway to the hills of Araku Valley — views above a sea of clouds, time together on the hilltops and plenty of group photos to remember it by.',
+    highlights: ['Team outing', 'Sea of clouds', 'Hilltop views'],
+    cover: 'araku-sea-of-clouds-viewpoint',
+    coverPosition: '50% 45%',
+    photos: [
+      photo('araku', 'araku-team-group-photo', 'Team group photo', 'SHM team group photo on a hilltop clearing in Araku Valley', 2400, 1351),
+      photo('araku', 'araku-team-cloud-view', 'Above the clouds', 'SHM team sitting on a rocky hilltop, waving, with a sea of clouds behind them', 2400, 1350),
+      photo('araku', 'araku-sea-of-clouds-viewpoint', 'Sea of clouds viewpoint', 'Team members seated on rocks looking out over a valley filled with clouds', 2400, 1350),
+      photo('araku', 'araku-team-relaxing-on-hilltop', 'Relaxing on the hilltop', 'Team members relaxing on a rocky hilltop overlooking the misty valley', 2400, 1350),
+      photo('araku', 'araku-team-selfie', 'Team selfie', 'Group selfie of SHM team members sitting together on a hilltop rock', 2400, 1350),
+    ],
+  },
 ].map((event) => ({
   ...event,
   photos: event.photos.map((p) => ({ ...p, tag: event.label, eventId: event.id })),
@@ -182,6 +201,7 @@ const HIGHLIGHT_IDS = [
   'vinayaka-chaturthi-pooja-offering',
   'bits-ai-workshop-speaker-felicitation',
   'lbrce-company-presentation',
+  'araku-team-cloud-view',
 ];
 
 export const GALLERY_HIGHLIGHTS: GalleryPhoto[] = HIGHLIGHT_IDS

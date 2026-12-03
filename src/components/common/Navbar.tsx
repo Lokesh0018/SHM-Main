@@ -41,19 +41,6 @@ export function Navbar() {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Idle route preloading to ensure zero-delay instant transitions across all routes
-  useEffect(() => {
-    const idleTimer = setTimeout(() => {
-      prefetchRoutes.about();
-      prefetchRoutes.services();
-      prefetchRoutes.products();
-      prefetchRoutes.clients();
-      prefetchRoutes.gallery();
-      prefetchRoutes.contact();
-    }, 1200);
-
-    return () => clearTimeout(idleTimer);
-  }, []);
 
   // Keep mobileMenuOpenRef in sync and ensure navbar remains visible when mobile drawer is open
   useEffect(() => {
@@ -199,7 +186,7 @@ export function Navbar() {
             >
               <div className="relative w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] lg:w-[68px] lg:h-[68px] rounded-full bg-white border-2 border-white shadow-[0_2px_10px_rgba(11,37,69,0.08)] overflow-hidden flex items-center justify-center transition-shadow duration-200 ease-out md:group-hover:shadow-[0_4px_14px_rgba(0,168,232,0.18)] shrink-0">
                 <img
-                  src="/logo.png"
+                  src="/logo-384.webp"
                   alt="SHM Technologies Logo"
                   className="w-full h-full object-cover transition-all duration-200 ease-out scale-[1.24] md:group-hover:scale-[1.50] md:group-hover:contrast-[1.06]"
                   style={{
@@ -414,7 +401,7 @@ export function Navbar() {
                 >
                   <div className="w-[44px] h-[44px] rounded-full bg-white border-2 border-white shadow-xs overflow-hidden flex items-center justify-center">
                     <img 
-                      src="/logo.png" 
+                      src="/logo-384.webp" 
                       alt="SHM Technologies" 
                       className="w-full h-full object-cover" 
                       style={{

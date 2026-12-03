@@ -4,7 +4,7 @@ import {
   Sparkles, ArrowDown, ArrowRight, Target, Boxes, ShieldCheck, TrendingUp,
   ScanFace, Users, GraduationCap, HeartPulse
 } from 'lucide-react';
-import heroEcosystemImg from '../../assets/products/products-hero-ecosystem.png';
+import heroEcosystemImg from '../../assets/products/products-hero-ecosystem.webp';
 
 interface ProductHeroProps {
   onSelectProduct?: (productId: string) => void;

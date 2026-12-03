@@ -8,10 +8,12 @@ const CYAN = '#00A8E8';
 const MESH_RADIUS = 84;
 const MESH_DETAIL = 6; // geodesic subdivision: 10*(n+1)^2+2 = 492 evenly spaced dots
 const ACCENT_EVERY = 24; // every Nth vertex becomes a cyan accent dot
-// Where the round badge sits inside /logo.png (1278×1230, measured): centre + radius in px.
+// Where the round badge sits in the original 1278×1230 logo (measured): centre + radius in px.
+// Scaled at runtime to the texture's real size (we load the 512px /logo-512.webp).
 // The texture is cropped to a square around it so the badge maps onto the circle undistorted,
 // without the image's dark corners. Radius is kept just inside the badge edge.
 const LOGO_BADGE = { cx: 636, cy: 602, r: 553 };
+const LOGO_SOURCE_WIDTH = 1278; // width the LOGO_BADGE values were measured at
 const DUST_COUNT = 260; // faint outer shell of scattered dots
 const DUST_RADIUS = 104;
 
@@ -222,12 +224,13 @@ export function ParticleGlobe() {
     const loader = new THREE.TextureLoader();
     let loaded: THREE.Texture | null = null;
     loader.load(
-      '/logo.png',
+      '/logo-512.webp',
       (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
         // Crop to the badge: square UV window centred on it (flipY: v runs bottom → top)
         const img = texture.image as { width: number; height: number };
-        const { cx, cy, r } = LOGO_BADGE;
+        const k = img.width / LOGO_SOURCE_WIDTH; // texture may be a downscaled copy of the original
+        const cx = LOGO_BADGE.cx * k, cy = LOGO_BADGE.cy * k, r = LOGO_BADGE.r * k;
         texture.repeat.set((2 * r) / img.width, (2 * r) / img.height);
         texture.offset.set((cx - r) / img.width, 1 - (cy + r) / img.height);
         texture.anisotropy = 8;

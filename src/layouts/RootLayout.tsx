@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, Suspense } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { GlobalLoader } from '../components/ui/GlobalLoader';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import { useLenis } from '../hooks/useLenis';
 import { Navbar } from '../components/common/Navbar';
 import { Footer } from '../components/common/Footer';
@@ -47,42 +47,38 @@ export function RootLayout() {
 
   return (
     <div className="relative min-h-screen bg-[#F8FAFC] text-[#0B2545] flex flex-col overflow-x-hidden">
-      {/* Global Loader Overlay */}
-      <AnimatePresence mode="wait">
-        {isLoading ? (
-          <Loader 
-            key="loader" 
+      {/* Page content mounts immediately so it loads in parallel with the intro;
+          the loader is just an overlay on top that fades out (first visit per session only). */}
+      <div className="flex flex-col min-h-screen w-full relative z-10">
+        {/* Navigation Header */}
+        <Navbar />
+
+        {/* Primary Page Canvas */}
+        <main className="flex-grow z-10 w-full relative">
+          <Suspense fallback={<GlobalLoader />}>
+            <Outlet />
+          </Suspense>
+        </main>
+
+        {/* Global Floating WhatsApp Support Widget */}
+        <WhatsAppWidget />
+
+        {/* Global Footer */}
+        <Footer />
+      </div>
+
+      {/* Intro overlay (fixed, z-[9999]) */}
+      <AnimatePresence>
+        {isLoading && (
+          <Loader
+            key="loader"
             onComplete={() => {
               try {
                 sessionStorage.setItem('shm_visited', 'true');
               } catch {}
               setIsLoading(false);
-            }} 
+            }}
           />
-        ) : (
-          <motion.div
-            key="content"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="flex flex-col min-h-screen w-full relative z-10"
-          >
-            {/* Navigation Header */}
-            <Navbar />
-
-            {/* Primary Page Canvas */}
-            <main className="flex-grow z-10 w-full relative">
-              <Suspense fallback={<GlobalLoader />}>
-                <Outlet />
-              </Suspense>
-            </main>
-
-            {/* Global Floating WhatsApp Support Widget */}
-            <WhatsAppWidget />
-
-            {/* Global Footer */}
-            <Footer />
-          </motion.div>
         )}
       </AnimatePresence>
 

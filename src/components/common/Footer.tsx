@@ -27,6 +27,11 @@ function FooterNetworkBackground() {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
+    // Phones / low-power devices: fewer particles and a 30fps cap to save CPU and battery
+    const lowPower =
+      !finePointer ||
+      (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency ?? 8) <= 4);
+    const FRAME_MS = lowPower ? 1000 / 30 : 0;
     const pointer = { x: -9999, y: -9999, active: false };
     const PULL_RADIUS = 190;
     const PUSH_RADIUS = 120;
@@ -71,10 +76,11 @@ function FooterNetworkBackground() {
 
       const isMobile = width < 768;
       maxDist = isMobile ? 110 : 150;
-      const count = Math.round(Math.min(Math.max((width * height) / 12000, 26), isMobile ? 40 : 90));
+      const reduced = isMobile || lowPower;
+      const count = Math.round(Math.min(Math.max((width * height) / 12000, reduced ? 18 : 26), isMobile ? 28 : lowPower ? 50 : 90));
 
       // Fine dust specks: no links, slow upward drift + twinkle (cheap, adds density)
-      const dustCount = Math.round(Math.min(Math.max((width * height) / 5500, 40), isMobile ? 70 : 190));
+      const dustCount = Math.round(Math.min(Math.max((width * height) / 5500, reduced ? 24 : 40), isMobile ? 40 : lowPower ? 100 : 190));
       dust = Array.from({ length: dustCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -340,6 +346,11 @@ function FooterNetworkBackground() {
 
     const loop = (time: number) => {
       if (!inView || document.hidden) { rafId = 0; return; }
+      // Frame cap on low-power devices: skip frames until enough time has passed
+      if (FRAME_MS && lastTime && time - lastTime < FRAME_MS - 1) {
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
       const dt = lastTime ? Math.min(time - lastTime, 50) : 16;
       lastTime = time;
       draw(time, dt);
@@ -569,7 +580,7 @@ export function Footer() {
             <div className="absolute inset-[-6%] rounded-full border border-dashed border-[#5FD0FF]/20 animate-[footerRingSpin_90s_linear_infinite]" />
             <div className="absolute inset-[-14%] rounded-full border border-white/[0.06]" />
             <img
-              src="/logo.png"
+              src="/logo-384.webp"
               alt=""
               loading="lazy"
               decoding="async"
@@ -665,7 +676,7 @@ export function Footer() {
                   />
                   <span className="relative block h-full w-full overflow-hidden rounded-full bg-white">
                     <img
-                      src="/logo.png"
+                      src="/logo-384.webp"
                       alt=""
                       width={64}
                       height={64}

@@ -13,23 +13,7 @@ const ClientsPage = lazy(() => import('../pages/ClientsPage').then(m => ({ defau
 const GalleryPage = lazy(() => import('../pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
 const ContactPage = lazy(() => import('../pages/ContactPage').then(m => ({ default: m.ContactPage })));
 
-// Preload route chunks during background idle time for instantaneous 0ms route switching
-if (typeof window !== 'undefined') {
-  const preloadRoutes = () => {
-    import('../pages/AboutPage');
-    import('../pages/ServicesPage');
-    import('../pages/ProductsPage');
-    import('../pages/ClientsPage');
-    import('../pages/GalleryPage');
-    import('../pages/ContactPage');
-  };
-
-  if ('requestIdleCallback' in window) {
-    (window as any).requestIdleCallback(preloadRoutes, { timeout: 1000 });
-  } else {
-    setTimeout(preloadRoutes, 150);
-  }
-}
+// Route chunks are prefetched on navbar hover/focus (see Navbar.tsx) instead of eagerly on idle.
 
 const router = createBrowserRouter([
   {

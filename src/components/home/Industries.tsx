@@ -21,70 +21,70 @@ export function Industries() {
       icon: <Heart size={20} className="text-[#00A8E8]" />,
       title: "Healthcare",
       desc: "HIPAA-compliant hospital databases, custom patient portals, and automated scheduling systems.",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-healthcare.webp",
       tag: "HIPAA Compliant"
     },
     {
       icon: <Landmark size={20} className="text-[#0B2545]" />,
       title: "Finance",
       desc: "Robust banking applications, custom transaction logs, and end-to-end payment encryption.",
-      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-finance.webp",
       tag: "Bank-Grade Cyber"
     },
     {
       icon: <Factory size={20} className="text-[#00A8E8]" />,
       title: "Manufacturing",
       desc: "ERP platforms coordinating supply chains, tracking materials, and automating invoices.",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-manufacturing.webp",
       tag: "Smart ERP"
     },
     {
       icon: <ShoppingCart size={20} className="text-[#0B2545]" />,
       title: "Retail",
       desc: "High-yield e-commerce systems, inventory control logs, and loyalty database management.",
-      image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-retail.webp",
       tag: "High-Yield Commerce"
     },
     {
       icon: <GraduationCap size={20} className="text-[#00A8E8]" />,
       title: "Education",
       desc: "Secure portals for student files, grading systems, and custom intranet platforms.",
-      image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-education.webp",
       tag: "EdTech Portals"
     },
     {
       icon: <Building2 size={20} className="text-[#0B2545]" />,
       title: "Government",
       desc: "Highly-secure localized municipal systems, public portals, and cloud configurations.",
-      image: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-government.webp",
       tag: "Civic Security"
     },
     {
       icon: <Hotel size={20} className="text-[#00A8E8]" />,
       title: "Hospitality",
       desc: "Hotel property management software, secure online booking, and remote network setups.",
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-hospitality.webp",
       tag: "PMS Systems"
     },
     {
       icon: <Building size={20} className="text-[#0B2545]" />,
       title: "Real Estate",
       desc: "Interactive property portals, contract sign dashboards, and automated lead processing.",
-      image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-real-estate.webp",
       tag: "Smart CRM"
     },
     {
       icon: <Truck size={20} className="text-[#00A8E8]" />,
       title: "Logistics",
       desc: "Live transport tracking maps, fleet dashboard monitors, and database synchronization.",
-      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/industry-logistics.webp",
       tag: "Fleet Tracking"
     },
     {
       icon: <Zap size={20} className="text-[#0B2545]" />,
       title: "Startups",
       desc: "Next-gen MVP software, custom database planning, and scalability blueprints.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600",
+      image: "/images/stock/team-collaboration-1200.webp",
       tag: "MVP Acceleration"
     }
   ];

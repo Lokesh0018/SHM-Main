@@ -22,8 +22,8 @@ import {
   type CollaborationCategory,
   type CollaborationClient
 } from '../data/collaborationClientsData';
-import clientsHeroBg from '../assets/clients/clients-hero-background.png';
-import shmLogo from '../assets/logo1.png';
+import clientsHeroBg from '../assets/clients/clients-hero-background.webp';
+import shmLogo from '../assets/logo1.webp';
 
 // Helper for Category Icons
 const getCategoryIcon = (category: string) => {

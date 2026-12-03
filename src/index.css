@@ -16,9 +16,10 @@
   --color-text-secondary: #334155;
   --color-text-muted: #64748B;
   
-  --font-headings: 'Space Grotesk', -apple-system, sans-serif;
-  --font-sans: 'Inter', -apple-system, sans-serif;
-  --font-alt: 'Manrope', -apple-system, sans-serif;
+  --font-headings: 'Space Grotesk Variable', 'Space Grotesk', -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, sans-serif;
+  /* Manrope was used once; it now falls back to the already-loaded Inter */
+  --font-alt: var(--font-sans);
   
   --shadow-glow: 0 10px 30px -5px rgba(0, 168, 232, 0.25);
   --shadow-glass: 0 10px 30px -5px rgba(11, 37, 69, 0.08);

@@ -46,7 +46,7 @@ export function ServicesPage() {
           transition={{ duration: 8, ease: EASE }}
           className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat pointer-events-none select-none"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=85&w=2000')`
+            backgroundImage: `url('/images/stock/team-collaboration.webp')`
           }}
           aria-hidden="true"
         />

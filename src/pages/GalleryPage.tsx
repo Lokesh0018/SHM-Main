@@ -479,7 +479,7 @@ export function GalleryPage() {
           <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:col-span-6">
             {[
               { icon: GraduationCap, value: GALLERY_EVENTS.filter((e) => e.kind === 'campus').length, label: 'Campuses visited' },
-              { icon: Sparkles, value: GALLERY_EVENTS.filter((e) => e.kind === 'celebration').length, label: 'Team celebrations' },
+              { icon: Sparkles, value: GALLERY_EVENTS.filter((e) => e.kind === 'celebration').length, label: 'Team events' },
               { icon: CalendarDays, value: GALLERY_EVENTS.length, label: 'Events covered' },
               { icon: Images, value: ALL_GALLERY_PHOTOS.length, label: 'Moments captured' },
             ].map(({ icon: Icon, value, label }) => (

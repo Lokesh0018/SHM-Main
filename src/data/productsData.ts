@@ -1,3 +1,5 @@
+import digitalTransformationVid from '../assets/services/digital_transformation.webm';
+import enterpriseSoftwareVid from '../assets/services/enterprise_software.webm';
 export interface ProductData {
   id: string;
   slug: string;
@@ -42,7 +44,7 @@ export const productsData: ProductData[] = [
     idealFor: 'Offices, Workplaces, Factories & Commercial Facilities',
     cardTheme: 'dark',
     themeColor: '#00A8E8',
-    heroImage: '/images/products/ai-cctv-attendance.png',
+    heroImage: '/images/products/ai-cctv-attendance.webp',
     keyCapabilities: [
       {
         title: 'Touch-Free Face Recognition',
@@ -134,7 +136,7 @@ export const productsData: ProductData[] = [
     idealFor: 'Growing Organizations & Enterprises',
     cardTheme: 'light',
     themeColor: '#3fa9dd',
-    heroImage: '/images/products/hrms-poster.png',
+    heroImage: '/images/products/hrms-poster.webp',
     keyCapabilities: [
       {
         title: 'Employee Management',
@@ -226,8 +228,8 @@ export const productsData: ProductData[] = [
     idealFor: 'Schools, Colleges & Educational Institutions',
     cardTheme: 'dark',
     themeColor: '#8b5cf6',
-    heroImage: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&q=80&w=1200',
-    visualGif: '/images/services/digital_transformation.gif',
+    heroImage: '/images/stock/product-edutech.webp',
+    visualGif: digitalTransformationVid, // WebM (was a 1.25 MB GIF)
     keyCapabilities: [
       {
         title: 'Student Information & Admissions Vault',
@@ -298,8 +300,8 @@ export const productsData: ProductData[] = [
     idealFor: 'Hospitals, Clinics & Diagnostic Centers',
     cardTheme: 'light',
     themeColor: '#10B981',
-    heroImage: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200',
-    visualGif: '/images/services/enterprise_software.gif',
+    heroImage: '/images/stock/product-healthcare.webp',
+    visualGif: enterpriseSoftwareVid, // WebM (was a 16.5 MB GIF)
     keyCapabilities: [
       {
         title: 'OPD & IPD Patient Flow Management',
