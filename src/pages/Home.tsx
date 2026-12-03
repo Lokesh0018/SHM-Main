@@ -1,4 +1,5 @@
-import { useLayoutEffect, lazy, Suspense } from 'react';
+import { useLayoutEffect, lazy } from 'react';
+import { LazySection } from '../components/common/LazySection';
 import { Hero } from '../components/home/Hero';
 import { TrustedBy } from '../components/home/TrustedBy';
 import { About } from '../components/home/About';
@@ -13,15 +14,6 @@ const WhySHM = lazy(() => import('../components/home/WhySHM').then((m) => ({ def
 const Testimonials = lazy(() => import('../components/home/Testimonials').then((m) => ({ default: m.Testimonials })));
 const FAQ = lazy(() => import('../components/home/FAQ').then((m) => ({ default: m.FAQ })));
 const Contact = lazy(() => import('../components/home/Contact').then((m) => ({ default: m.Contact })));
-
-/** Lightweight placeholder while lower sections stream in; keeps the #contact anchor available. */
-function SectionsFallback() {
-  return (
-    <div aria-hidden="true" className="min-h-[100vh] w-full">
-      <section id="contact" className="min-h-[60vh]" />
-    </div>
-  );
-}
 
 /**
  * Main Home page component.
@@ -50,24 +42,40 @@ export function Home() {
       {/* How SHM turns problems into working software */}
       <HowWeWork />
 
-      <Suspense fallback={<SectionsFallback />}>
-      {/* Executive Leadership & Technical Minds */}
-      <Leadership />
+      {/* Below the fold: each section renders (and downloads its code, images and videos)
+          only as it approaches the viewport. Placeholders reserve space so the page doesn't jump. */}
+      <LazySection minHeight="900px">
+        {/* Executive Leadership & Technical Minds */}
+        <Leadership />
+      </LazySection>
 
-      {/* Business Solutions capabilities grid */}
-      <Services />
+      <LazySection minHeight="1100px">
+        {/* Business Solutions capabilities grid */}
+        <Services />
+      </LazySection>
 
-      {/* Target B2B Industries Served */}
-      <Industries />
+      <LazySection minHeight="800px">
+        {/* Target B2B Industries Served */}
+        <Industries />
+      </LazySection>
 
-      {/* Why Choose SHM Value Grid */}
-      <WhySHM />
+      <LazySection minHeight="800px">
+        {/* Why Choose SHM Value Grid */}
+        <WhySHM />
+      </LazySection>
 
-      {/* Client reviews, FAQs and Contact forms */}
-      <Testimonials />
-      <FAQ />
-      <Contact />
-      </Suspense>
+      <LazySection minHeight="700px">
+        <Testimonials />
+      </LazySection>
+
+      <LazySection minHeight="700px">
+        <FAQ />
+      </LazySection>
+
+      {/* #contact anchor is kept on the placeholder for the hero's "Request Proposal" button */}
+      <LazySection minHeight="900px" id="contact">
+        <Contact />
+      </LazySection>
     </div>
   );
 }

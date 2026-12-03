@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
+import { scrollToLazyAnchor } from '../common/LazySection';
 import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
@@ -519,10 +520,8 @@ export function Hero() {
     });
   }, []);
 
-  const handleScrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+  // Target sections may not have rendered yet (they load on approach), so reveal them first
+  const handleScrollTo = (id: string) => scrollToLazyAnchor(id);
 
   return (
     <section

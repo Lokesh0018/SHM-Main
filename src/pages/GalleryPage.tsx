@@ -574,7 +574,9 @@ export function GalleryPage() {
                       {/* Cover photo */}
                       <figure className="relative aspect-[16/9] sm:aspect-[21/9] lg:order-2 lg:col-span-6 lg:aspect-auto lg:min-h-[360px]">
                         <img
-                          src={cover.image}
+                          src={cover.thumb}
+                          srcSet={`${cover.thumb} ${Math.round(cover.width * Math.min(1, 960 / Math.max(cover.width, cover.height)))}w, ${cover.image} ${cover.width}w`}
+                          sizes="(min-width: 1024px) 50vw, 100vw"
                           alt=""
                           aria-hidden="true"
                           loading="lazy"

@@ -15,6 +15,9 @@ export default defineConfig({
     },
   },
   build: {
+    // Hashed build output goes to its own folder so the server can cache it forever
+    // without also freezing non-hashed files from /public (see public/_app/.htaccess).
+    assetsDir: '_app',
     rollupOptions: {
       output: {
         manualChunks(id: string) {

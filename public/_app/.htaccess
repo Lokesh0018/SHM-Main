@@ -1,0 +1,7 @@
+# Vite build output (content-hashed file names): safe to cache for a year.
+# A changed file always gets a new name, so visitors never see a stale copy.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|woff2|webp|png|jpg|jpeg|gif|svg|webm|mp4)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
