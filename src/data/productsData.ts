@@ -15,6 +15,9 @@ export interface ProductData {
   cardTheme?: 'dark' | 'light';
   themeColor: string;
   heroImage: string;
+  /** Intrinsic size of heroImage (reserves layout space before it loads) */
+  heroImageWidth?: number;
+  heroImageHeight?: number;
   visualGif?: string;
   keyCapabilities: {
     title: string;
@@ -45,6 +48,8 @@ export const productsData: ProductData[] = [
     cardTheme: 'dark',
     themeColor: '#00A8E8',
     heroImage: '/images/products/ai-cctv-attendance.webp',
+    heroImageWidth: 941,
+    heroImageHeight: 1672,
     keyCapabilities: [
       {
         title: 'Touch-Free Face Recognition',
@@ -137,6 +142,8 @@ export const productsData: ProductData[] = [
     cardTheme: 'light',
     themeColor: '#3fa9dd',
     heroImage: '/images/products/hrms-poster.webp',
+    heroImageWidth: 682,
+    heroImageHeight: 1024,
     keyCapabilities: [
       {
         title: 'Employee Management',
@@ -229,6 +236,8 @@ export const productsData: ProductData[] = [
     cardTheme: 'dark',
     themeColor: '#8b5cf6',
     heroImage: '/images/stock/product-edutech.webp',
+    heroImageWidth: 1600,
+    heroImageHeight: 900,
     visualGif: digitalTransformationVid, // WebM (was a 1.25 MB GIF)
     keyCapabilities: [
       {
@@ -301,6 +310,8 @@ export const productsData: ProductData[] = [
     cardTheme: 'light',
     themeColor: '#10B981',
     heroImage: '/images/stock/product-healthcare.webp',
+    heroImageWidth: 1600,
+    heroImageHeight: 1089,
     visualGif: enterpriseSoftwareVid, // WebM (was a 16.5 MB GIF)
     keyCapabilities: [
       {

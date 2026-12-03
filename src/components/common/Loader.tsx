@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
+// Single short step: the page is already loading underneath, so keep the intro brief (~0.3s + fade)
 const LOADING_STEPS = [
-  "SHM Technologies",
-  "Welcome"
+  "SHM Technologies"
 ];
+const TYPE_MS = 8;
+const HOLD_MS = 180;
 
 interface LoaderProps {
   onComplete: () => void;
@@ -22,9 +24,9 @@ export function Loader({ onComplete }: LoaderProps) {
     if (!isDeleting) {
       if (displayedText.length < cur.length) {
         t = window.setTimeout(() =>
-          setDisplayedText(cur.slice(0, displayedText.length + 1)), 10);
+          setDisplayedText(cur.slice(0, displayedText.length + 1)), TYPE_MS);
       } else if (stepIndex === LOADING_STEPS.length - 1) {
-        t = window.setTimeout(onComplete, 220);
+        t = window.setTimeout(onComplete, HOLD_MS);
       } else {
         t = window.setTimeout(() => setIsDeleting(true), 250);
       }
@@ -41,14 +43,14 @@ export function Loader({ onComplete }: LoaderProps) {
   }, [displayedText, isDeleting, stepIndex, onComplete]);
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden"
       style={{
         background: 'radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F8FAFC 65%, #E2E8F0 100%)'
       }}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.02 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
     >
       {/* ── CSS STYLES FOR THE ANIMATED STAGE ── */}
       <style>{`
@@ -318,7 +320,7 @@ export function Loader({ onComplete }: LoaderProps) {
           {/* White Circular SHM Logo Image */}
           <img
             className="loader-logo-img"
-            src="/logo-384.webp"
+            src="/logo-384.webp" width={384} height={370}
             alt="SHM Technologies"
           />
 
@@ -394,7 +396,7 @@ export function Loader({ onComplete }: LoaderProps) {
 
       {/* ── Typing welcome indicator text ── */}
       <div className="mt-8 h-8 flex items-center justify-center z-10">
-        <span className="font-orbitron font-extrabold tracking-[0.25em] text-xs md:text-sm text-[#0B2545]">
+        <span className="font-orbitron font-extrabold tracking-[0.25em] text-xs md:text-sm text-navy">
           {displayedText}
           <span
             className="inline-block w-[6px] h-[16px] ml-1 align-middle animate-pulse"
@@ -402,6 +404,6 @@ export function Loader({ onComplete }: LoaderProps) {
           />
         </span>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

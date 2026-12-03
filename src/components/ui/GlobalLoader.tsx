@@ -12,7 +12,7 @@ export const GlobalLoader: React.FC = () => {
       className="fixed top-0 left-0 right-0 z-[9999] pointer-events-none h-[3px] overflow-hidden bg-transparent"
       aria-hidden="true"
     >
-      <div className="w-full h-full bg-gradient-to-r from-transparent via-[#00A8E8] to-[#38bdf8] animate-[routeProgress_1s_ease-in-out_infinite] shadow-[0_0_12px_rgba(0,168,232,0.9)] origin-left" />
+      <div className="w-full h-full bg-gradient-to-r from-transparent via-brand to-brand-light animate-[routeProgress_1s_ease-in-out_infinite] shadow-[0_0_12px_rgba(0,168,232,0.9)] origin-left" />
       <style>{`
         @keyframes routeProgress {
           0% {

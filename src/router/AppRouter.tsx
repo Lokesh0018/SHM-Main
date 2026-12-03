@@ -1,10 +1,11 @@
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import { RootLayout } from '../layouts/RootLayout';
 import { lazy } from 'react';
-import { Home } from '../pages/Home';
 import { ErrorPage } from '../pages/ErrorPage';
 
-// Lazy loaded secondary public pages
+// All pages are lazy so each one only ships its own code.
+// (Home is prefetched early from main.tsx when the visitor lands on "/".)
+const Home = lazy(() => import('../pages/Home').then(m => ({ default: m.Home })));
 const AboutPage = lazy(() => import('../pages/AboutPage').then(m => ({ default: m.AboutPage })));
 const ServicesPage = lazy(() => import('../pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
 const ProductsPage = lazy(() => import('../pages/ProductsPage').then(m => ({ default: m.ProductsPage })));

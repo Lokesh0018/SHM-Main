@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import {
@@ -34,7 +34,7 @@ export function WhySHM() {
 
   const points: PointDetail[] = [
     {
-      icon: <ShieldCheck size={20} className="text-[#00A8E8]" />,
+      icon: <ShieldCheck size={20} className="text-brand" />,
       title: "Security First Approach",
       desc: "Our codebases undergo rigorous white-hat auditing, pen-testing, and database boundary checks matching strict ISO-27001 guidelines.",
       image: securityFirstImg,
@@ -50,7 +50,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <Cpu size={20} className="text-[#0B2545]" />,
+      icon: <Cpu size={20} className="text-navy" />,
       title: "Enterprise Architecture",
       desc: "We write clean, localized, dependency-free code in PHP 8.3 and React 19 designed for high speed and multi-tenant scaling.",
       image: enterpriseArchImg,
@@ -66,7 +66,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <BrainCircuit size={20} className="text-[#00A8E8]" />,
+      icon: <BrainCircuit size={20} className="text-brand" />,
       title: "AI Powered Automations",
       desc: "We build custom LLM endpoints and automated workflows that process client logs, replacing slow paper processes.",
       image: aiAutomationsImg,
@@ -82,7 +82,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <LineChart size={20} className="text-[#0B2545]" />,
+      icon: <LineChart size={20} className="text-navy" />,
       title: "Highly Scalable Systems",
       desc: "Deploying multi-tenant clusters protected by Cloudflare WAF that maintain sub-second loading speeds under high traffic spikes.",
       image: scalableSystemsImg,
@@ -98,7 +98,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <Users size={20} className="text-[#00A8E8]" />,
+      icon: <Users size={20} className="text-brand" />,
       title: "Dedicated Solutions Team",
       desc: "You consult directly with our principal architects and cybersecurity auditors who supervise your system delivery sprint by sprint.",
       image: solutionsTeamImg,
@@ -114,7 +114,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <Eye size={20} className="text-[#0B2545]" />,
+      icon: <Eye size={20} className="text-navy" />,
       title: "Transparent Development",
       desc: "Get direct staging links, version logs, and pipeline monitoring so you track real project milestones in real time.",
       image: transparentDevImg,
@@ -130,7 +130,7 @@ export function WhySHM() {
       }
     },
     {
-      icon: <HeartHandshake size={20} className="text-[#00A8E8]" />,
+      icon: <HeartHandshake size={20} className="text-brand" />,
       title: "Long Term Support SLA",
       desc: "We issue strict maintenance covenants, secure continuous backup configs, and optimize API indexes to ensure 99.9% uptime.",
       image: longTermSupportImg,
@@ -151,18 +151,18 @@ export function WhySHM() {
   const displayedPoints = isExpanded ? points : points.slice(0, 4);
 
   return (
-    <section className="relative py-24 md:py-32 px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200">
+    <section className="relative py-24 md:py-32 px-6 bg-slate-50 overflow-hidden border-t border-slate-200">
       {/* Background glow shadow */}
-      <div className="absolute w-[400px] h-[400px] bg-[#00A8E8]/5 rounded-full blur-[100px] top-10 left-10 pointer-events-none" />
+      <div className="absolute w-[400px] h-[400px] bg-brand/5 rounded-full blur-[100px] top-10 left-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="max-w-2xl text-left mb-16">
-          <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase block mb-3">
+          <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase block mb-3">
             Why Choose Us
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B2545] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy mb-4">
             Why Businesses Choose SHM Technologies
           </h2>
           <p className="text-slate-700 font-medium text-sm sm:text-base">
@@ -174,7 +174,7 @@ export function WhySHM() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
           <AnimatePresence>
             {displayedPoints.map((pt, i) => (
-              <motion.div
+              <m.div
                 key={pt.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -182,18 +182,20 @@ export function WhySHM() {
                 transition={{ duration: 0.4, delay: i * 0.05 }}
                 className="flex"
               >
-                <Card className="flex flex-col justify-between w-full h-full relative group transition-all duration-300 hover:-translate-y-1.5 border border-slate-200 hover:border-[#00A8E8] bg-white shadow-sm hover:shadow-xl overflow-hidden !p-0">
+                <Card className="flex flex-col justify-between w-full h-full relative group transition-all duration-300 hover:-translate-y-1.5 border border-slate-200 hover:border-brand bg-white shadow-sm hover:shadow-xl overflow-hidden !p-0">
                   {/* Clean Card Top Image Header (NO icon cubes covering image) */}
                   <div className="relative h-48 w-full overflow-hidden">
-                    <img 
-                      src={pt.image} 
+                    <img loading="lazy" decoding="async" 
+                      src={pt.image}
+                    width={600}
+                    height={400} 
                       alt={pt.title} 
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-white/90 via-transparent to-transparent" />
                     
                     {/* Tag Badge */}
-                    <span className="absolute top-3 right-3 font-orbitron text-[10px] font-bold text-[#0B2545] bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-slate-200 shadow-sm uppercase tracking-wider">
+                    <span className="absolute top-3 right-3 font-orbitron text-[10px] font-bold text-navy bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-full border border-slate-200 shadow-sm uppercase tracking-wider">
                       {pt.tag}
                     </span>
                   </div>
@@ -202,10 +204,10 @@ export function WhySHM() {
                   <div className="p-6 flex flex-col justify-between flex-grow">
                     <div>
                       <div className="flex items-center gap-2.5 mb-3">
-                        <div className="p-2 rounded-lg bg-slate-100 border border-slate-200/60 shrink-0 group-hover:border-[#00A8E8] transition-colors">
+                        <div className="p-2 rounded-lg bg-slate-100 border border-slate-200/60 shrink-0 group-hover:border-brand transition-colors">
                           {pt.icon}
                         </div>
-                        <h3 className="font-montserrat font-extrabold text-base text-[#0B2545] group-hover:text-[#00A8E8] transition-colors leading-snug">
+                        <h3 className="font-montserrat font-extrabold text-base text-navy group-hover:text-brand transition-colors leading-snug">
                           {pt.title}
                         </h3>
                       </div>
@@ -217,14 +219,14 @@ export function WhySHM() {
 
                     <button 
                       onClick={() => setSelectedPoint(pt)}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0B2545] hover:text-[#00A8E8] transition-colors cursor-pointer group/btn"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-navy hover:text-brand transition-colors cursor-pointer group/btn"
                     >
                       <span>Learn More</span>
                       <ArrowRight size={14} className="transition-transform duration-200 group-hover/btn:translate-x-1" />
                     </button>
                   </div>
                 </Card>
-              </motion.div>
+              </m.div>
             ))}
           </AnimatePresence>
         </div>
@@ -234,11 +236,11 @@ export function WhySHM() {
           <Button
             variant="secondary"
             size="lg"
-            className="text-xs font-extrabold uppercase tracking-widest px-8 py-3.5 shadow-md flex items-center gap-2 border border-slate-300 hover:border-[#00A8E8]"
+            className="text-xs font-extrabold uppercase tracking-widest px-8 py-3.5 shadow-md flex items-center gap-2 border border-slate-300 hover:border-brand"
             onClick={() => setIsExpanded(!isExpanded)}
           >
             <span>{isExpanded ? "Show Less" : "View All 7 Value Pillars"}</span>
-            {isExpanded ? <ChevronUp size={16} className="text-[#00A8E8]" /> : <ChevronDown size={16} className="text-[#00A8E8]" />}
+            {isExpanded ? <ChevronUp size={16} className="text-brand" /> : <ChevronDown size={16} className="text-brand" />}
           </Button>
         </div>
 
@@ -248,7 +250,7 @@ export function WhySHM() {
       <AnimatePresence>
         {selectedPoint && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
@@ -262,14 +264,16 @@ export function WhySHM() {
               </button>
 
               <div className="relative h-48 rounded-xl overflow-hidden mb-6 border border-slate-200">
-                <img src={selectedPoint.image} alt={selectedPoint.title} className="w-full h-full object-cover" />
+                <img src={selectedPoint.image}
+                    width={600}
+                    height={400} alt={selectedPoint.title} className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
                 <div className="absolute bottom-4 left-4 flex items-center gap-3 text-white">
                   <div className="p-2 bg-white/20 backdrop-blur-md rounded-lg border border-white/30 text-white">
                     {selectedPoint.icon}
                   </div>
                   <div>
-                    <span className="text-[10px] font-orbitron uppercase tracking-widest text-[#00A8E8] font-bold block">
+                    <span className="text-[10px] font-orbitron uppercase tracking-widest text-brand font-bold block">
                       {selectedPoint.tag}
                     </span>
                     <h3 className="text-xl font-extrabold text-white">{selectedPoint.title}</h3>
@@ -282,13 +286,13 @@ export function WhySHM() {
               </p>
 
               <div className="mb-6">
-                <h4 className="font-orbitron font-extrabold text-xs text-[#0B2545] uppercase tracking-wider mb-3">
+                <h4 className="font-orbitron font-extrabold text-xs text-navy uppercase tracking-wider mb-3">
                   Technical Specifications &amp; Standards
                 </h4>
                 <div className="space-y-2">
                   {selectedPoint.details.highlights.map((hl, idx) => (
                     <div key={idx} className="flex items-center gap-2.5 text-xs text-slate-700 font-semibold">
-                      <CheckCircle size={15} className="text-[#00A8E8] shrink-0" />
+                      <CheckCircle size={15} className="text-brand shrink-0" />
                       <span>{hl}</span>
                     </div>
                   ))}
@@ -303,7 +307,7 @@ export function WhySHM() {
                   Close
                 </Button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

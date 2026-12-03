@@ -6,7 +6,7 @@ import {
   ChevronRight,
   Sparkles
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 
 const prefetchRoutes = {
   home: () => import('../../pages/Home'),
@@ -148,12 +148,12 @@ export function Navbar() {
 
   const getNavColor = (isActive: boolean) => {
     if (isActive) {
-      return 'text-[#00AEEF] font-bold';
+      return 'text-brand font-bold';
     }
     if (isDarkHeroPage && !isScrolled) {
-      return 'text-[rgba(255,255,255,0.95)] hover:text-[#00AEEF]';
+      return 'text-[rgba(255,255,255,0.95)] hover:text-brand';
     }
-    return 'text-[#08284A] dark:text-slate-200 hover:text-[#00AEEF]';
+    return 'text-[#08284A] dark:text-slate-200 hover:text-brand';
   };
 
   return (
@@ -163,14 +163,14 @@ export function Navbar() {
           isVisible ? 'translate-y-0' : '-translate-y-full'
         } ${
           isScrolled
-            ? 'bg-white/95 dark:bg-[#060e1a]/95 backdrop-blur-md border-b border-slate-200/50 dark:border-white/10 shadow-xs py-2 sm:py-2.5'
+            ? 'bg-white/95 dark:bg-ink-800/95 backdrop-blur-md border-b border-slate-200/50 dark:border-white/10 shadow-xs py-2 sm:py-2.5'
             : 'bg-transparent border-b border-transparent shadow-none backdrop-blur-none py-2.5 sm:py-3'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative z-10">
           
           {/* 1. BRAND LOGO */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -186,7 +186,7 @@ export function Navbar() {
             >
               <div className="relative w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] lg:w-[68px] lg:h-[68px] rounded-full bg-white border-2 border-white shadow-[0_2px_10px_rgba(11,37,69,0.08)] overflow-hidden flex items-center justify-center transition-shadow duration-200 ease-out md:group-hover:shadow-[0_4px_14px_rgba(0,168,232,0.18)] shrink-0">
                 <img
-                  src="/logo-384.webp"
+                  src="/logo-384.webp" width={384} height={370}
                   alt="SHM Technologies Logo"
                   className="w-full h-full object-cover transition-all duration-200 ease-out scale-[1.24] md:group-hover:scale-[1.50] md:group-hover:contrast-[1.06]"
                   style={{
@@ -195,143 +195,143 @@ export function Navbar() {
                 />
               </div>
             </Link>
-          </motion.div>
+          </m.div>
 
           {/* 2. DESKTOP NAVIGATION MENU ITEMS */}
           <nav className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-8 text-[13.5px] sm:text-[14px] font-semibold tracking-tight">
             
             {/* 01. Home */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
               <Link
                 to="/"
                 onMouseEnter={() => prefetchRoutes.home()}
                 onFocus={() => prefetchRoutes.home()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   location.pathname === '/'
                 )}`}
               >
                 <span>Home</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/' ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  location.pathname === '/' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* 02. About */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 }}>
               <Link
                 to="/about"
                 onMouseEnter={() => prefetchRoutes.about()}
                 onFocus={() => prefetchRoutes.about()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   location.pathname === '/about'
                 )}`}
               >
                 <span>About</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/about' ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  location.pathname === '/about' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* 03. Services */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.11 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.11 }}>
               <Link
                 to="/services"
                 onMouseEnter={() => prefetchRoutes.services()}
                 onFocus={() => prefetchRoutes.services()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   location.pathname === '/services'
                 )}`}
               >
                 <span>Services</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/services' ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  location.pathname === '/services' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* 04. Our Products (Direct link to /products - no dropdown) */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.14 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.14 }}>
               <Link
                 to="/products"
                 onMouseEnter={() => prefetchRoutes.products()}
                 onFocus={() => prefetchRoutes.products()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   isProductsActive
                 )}`}
               >
                 <span>Our Products</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  isProductsActive ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  isProductsActive ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* 05. Our Clients */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.16 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.16 }}>
               <Link
                 to="/clients"
                 onMouseEnter={() => prefetchRoutes.clients()}
                 onFocus={() => prefetchRoutes.clients()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   location.pathname === '/clients' || location.pathname === '/our-clients'
                 )}`}
               >
                 <span>Our Clients</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/clients' || location.pathname === '/our-clients' ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  location.pathname === '/clients' || location.pathname === '/our-clients' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* 06. Our Gallery */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.18 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.18 }}>
               <Link
                 to="/gallery"
                 onMouseEnter={() => prefetchRoutes.gallery()}
                 onFocus={() => prefetchRoutes.gallery()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   location.pathname === '/gallery' || location.pathname === '/our-gallery'
                 )}`}
               >
                 <span>Our Gallery</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
 
             {/* 08. Contact */}
-            <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.23 }}>
+            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.23 }}>
               <Link
                 to="/contact"
                 onMouseEnter={() => prefetchRoutes.contact()}
                 onFocus={() => prefetchRoutes.contact()}
                 style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF] rounded-sm ${getNavColor(
+                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
                   isContactActive
                 )}`}
               >
                 <span>Contact</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-[#00AEEF] rounded-full transition-all duration-200 ease-out ${
-                  isContactActive ? 'w-full shadow-[0_0_8px_rgba(0,174,239,0.6)]' : 'w-0 group-hover:w-full'
+                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
+                  isContactActive ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
                 }`} />
               </Link>
-            </motion.div>
+            </m.div>
 
 
           </nav>
 
           {/* 3. DESKTOP RIGHT SIDE CTA */}
-          <motion.div 
+          <m.div 
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
@@ -341,12 +341,12 @@ export function Navbar() {
               onClick={() => navigate('/contact')}
               onMouseEnter={() => prefetchRoutes.contact()}
               onFocus={() => prefetchRoutes.contact()}
-              className="group cursor-pointer px-5 sm:px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#0B2545] via-[#092c57] to-[#00A8E8] hover:from-[#081d37] hover:to-[#00b4f0] border border-white/20 shadow-[0_2px_10px_rgba(11,37,69,0.18)] hover:shadow-[0_4px_16px_rgba(0,168,232,0.28)] transition-all duration-300 hover:-translate-y-[0.5px] active:translate-y-0 flex items-center gap-1.5"
+              className="group cursor-pointer px-5 sm:px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-navy via-[#092c57] to-brand hover:from-[#081d37] hover:to-[#00b4f0] border border-white/20 shadow-[0_2px_10px_rgba(11,37,69,0.18)] hover:shadow-[0_4px_16px_rgba(0,168,232,0.28)] transition-all duration-300 hover:-translate-y-[0.5px] active:translate-y-0 flex items-center gap-1.5"
             >
               <span>Get Free Consultation</span>
-              <ChevronRight size={14} className="text-[#00A8E8] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
+              <ChevronRight size={14} className="text-brand group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
             </button>
-          </motion.div>
+          </m.div>
 
           {/* 4. MOBILE MENU TOGGLE BUTTON */}
           <button
@@ -372,7 +372,7 @@ export function Navbar() {
           <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
 
             {/* Backdrop Overlay */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -383,16 +383,16 @@ export function Navbar() {
             />
 
             {/* Mobile Drawer Panel */}
-            <motion.div
+            <m.div
               ref={menuRef}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="relative w-full sm:w-[380px] max-w-full h-full min-h-[100dvh] max-h-[100dvh] bg-[#071324] text-white border-l border-white/10 shadow-2xl flex flex-col z-[101] overflow-hidden"
+              className="relative w-full sm:w-[380px] max-w-full h-full min-h-[100dvh] max-h-[100dvh] bg-ink-600 text-white border-l border-white/10 shadow-2xl flex flex-col z-[101] overflow-hidden"
             >
               {/* Drawer Top Bar */}
-              <div className="p-5 flex items-center justify-between border-b border-white/10 bg-[#040c17] shrink-0">
+              <div className="p-5 flex items-center justify-between border-b border-white/10 bg-ink-900 shrink-0">
                 <Link
                   to="/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -401,7 +401,7 @@ export function Navbar() {
                 >
                   <div className="w-[44px] h-[44px] rounded-full bg-white border-2 border-white shadow-xs overflow-hidden flex items-center justify-center">
                     <img 
-                      src="/logo-384.webp" 
+                      src="/logo-384.webp" width={384} height={370} 
                       alt="SHM Technologies" 
                       className="w-full h-full object-cover" 
                       style={{
@@ -434,15 +434,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.home()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Home</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
                 {/* 2. About */}
@@ -452,15 +452,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.about()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/about'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/about' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/about' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>About</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/about' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/about' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
                 {/* 3. Services */}
@@ -470,15 +470,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.services()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/services'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/services' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/services' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Services</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/services' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/services' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
                 {/* 4. Our Products (Direct link on mobile) */}
@@ -488,15 +488,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.products()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     isProductsActive
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${isProductsActive ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${isProductsActive ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Our Products</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${isProductsActive ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${isProductsActive ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
                 {/* 5. Our Clients */}
@@ -506,15 +506,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.clients()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/clients' || location.pathname === '/our-clients'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Our Clients</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
                 {/* 6. Our Gallery */}
@@ -524,15 +524,15 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.gallery()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/gallery' || location.pathname === '/our-gallery'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Our Gallery</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
 
@@ -543,38 +543,38 @@ export function Navbar() {
                   onMouseEnter={() => prefetchRoutes.contact()}
                   className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
                     location.pathname === '/contact'
-                      ? 'bg-[#00A8E8]/15 text-[#00A8E8] font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-[#00A8E8] hover:bg-white/5'
+                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
+                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/contact' ? 'bg-[#00A8E8]' : 'bg-transparent'}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/contact' ? 'bg-brand' : 'bg-transparent'}`} />
                     <span>Contact</span>
                   </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/contact' ? 'text-[#00A8E8] translate-x-0.5' : 'text-slate-400'}`} />
+                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/contact' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
                 </Link>
 
 
               </nav>
 
               {/* Drawer Bottom CTA */}
-              <div className="p-5 border-t border-white/10 bg-[#040c17] shrink-0">
+              <div className="p-5 border-t border-white/10 bg-ink-900 shrink-0">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     navigate('/contact');
                   }}
                   onMouseEnter={() => prefetchRoutes.contact()}
-                  className="w-full py-3.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-[#0B2545] to-[#00A8E8] hover:from-[#091f3a] hover:to-[#00b4f0] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                  className="w-full py-3.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-navy to-brand hover:from-[#091f3a] hover:to-[#00b4f0] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                 >
-                  <Sparkles size={14} className="text-[#00A8E8]" />
+                  <Sparkles size={14} className="text-brand" />
                   Get Free Consultation
                 </button>
                 <p className="text-[11px] text-slate-400 text-center font-medium mt-3">
                   Enterprise Software &amp; Next-Gen AI
                 </p>
               </div>
-            </motion.div>
+            </m.div>
 
           </div>
         )}

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Sparkles,
@@ -272,7 +272,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
   }, []);
 
   return (
-    <div className="w-full flex flex-col pt-16 sm:pt-20 bg-[#f8fafc] dark:bg-[#030812] transition-colors duration-300 overflow-hidden text-left">
+    <div className="w-full flex flex-col pt-16 sm:pt-20 bg-slate-50 dark:bg-[#030812] transition-colors duration-300 overflow-hidden text-left">
       
       {/* ========================================================================= */}
       {/* 1. CINEMATIC HERO SECTION                                                 */}
@@ -282,8 +282,8 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
         {/* Layered Technical Background */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
           <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[550px] rounded-full bg-[radial-gradient(circle,_rgba(0,168,232,0.18)_0%,_rgba(63,169,221,0.06)_45%,_transparent_75%)] blur-[120px]" />
-          <div className="absolute -top-20 -left-20 w-[450px] h-[450px] rounded-full bg-[#00A8E8]/10 blur-[140px]" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-[#0284c7]/12 blur-[150px]" />
+          <div className="absolute -top-20 -left-20 w-[450px] h-[450px] rounded-full bg-brand/10 blur-[140px]" />
+          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-brand-deep/12 blur-[150px]" />
 
           {/* Technical Grid Overlay */}
           <div 
@@ -295,15 +295,15 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
           />
 
           {/* Floating Subtle Ambient Signals */}
-          <motion.div
+          <m.div
             animate={{ y: [0, -12, 0], opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-24 left-[12%] w-2 h-2 rounded-full bg-[#00A8E8] shadow-[0_0_12px_#00A8E8]"
+            className="absolute top-24 left-[12%] w-2 h-2 rounded-full bg-brand shadow-[0_0_12px_#00A8E8]"
           />
-          <motion.div
+          <m.div
             animate={{ y: [0, 16, 0], opacity: [0.2, 0.5, 0.2] }}
             transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            className="absolute top-48 right-[15%] w-2.5 h-2.5 rounded-full bg-[#38bdf8] shadow-[0_0_15px_#38bdf8]"
+            className="absolute top-48 right-[15%] w-2.5 h-2.5 rounded-full bg-brand-light shadow-[0_0_15px_#38bdf8]"
           />
         </div>
 
@@ -313,7 +313,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
           <div className="mb-6 sm:mb-8">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-xs font-orbitron font-bold uppercase tracking-wider text-[#38bdf8] hover:text-white transition-colors group px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
+              className="inline-flex items-center gap-2 text-xs font-orbitron font-bold uppercase tracking-wider text-brand-light hover:text-white transition-colors group px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md"
             >
               <ArrowLeft size={13} className="transition-transform group-hover:-translate-x-1" />
               <span>Back to Products</span>
@@ -326,9 +326,9 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               
               {/* Product Badge */}
-              <div className="inline-flex items-center gap-2.5 mb-5 px-3.5 py-1.5 rounded-full bg-[#00A8E8]/15 border border-[#00A8E8]/35 backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#00A8E8] animate-pulse" />
-                <span className="font-orbitron font-extrabold text-[11px] tracking-widest text-[#38bdf8] uppercase">
+              <div className="inline-flex items-center gap-2.5 mb-5 px-3.5 py-1.5 rounded-full bg-brand/15 border border-brand/35 backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                <span className="font-orbitron font-extrabold text-[11px] tracking-widest text-brand-light uppercase">
                   SHM HRMS
                 </span>
                 <span className="text-white/40">|</span>
@@ -340,7 +340,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-extrabold font-montserrat tracking-tight text-white mb-5 leading-[1.12]">
                 Manage People. <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] via-[#00A8E8] to-[#60a5fa]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-light via-brand to-[#60a5fa]">
                   Simplify Work.
                 </span> <br />
                 Build a Stronger Tomorrow.
@@ -355,7 +355,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               <div className="flex flex-wrap gap-4 items-center mb-9">
                 <button
                   onClick={() => navigate('/contact')}
-                  className="group cursor-pointer px-8 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284c7] hover:from-[#00b4f0] hover:to-[#0369a1] shadow-[0_4px_25px_rgba(0,168,232,0.4)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5"
+                  className="group cursor-pointer px-8 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-deep hover:from-[#00b4f0] hover:to-brand-deeper shadow-[0_4px_25px_rgba(0,168,232,0.4)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5"
                 >
                   <span>Get Free Consultation</span>
                   <ChevronRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -373,7 +373,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full pt-6 border-t border-white/12">
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
                   <div className="flex items-center gap-2 mb-1">
-                    <ScanFace size={15} className="text-[#38bdf8]" />
+                    <ScanFace size={15} className="text-brand-light" />
                     <span className="font-orbitron font-extrabold text-[10.5px] text-white tracking-wider uppercase">
                       01 Face Attendance
                     </span>
@@ -385,7 +385,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
                   <div className="flex items-center gap-2 mb-1">
-                    <MapPin size={15} className="text-[#38bdf8]" />
+                    <MapPin size={15} className="text-brand-light" />
                     <span className="font-orbitron font-extrabold text-[10.5px] text-white tracking-wider uppercase">
                       02 Geo-Fenced
                     </span>
@@ -397,7 +397,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md">
                   <div className="flex items-center gap-2 mb-1">
-                    <Workflow size={15} className="text-[#38bdf8]" />
+                    <Workflow size={15} className="text-brand-light" />
                     <span className="font-orbitron font-extrabold text-[10.5px] text-white tracking-wider uppercase">
                       03 HR Workflows
                     </span>
@@ -415,7 +415,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               <div className="relative w-full max-w-[430px]">
                 
                 {/* Floating UI Card 1: Face Verified */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.2 }}
@@ -435,36 +435,38 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       Punch-In • 09:12 AM
                     </span>
                   </div>
-                </motion.div>
+                </m.div>
 
                 {/* Floating UI Card 2: Geo Verified */}
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: -12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.35 }}
-                  className="absolute -bottom-4 -left-3 sm:-left-6 z-20 px-3.5 py-2.5 rounded-xl bg-slate-900/95 backdrop-blur-xl border border-[#00A8E8]/40 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5 text-left"
+                  className="absolute -bottom-4 -left-3 sm:-left-6 z-20 px-3.5 py-2.5 rounded-xl bg-slate-900/95 backdrop-blur-xl border border-brand/40 shadow-[0_10px_30px_rgba(0,0,0,0.6)] flex items-center gap-2.5 text-left"
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[#00A8E8]/20 border border-[#00A8E8]/40 flex items-center justify-center text-[#38bdf8] shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-brand/20 border border-brand/40 flex items-center justify-center text-brand-light shrink-0">
                     <MapPin size={15} />
                   </div>
                   <div>
                     <div className="flex items-center gap-1">
-                      <span className="text-[10px] font-orbitron font-extrabold text-[#38bdf8] uppercase tracking-wider">
+                      <span className="text-[10px] font-orbitron font-extrabold text-brand-light uppercase tracking-wider">
                         Geo Verified
                       </span>
-                      <Check size={11} className="text-[#38bdf8]" />
+                      <Check size={11} className="text-brand-light" />
                     </div>
                     <span className="text-[11px] font-mono text-slate-300 font-medium block leading-none mt-0.5">
                       Office Zone Premises
                     </span>
                   </div>
-                </motion.div>
+                </m.div>
 
                 {/* Product Poster Frame */}
                 <div className="rounded-3xl bg-slate-950/90 border border-white/20 shadow-[0_30px_70px_rgba(0,0,0,0.7),0_0_45px_rgba(0,168,232,0.22)] overflow-hidden p-2.5 sm:p-3 relative group">
-                  <div className="relative w-full rounded-2xl overflow-hidden bg-[#040c17] flex items-center justify-center">
+                  <div className="relative w-full rounded-2xl overflow-hidden bg-ink-900 flex items-center justify-center">
                     <img
                       src={product.heroImage}
+                width={product.heroImageWidth}
+                height={product.heroImageHeight}
                       alt="SHM HRMS Official Product Poster"
                       className="w-full h-auto max-h-[570px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                     />
@@ -488,14 +490,14 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
           {/* Section Header */}
           <div className="max-w-3xl mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#00A8E8]" />
-              <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase">
+              <span className="w-2 h-2 rounded-full bg-brand" />
+              <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase">
                 Product Ecosystem
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3 font-montserrat">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-navy dark:text-white mb-3 font-montserrat">
               Everything Your Workforce Needs. <br className="hidden sm:inline" />
-              <span className="text-[#00A8E8]">Connected in One System.</span>
+              <span className="text-brand">Connected in One System.</span>
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
               From employee records and attendance to payroll, workflows and recruitment, SHM HRMS connects the everyday operations of your workforce.
@@ -509,12 +511,12 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             <SpotlightCard
               maxTilt={2}
               spotlightColor="rgba(0, 168, 232, 0.16)"
-              className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#07111e] border border-slate-200/90 dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:border-[#00A8E8]/50 transition-all duration-300"
+              className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-ink-700 border border-slate-200/90 dark:border-white/10 shadow-sm flex flex-col justify-between cursor-pointer hover:border-brand/50 transition-all duration-300"
               onClick={() => setSelectedModule(modulesData[0])}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
                     <Users size={22} />
                   </div>
                   <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-orbitron font-bold text-[10px]">
@@ -522,7 +524,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold font-montserrat text-[#0B2545] dark:text-white mb-2">
+                <h3 className="text-xl font-bold font-montserrat text-navy dark:text-white mb-2">
                   Employee Management
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-5">
@@ -533,12 +535,12 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               {/* Realistic UI Mockup: Profile & Org Hierarchy */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/70 dark:border-slate-800">
                 <div className="flex items-center gap-3 pb-3 mb-3 border-b border-slate-200/60 dark:border-slate-800">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#00A8E8] to-[#38bdf8] text-white font-bold text-xs flex items-center justify-center font-orbitron shadow-xs">
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brand-light text-white font-bold text-xs flex items-center justify-center font-orbitron shadow-xs">
                     SHM
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-[#0B2545] dark:text-white truncate">
+                      <span className="text-xs font-bold text-navy dark:text-white truncate">
                         Employee Profile Record
                       </span>
                       <span className="text-[9.5px] font-mono text-emerald-500 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md">
@@ -562,7 +564,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-[#00A8E8] flex items-center justify-between">
+                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-brand flex items-center justify-between">
                   <span>Explore Hierarchy &amp; Profile Vault</span>
                   <ArrowRight size={12} />
                 </div>
@@ -573,20 +575,20 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             <SpotlightCard
               maxTilt={2}
               spotlightColor="rgba(0, 168, 232, 0.2)"
-              className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-sky-50/60 dark:from-[#07111e] dark:via-[#06101d] dark:to-[#081a2e] border border-[#00A8E8]/40 shadow-sm flex flex-col justify-between cursor-pointer hover:border-[#00A8E8] transition-all duration-300"
+              className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-sky-50/60 dark:from-ink-700 dark:via-[#06101d] dark:to-[#081a2e] border border-brand/40 shadow-sm flex flex-col justify-between cursor-pointer hover:border-brand transition-all duration-300"
               onClick={() => setSelectedModule(modulesData[1])}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#00A8E8]/15 text-[#00A8E8] flex items-center justify-center shadow-xs">
+                  <div className="w-11 h-11 rounded-2xl bg-brand/15 text-brand flex items-center justify-center shadow-xs">
                     <ScanFace size={22} />
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-[#00A8E8]/15 text-[#00A8E8] font-orbitron font-extrabold text-[10px] uppercase">
+                  <span className="px-3 py-1 rounded-full bg-brand/15 text-brand font-orbitron font-extrabold text-[10px] uppercase">
                     HERO MODULE
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold font-montserrat text-[#0B2545] dark:text-white mb-2">
+                <h3 className="text-xl font-bold font-montserrat text-navy dark:text-white mb-2">
                   Face Recognition Attendance
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-5">
@@ -595,15 +597,15 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               </div>
 
               {/* Interactive Face Scanner Frame UI */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-[#00A8E8]/30 relative overflow-hidden text-center">
-                <div className="relative w-28 h-28 mx-auto rounded-xl border border-dashed border-[#00A8E8]/40 bg-[#00A8E8]/5 flex items-center justify-center p-2 mb-2.5">
+              <div className="p-4 rounded-2xl bg-slate-950 border border-brand/30 relative overflow-hidden text-center">
+                <div className="relative w-28 h-28 mx-auto rounded-xl border border-dashed border-brand/40 bg-brand/5 flex items-center justify-center p-2 mb-2.5">
                   {/* Scanner Corners */}
-                  <span className="absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-[#00A8E8]" />
-                  <span className="absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-[#00A8E8]" />
-                  <span className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-[#00A8E8]" />
-                  <span className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-[#00A8E8]" />
+                  <span className="absolute top-1 left-1 w-2.5 h-2.5 border-t-2 border-l-2 border-brand" />
+                  <span className="absolute top-1 right-1 w-2.5 h-2.5 border-t-2 border-r-2 border-brand" />
+                  <span className="absolute bottom-1 left-1 w-2.5 h-2.5 border-b-2 border-l-2 border-brand" />
+                  <span className="absolute bottom-1 right-1 w-2.5 h-2.5 border-b-2 border-r-2 border-brand" />
                   
-                  <ScanFace size={42} className="text-[#38bdf8]" />
+                  <ScanFace size={42} className="text-brand-light" />
                 </div>
 
                 <div className="flex items-center justify-center gap-2">
@@ -616,7 +618,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                   </span>
                 </div>
 
-                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-[#00A8E8] flex items-center justify-between">
+                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-brand flex items-center justify-between">
                   <span>View Attendance Mechanism</span>
                   <ArrowRight size={12} />
                 </div>
@@ -627,20 +629,20 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             <SpotlightCard
               maxTilt={2}
               spotlightColor="rgba(0, 168, 232, 0.2)"
-              className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-sky-50/60 dark:from-[#07111e] dark:via-[#06101d] dark:to-[#081a2e] border border-[#00A8E8]/40 shadow-sm flex flex-col justify-between cursor-pointer hover:border-[#00A8E8] transition-all duration-300"
+              className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-white via-slate-50 to-sky-50/60 dark:from-ink-700 dark:via-[#06101d] dark:to-[#081a2e] border border-brand/40 shadow-sm flex flex-col justify-between cursor-pointer hover:border-brand transition-all duration-300"
               onClick={() => setSelectedModule(modulesData[2])}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-2xl bg-[#00A8E8]/15 text-[#00A8E8] flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-2xl bg-brand/15 text-brand flex items-center justify-center">
                     <MapPin size={22} />
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-[#00A8E8]/15 text-[#00A8E8] font-orbitron font-extrabold text-[10px] uppercase">
+                  <span className="px-3 py-1 rounded-full bg-brand/15 text-brand font-orbitron font-extrabold text-[10px] uppercase">
                     GEO BOUNDARY
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold font-montserrat text-[#0B2545] dark:text-white mb-2">
+                <h3 className="text-xl font-bold font-montserrat text-navy dark:text-white mb-2">
                   Geo-Fenced Attendance
                 </h3>
                 <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed font-normal mb-5">
@@ -649,17 +651,17 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               </div>
 
               {/* Minimal Radar Map Boundary UI */}
-              <div className="p-4 rounded-2xl bg-slate-950 border border-[#00A8E8]/30 relative overflow-hidden text-center">
-                <div className="relative w-28 h-28 mx-auto rounded-full border border-[#00A8E8]/40 bg-[#00A8E8]/5 flex items-center justify-center mb-2.5">
-                  <div className="w-18 h-18 rounded-full border border-dashed border-[#38bdf8]/60 flex items-center justify-center">
-                    <div className="w-4 h-4 rounded-full bg-[#00A8E8] shadow-[0_0_14px_#00A8E8] flex items-center justify-center">
+              <div className="p-4 rounded-2xl bg-slate-950 border border-brand/30 relative overflow-hidden text-center">
+                <div className="relative w-28 h-28 mx-auto rounded-full border border-brand/40 bg-brand/5 flex items-center justify-center mb-2.5">
+                  <div className="w-18 h-18 rounded-full border border-dashed border-brand-light/60 flex items-center justify-center">
+                    <div className="w-4 h-4 rounded-full bg-brand shadow-[0_0_14px_#00A8E8] flex items-center justify-center">
                       <span className="w-1.5 h-1.5 rounded-full bg-white" />
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A8E8]/20 text-[#38bdf8] text-xs font-mono font-bold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/20 text-brand-light text-xs font-mono font-bold">
                     <Navigation size={12} />
                     <span>LOCATION VERIFIED</span>
                   </span>
@@ -668,7 +670,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                   </span>
                 </div>
 
-                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-[#00A8E8] flex items-center justify-between">
+                <div className="mt-3 pt-2 text-[10px] font-orbitron font-bold text-brand flex items-center justify-between">
                   <span>View Perimeter Validation</span>
                   <ArrowRight size={12} />
                 </div>
@@ -683,13 +685,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* 04. Leave & Shift */}
             <div
               onClick={() => setSelectedModule(modulesData[3])}
-              className="p-5 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/80 dark:border-white/10 hover:border-brand/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div>
-                <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <CalendarCheck size={18} />
                 </div>
-                <h4 className="text-sm font-bold font-montserrat text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors">
+                <h4 className="text-sm font-bold font-montserrat text-navy dark:text-white mb-1 group-hover:text-brand transition-colors">
                   Leave &amp; Shift Management
                 </h4>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -709,13 +711,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* 05. Payroll & Payslips */}
             <div
               onClick={() => setSelectedModule(modulesData[4])}
-              className="p-5 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/80 dark:border-white/10 hover:border-brand/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div>
-                <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <FileSpreadsheet size={18} />
                 </div>
-                <h4 className="text-sm font-bold font-montserrat text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors">
+                <h4 className="text-sm font-bold font-montserrat text-navy dark:text-white mb-1 group-hover:text-brand transition-colors">
                   Payroll &amp; Payslips
                 </h4>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -727,7 +729,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
                   <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">1-Click PDF</span>
-                  <span className="text-[#00A8E8] font-bold">Encrypted</span>
+                  <span className="text-brand font-bold">Encrypted</span>
                 </div>
               </div>
             </div>
@@ -735,13 +737,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* 06. Tasks & Workflows */}
             <div
               onClick={() => setSelectedModule(modulesData[5])}
-              className="p-5 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/80 dark:border-white/10 hover:border-brand/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div>
-                <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <Workflow size={18} />
                 </div>
-                <h4 className="text-sm font-bold font-montserrat text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors">
+                <h4 className="text-sm font-bold font-montserrat text-navy dark:text-white mb-1 group-hover:text-brand transition-colors">
                   Tasks &amp; Workflows
                 </h4>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -761,13 +763,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* 07. Performance & Appraisals */}
             <div
               onClick={() => setSelectedModule(modulesData[6])}
-              className="p-5 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/80 dark:border-white/10 hover:border-brand/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div>
-                <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <Award size={18} />
                 </div>
-                <h4 className="text-sm font-bold font-montserrat text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors">
+                <h4 className="text-sm font-bold font-montserrat text-navy dark:text-white mb-1 group-hover:text-brand transition-colors">
                   Performance &amp; Appraisals
                 </h4>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -779,7 +781,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
                   <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Appraisals</span>
-                  <span className="text-[#00A8E8] font-bold">Quarterly</span>
+                  <span className="text-brand font-bold">Quarterly</span>
                 </div>
               </div>
             </div>
@@ -787,13 +789,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* 08. Recruitment & Onboarding */}
             <div
               onClick={() => setSelectedModule(modulesData[7])}
-              className="p-5 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/80 dark:border-white/10 hover:border-[#00A8E8]/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-5 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/80 dark:border-white/10 hover:border-brand/60 hover:shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div>
-                <div className="w-9 h-9 rounded-xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
                   <UserPlus size={18} />
                 </div>
-                <h4 className="text-sm font-bold font-montserrat text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors">
+                <h4 className="text-sm font-bold font-montserrat text-navy dark:text-white mb-1 group-hover:text-brand transition-colors">
                   Recruitment &amp; Onboarding
                 </h4>
                 <p className="text-[11.5px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
@@ -819,7 +821,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
       {/* 3. HOW SHM HRMS WORKS — CENTRAL ANIMATED PRODUCT WORKFLOW                */}
       {/* ========================================================================= */}
       <section 
-        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#edf5fc] via-[#f0f7ff] to-[#f8fafc] dark:from-[#050f1d] dark:via-[#071322] dark:to-[#040a14] border-y border-slate-200/80 dark:border-white/10"
+        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#edf5fc] via-[#f0f7ff] to-slate-50 dark:from-[#050f1d] dark:via-[#071322] dark:to-[#040a14] border-y border-slate-200/80 dark:border-white/10"
         onMouseEnter={() => setIsWorkflowHovered(true)}
         onMouseLeave={() => setIsWorkflowHovered(false)}
       >
@@ -827,12 +829,12 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
           
           <div className="max-w-3xl mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#00A8E8]" />
-              <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase">
+              <span className="w-2 h-2 rounded-full bg-brand" />
+              <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase">
                 Interactive Operational Lifecycle
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3 font-montserrat">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-navy dark:text-white mb-3 font-montserrat">
               HOW SHM HRMS WORKS
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium">
@@ -853,13 +855,13 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                     onClick={() => setActiveWorkflowIndex(idx)}
                     className={`p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-start gap-4 ${
                       isActive
-                        ? 'bg-white dark:bg-[#07162c] border-[#00A8E8] shadow-md shadow-[#00A8E8]/10 translate-x-1.5'
-                        : 'bg-white/60 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 hover:border-[#00A8E8]/40'
+                        ? 'bg-white dark:bg-[#07162c] border-brand shadow-md shadow-brand/10 translate-x-1.5'
+                        : 'bg-white/60 dark:bg-slate-900/50 border-slate-200/70 dark:border-slate-800 hover:border-brand/40'
                     }`}
                   >
                     <div className={`w-8 h-8 rounded-xl font-orbitron font-extrabold text-xs flex items-center justify-center shrink-0 transition-colors ${
                       isActive
-                        ? 'bg-[#00A8E8] text-white shadow-xs'
+                        ? 'bg-brand text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                     }`}>
                       {step.step}
@@ -868,12 +870,12 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className={`text-sm sm:text-base font-bold font-montserrat transition-colors ${
-                          isActive ? 'text-[#00A8E8] dark:text-[#38bdf8]' : 'text-[#0B2545] dark:text-white'
+                          isActive ? 'text-brand dark:text-brand-light' : 'text-navy dark:text-white'
                         }`}>
                           {step.title}
                         </h4>
                         {isActive && (
-                          <span className="w-2 h-2 rounded-full bg-[#00A8E8] animate-ping" />
+                          <span className="w-2 h-2 rounded-full bg-brand animate-ping" />
                         )}
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
@@ -899,14 +901,14 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       SHM HRMS / Live Process Stage 0{activeWorkflowIndex + 1}
                     </span>
                   </div>
-                  <span className="px-3 py-0.5 rounded-full bg-[#00A8E8]/20 text-[#38bdf8] text-[10px] font-mono font-bold uppercase">
+                  <span className="px-3 py-0.5 rounded-full bg-brand/20 text-brand-light text-[10px] font-mono font-bold uppercase">
                     ACTIVE STAGE
                   </span>
                 </div>
 
                 {/* Dynamic Screen Representation Based on Active Stage */}
                 <AnimatePresence mode="wait">
-                  <motion.div
+                  <m.div
                     key={activeWorkflowIndex}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -918,7 +920,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       <div className="space-y-4">
                         <div className="p-4 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <Users size={24} className="text-[#38bdf8]" />
+                            <Users size={24} className="text-brand-light" />
                             <div>
                               <span className="text-sm font-bold text-white block">Employee Workspace Access</span>
                               <span className="text-xs text-slate-400 font-mono">Role: Staff / Associate • Single Sign-On</span>
@@ -945,8 +947,8 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
                     {activeWorkflowIndex === 1 && (
                       <div className="space-y-4 text-center">
-                        <div className="w-24 h-24 mx-auto rounded-2xl border-2 border-[#00A8E8] bg-[#00A8E8]/10 flex items-center justify-center relative">
-                          <ScanFace size={44} className="text-[#38bdf8]" />
+                        <div className="w-24 h-24 mx-auto rounded-2xl border-2 border-brand bg-brand/10 flex items-center justify-center relative">
+                          <ScanFace size={44} className="text-brand-light" />
                           <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full border-2 border-slate-950" />
                         </div>
                         <div>
@@ -958,8 +960,8 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
                     {activeWorkflowIndex === 2 && (
                       <div className="space-y-4 text-center">
-                        <div className="w-24 h-24 mx-auto rounded-full border-2 border-dashed border-[#00A8E8] bg-[#00A8E8]/10 flex items-center justify-center">
-                          <MapPin size={36} className="text-[#38bdf8] animate-bounce" />
+                        <div className="w-24 h-24 mx-auto rounded-full border-2 border-dashed border-brand bg-brand/10 flex items-center justify-center">
+                          <MapPin size={36} className="text-brand-light animate-bounce" />
                         </div>
                         <div>
                           <span className="text-sm font-bold text-white block">Geofence Boundary Verified</span>
@@ -972,17 +974,17 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       <div className="space-y-3">
                         <div className="p-3 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2">
-                            <CalendarCheck size={16} className="text-[#00A8E8]" />
+                            <CalendarCheck size={16} className="text-brand" />
                             <span className="text-white font-medium">Leave Request • Casual Leave</span>
                           </div>
                           <span className="text-emerald-400 font-mono font-bold bg-emerald-500/10 px-2 py-0.5 rounded">APPROVED</span>
                         </div>
                         <div className="p-3 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-between text-xs">
                           <div className="flex items-center gap-2">
-                            <Workflow size={16} className="text-[#00A8E8]" />
+                            <Workflow size={16} className="text-brand" />
                             <span className="text-white font-medium">Asset Requisition Ticket</span>
                           </div>
-                          <span className="text-[#38bdf8] font-mono font-bold bg-[#00A8E8]/10 px-2 py-0.5 rounded">IN REVIEW</span>
+                          <span className="text-brand-light font-mono font-bold bg-brand/10 px-2 py-0.5 rounded">IN REVIEW</span>
                         </div>
                       </div>
                     )}
@@ -998,17 +1000,17 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                         </div>
                         <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5 flex items-center justify-between text-xs">
                           <span className="text-slate-300">Digital Payslip PDF</span>
-                          <span className="text-[#00A8E8] font-mono font-bold">READY TO DOWNLOAD</span>
+                          <span className="text-brand font-mono font-bold">READY TO DOWNLOAD</span>
                         </div>
                       </div>
                     )}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
 
                 {/* Bottom Step Indicator Bar */}
                 <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-400">
                   <span>Cycle auto-progresses every 3.5s (Hover to pause)</span>
-                  <span className="text-[#00A8E8] font-bold">Step {activeWorkflowIndex + 1} of 5</span>
+                  <span className="text-brand font-bold">Step {activeWorkflowIndex + 1} of 5</span>
                 </div>
 
               </div>
@@ -1027,12 +1029,12 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
           
           <div className="max-w-3xl mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 mb-3">
-              <Building2 size={16} className="text-[#00A8E8]" />
-              <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase">
+              <Building2 size={16} className="text-brand" />
+              <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase">
                 Organizational Contexts
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3 font-montserrat">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-navy dark:text-white mb-3 font-montserrat">
               BUILT AROUND YOUR WORKFORCE
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium">
@@ -1045,10 +1047,10 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* Context 1: Corporate */}
             <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mb-4">
                   <Briefcase size={20} />
                 </div>
-                <h3 className="text-base font-bold font-montserrat text-[#0B2545] dark:text-white mb-1.5">
+                <h3 className="text-base font-bold font-montserrat text-navy dark:text-white mb-1.5">
                   Enterprise &amp; Corporate
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
@@ -1063,10 +1065,10 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* Context 2: Manufacturing */}
             <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mb-4">
                   <Factory size={20} />
                 </div>
-                <h3 className="text-base font-bold font-montserrat text-[#0B2545] dark:text-white mb-1.5">
+                <h3 className="text-base font-bold font-montserrat text-navy dark:text-white mb-1.5">
                   Manufacturing &amp; Plants
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
@@ -1081,10 +1083,10 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* Context 3: Healthcare */}
             <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mb-4">
                   <Hospital size={20} />
                 </div>
-                <h3 className="text-base font-bold font-montserrat text-[#0B2545] dark:text-white mb-1.5">
+                <h3 className="text-base font-bold font-montserrat text-navy dark:text-white mb-1.5">
                   Healthcare &amp; Clinics
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
@@ -1099,10 +1101,10 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {/* Context 4: Distributed Teams */}
             <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between">
               <div>
-                <div className="w-10 h-10 rounded-2xl bg-[#00A8E8]/10 text-[#00A8E8] flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mb-4">
                   <Globe2 size={20} />
                 </div>
-                <h3 className="text-base font-bold font-montserrat text-[#0B2545] dark:text-white mb-1.5">
+                <h3 className="text-base font-bold font-montserrat text-navy dark:text-white mb-1.5">
                   Distributed &amp; Multi-Branch
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
@@ -1126,9 +1128,9 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
         <div className="max-w-7xl mx-auto w-full text-left">
           
           <div className="max-w-3xl mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-[#00A8E8]/15 border border-[#00A8E8]/30">
-              <ShieldCheck size={15} className="text-[#38bdf8]" />
-              <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#38bdf8] uppercase">
+            <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-brand/15 border border-brand/30">
+              <ShieldCheck size={15} className="text-brand-light" />
+              <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand-light uppercase">
                 Architecture &amp; Governance
               </span>
             </div>
@@ -1145,9 +1147,9 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
             {product.techHighlights.map((tech, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-[#00A8E8]/50 transition-colors flex items-start gap-4"
+                className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-brand/50 transition-colors flex items-start gap-4"
               >
-                <div className="w-10 h-10 rounded-2xl bg-[#00A8E8]/20 text-[#38bdf8] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-2xl bg-brand/20 text-brand-light flex items-center justify-center shrink-0 mt-0.5">
                   <Lock size={18} />
                 </div>
                 <div>
@@ -1170,17 +1172,17 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
       {/* ========================================================================= */}
       <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-[#030914] via-[#04162b] to-[#030914] relative overflow-hidden border-t border-white/10 text-center">
         <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-[#00A8E8]/15 blur-[120px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-brand/15 blur-[120px]" />
         </div>
 
         <div className="max-w-4xl mx-auto relative z-10">
-          <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#38bdf8] uppercase block mb-3">
+          <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand-light uppercase block mb-3">
             Deploy in Your Environment
           </span>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-montserrat tracking-tight text-white mb-5 leading-tight">
             READY TO MODERNIZE YOUR <br />
-            <span className="text-[#00A8E8]">HR OPERATIONS?</span>
+            <span className="text-brand">HR OPERATIONS?</span>
           </h2>
 
           <p className="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto font-normal mb-8 leading-relaxed">
@@ -1189,7 +1191,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
           <button
             onClick={() => navigate('/contact')}
-            className="group cursor-pointer px-9 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284c7] hover:from-[#00b4f0] hover:to-[#0369a1] shadow-[0_4px_30px_rgba(0,168,232,0.45)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2.5"
+            className="group cursor-pointer px-9 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-deep hover:from-[#00b4f0] hover:to-brand-deeper shadow-[0_4px_30px_rgba(0,168,232,0.45)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 inline-flex items-center justify-center gap-2.5"
           >
             <span>Get Free Consultation</span>
             <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -1203,7 +1205,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
       <AnimatePresence>
         {selectedModule && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -1213,7 +1215,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
               {/* Close Button */}
               <button
                 onClick={() => setSelectedModule(null)}
-                className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:text-[#0B2545] dark:hover:text-white flex items-center justify-center transition-colors"
+                className="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 hover:text-navy dark:hover:text-white flex items-center justify-center transition-colors"
                 aria-label="Close modal"
               >
                 <X size={18} />
@@ -1221,7 +1223,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
               {/* Modal Header */}
               <div className="flex items-center gap-2.5 mb-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#00A8E8]/10 text-[#00A8E8] text-[10px] font-orbitron font-extrabold uppercase">
+                <span className="px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[10px] font-orbitron font-extrabold uppercase">
                   {selectedModule.category}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -1229,11 +1231,11 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold font-montserrat text-[#0B2545] dark:text-white mb-2">
+              <h3 className="text-2xl sm:text-3xl font-bold font-montserrat text-navy dark:text-white mb-2">
                 {selectedModule.title}
               </h3>
 
-              <p className="text-sm font-semibold text-[#00A8E8] mb-4">
+              <p className="text-sm font-semibold text-brand mb-4">
                 {selectedModule.tagline}
               </p>
 
@@ -1243,7 +1245,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
               {/* Key Capabilities */}
               <div className="mb-6">
-                <h4 className="text-xs font-orbitron font-extrabold uppercase tracking-wider text-[#0B2545] dark:text-slate-200 mb-3">
+                <h4 className="text-xs font-orbitron font-extrabold uppercase tracking-wider text-navy dark:text-slate-200 mb-3">
                   Core Capabilities
                 </h4>
                 <div className="space-y-2">
@@ -1252,7 +1254,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       key={fIdx}
                       className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300"
                     >
-                      <CheckCircle2 size={15} className="text-[#00A8E8] shrink-0 mt-0.5" />
+                      <CheckCircle2 size={15} className="text-brand shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </div>
                   ))}
@@ -1261,7 +1263,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
 
               {/* Operational Workflow Steps */}
               <div className="mb-8">
-                <h4 className="text-xs font-orbitron font-extrabold uppercase tracking-wider text-[#0B2545] dark:text-slate-200 mb-3">
+                <h4 className="text-xs font-orbitron font-extrabold uppercase tracking-wider text-navy dark:text-slate-200 mb-3">
                   Operational Execution Steps
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1270,7 +1272,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       key={sIdx}
                       className="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800"
                     >
-                      <span className="text-[10px] font-mono text-[#00A8E8] font-bold block mb-1">
+                      <span className="text-[10px] font-mono text-brand font-bold block mb-1">
                         STEP 0{sIdx + 1}
                       </span>
                       <span className="text-xs text-slate-700 dark:text-slate-300 font-medium">
@@ -1291,14 +1293,14 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                     setSelectedModule(null);
                     navigate('/contact');
                   }}
-                  className="px-5 py-2.5 rounded-full bg-[#00A8E8] hover:bg-[#0092ca] text-white text-xs font-orbitron font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 shadow-md shadow-[#00A8E8]/20"
+                  className="px-5 py-2.5 rounded-full bg-brand hover:bg-[#0092ca] text-white text-xs font-orbitron font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 shadow-md shadow-brand/20"
                 >
                   <span>Request Consultation</span>
                   <ArrowRight size={13} />
                 </button>
               </div>
 
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>

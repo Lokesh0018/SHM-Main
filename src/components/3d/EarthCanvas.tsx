@@ -34,7 +34,7 @@ export function EarthCanvas() {
       <Suspense fallback={
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-12 h-12 border-2 border-[#00A8E8] border-t-transparent rounded-full animate-spin" />
+            <div className="w-12 h-12 border-2 border-brand border-t-transparent rounded-full animate-spin" />
             <span className="font-orbitron text-xs text-text-muted tracking-widest">
               CONTAINING QUANTUM GRID...
             </span>

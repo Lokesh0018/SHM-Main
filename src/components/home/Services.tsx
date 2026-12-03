@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import {
   Code2, Laptop, Smartphone, BrainCircuit,
   ShieldAlert, CloudFog, Video, Workflow,
@@ -119,7 +119,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "01",
     name: "Software & Web Engineering",
     shortDesc: "Custom web applications, enterprise platforms, mobile apps, and digital storefronts.",
-    icon: <Code2 size={18} className="text-[#00A8E8]" />,
+    icon: <Code2 size={18} className="text-brand" />,
     serviceIds: ["enterprise_software", "custom_web", "mobile_apps", "ecommerce_solutions"]
   },
   {
@@ -127,7 +127,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "02",
     name: "AI, Automation & Advisory",
     shortDesc: "Neural intelligence, automated workflow pipelines, modernization, and IT consulting.",
-    icon: <BrainCircuit size={18} className="text-[#00A8E8]" />,
+    icon: <BrainCircuit size={18} className="text-brand" />,
     serviceIds: ["ai_solutions", "business_automation", "digital_transformation", "it_consulting"]
   },
   {
@@ -135,7 +135,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "03",
     name: "Security, Access & Surveillance",
     shortDesc: "Full-spectrum cyber defense, AI optical surveillance, and perimeter access controls.",
-    icon: <ShieldAlert size={18} className="text-[#00A8E8]" />,
+    icon: <ShieldAlert size={18} className="text-brand" />,
     serviceIds: ["cyber_security", "cctv_surveillance", "intrusion_detection", "access_control"]
   },
   {
@@ -143,7 +143,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "04",
     name: "Cloud, Networks & Data Infrastructure",
     shortDesc: "Multi-cloud architecture, structured fiber backbones, switching fabrics, and VoIP.",
-    icon: <CloudFog size={18} className="text-[#00A8E8]" />,
+    icon: <CloudFog size={18} className="text-brand" />,
     serviceIds: ["cloud_devops", "networking", "switches_storage", "network_infrastructure"]
   },
   {
@@ -151,7 +151,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "05",
     name: "Wireless, Power & Safety Systems",
     shortDesc: "Campus Wi-Fi 6/7 mesh, critical power redundancy, fire safety, and diagnostic tooling.",
-    icon: <Wifi size={18} className="text-[#00A8E8]" />,
+    icon: <Wifi size={18} className="text-brand" />,
     serviceIds: ["wireless_technology", "electrical_electronics", "fire_fighting", "hardware_tools"]
   },
   {
@@ -159,7 +159,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     number: "06",
     name: "Design, Growth & Turnkey Solutions",
     shortDesc: "Human-centric UI/UX, SEO performance telemetry, supply chain tech, and turnkey delivery.",
-    icon: <Sparkles size={18} className="text-[#00A8E8]" />,
+    icon: <Sparkles size={18} className="text-brand" />,
     serviceIds: ["ui_ux_design", "technical_seo", "logistics", "turnkey_projects"]
   }
 ];
@@ -922,10 +922,10 @@ function getTechBadgeStyle(tag: string) {
     };
   }
   return {
-    bg: 'bg-[#00A8E8]/10 dark:bg-[#00A8E8]/15',
-    border: 'border-[#00A8E8]/25 dark:border-[#00A8E8]/30',
-    text: 'text-[#0B2545] dark:text-[#38bdf8]',
-    dot: 'bg-[#00A8E8]'
+    bg: 'bg-brand/10 dark:bg-brand/15',
+    border: 'border-brand/25 dark:border-brand/30',
+    text: 'text-navy dark:text-brand-light',
+    dot: 'bg-brand'
   };
 }
 
@@ -943,22 +943,22 @@ function CompactServiceRow({
     <button
       type="button"
       onClick={onOpenDetails}
-      className="group w-full text-left p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04] hover:bg-white hover:border-[#00A8E8]/35 dark:hover:bg-white/[0.04] dark:hover:border-[#00A8E8]/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.15)] dark:hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.1)] transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50 hover:-translate-y-[2px]"
+      className="group w-full text-left p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04] hover:bg-white hover:border-brand/35 dark:hover:bg-white/[0.04] dark:hover:border-brand/25 shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.15)] dark:hover:shadow-[0_8px_28px_-8px_rgba(0,168,232,0.1)] transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 hover:-translate-y-[2px]"
       aria-label={`View details for ${service.title}`}
     >
       <div className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1">
-        <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100/60 dark:from-slate-800/60 dark:to-slate-800/30 group-hover:from-[#00A8E8]/[0.08] group-hover:to-[#00A8E8]/[0.15] border border-slate-200/60 dark:border-slate-700/40 group-hover:border-[#00A8E8]/30 transition-all duration-300 flex items-center justify-center">
-          <span className="font-orbitron text-xs sm:text-[13px] font-black text-slate-500 dark:text-slate-400 group-hover:text-[#00A8E8] transition-colors">
+        <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-slate-50 to-slate-100/60 dark:from-slate-800/60 dark:to-slate-800/30 group-hover:from-brand/[0.08] group-hover:to-brand/[0.15] border border-slate-200/60 dark:border-slate-700/40 group-hover:border-brand/30 transition-all duration-300 flex items-center justify-center">
+          <span className="font-orbitron text-xs sm:text-[13px] font-black text-slate-500 dark:text-slate-400 group-hover:text-brand transition-colors">
             {service.originalNumber}
           </span>
         </div>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5 mb-1">
-            <span className="text-[#00A8E8] shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
+            <span className="text-brand shrink-0 opacity-60 group-hover:opacity-100 transition-opacity">
               {service.icon}
             </span>
-            <h4 className="font-montserrat font-bold text-sm sm:text-[15px] text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8] transition-colors truncate leading-snug">
+            <h4 className="font-montserrat font-bold text-sm sm:text-[15px] text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light transition-colors truncate leading-snug">
               {service.title}
             </h4>
           </div>
@@ -969,8 +969,8 @@ function CompactServiceRow({
       </div>
 
       <div className="shrink-0 flex items-center gap-2 pl-2">
-        <span className="hidden lg:inline font-orbitron text-[10px] font-bold uppercase tracking-widest text-slate-300 dark:text-slate-600 group-hover:text-[#00A8E8] transition-colors">Details</span>
-        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 dark:bg-slate-800/40 group-hover:bg-gradient-to-br group-hover:from-[#00A8E8] group-hover:to-[#0284C7] text-slate-400 dark:text-slate-500 group-hover:text-white transition-all duration-300 flex items-center justify-center group-hover:shadow-[0_4px_14px_-3px_rgba(0,168,232,0.35)]">
+        <span className="hidden lg:inline font-orbitron text-[10px] font-bold uppercase tracking-widest text-slate-300 dark:text-slate-600 group-hover:text-brand transition-colors">Details</span>
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-50 dark:bg-slate-800/40 group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-brand-deep text-slate-400 dark:text-slate-500 group-hover:text-white transition-all duration-300 flex items-center justify-center group-hover:shadow-[0_4px_14px_-3px_rgba(0,168,232,0.35)]">
           <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
         </div>
       </div>
@@ -1044,14 +1044,14 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#f0f5fa] via-[#f8fafc] to-[#f0f5fa] dark:from-[#040a14] dark:via-[#060e1a] dark:to-[#040a14] overflow-hidden border-t border-slate-200/60 dark:border-white/[0.06] transition-colors duration-300"
+      className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#f0f5fa] via-slate-50 to-[#f0f5fa] dark:from-[#040a14] dark:via-ink-800 dark:to-[#040a14] overflow-hidden border-t border-slate-200/60 dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Lighting Layers with Atmospheric Depth */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#e3edf7]/60 dark:from-[#040f1e]/80 via-transparent to-transparent" />
-        <div className="absolute -top-20 -left-40 sm:-left-56 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] rounded-full bg-[#00A8E8]/[0.06] dark:bg-[#00A8E8]/[0.08] blur-[150px] sm:blur-[180px]" />
-        <div className="absolute top-1/4 right-0 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-[#0284c7]/[0.04] dark:bg-[#0284c7]/[0.06] blur-[140px] sm:blur-[170px]" />
-        <div className="absolute -bottom-20 left-1/3 w-[500px] sm:w-[900px] h-[350px] rounded-full bg-[#0B2545]/[0.03] dark:bg-[#00A8E8]/[0.05] blur-[160px]" />
+        <div className="absolute -top-20 -left-40 sm:-left-56 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] rounded-full bg-brand/[0.06] dark:bg-brand/[0.08] blur-[150px] sm:blur-[180px]" />
+        <div className="absolute top-1/4 right-0 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] rounded-full bg-brand-deep/[0.04] dark:bg-brand-deep/[0.06] blur-[140px] sm:blur-[170px]" />
+        <div className="absolute -bottom-20 left-1/3 w-[500px] sm:w-[900px] h-[350px] rounded-full bg-navy/[0.03] dark:bg-brand/[0.05] blur-[160px]" />
         <div
           className="absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
           style={{
@@ -1065,7 +1065,7 @@ export function Services() {
 
         {/* Section Header */}
         <div className="mb-14 sm:mb-16 lg:mb-14">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
@@ -1074,12 +1074,12 @@ export function Services() {
           >
             <div className="max-w-3xl text-left">
               <div className="inline-flex items-center gap-3 mb-6">
-                <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#00A8E8]/[0.08] to-[#0284C7]/[0.05] dark:from-[#00A8E8]/[0.12] dark:to-[#0284C7]/[0.08] border border-[#00A8E8]/[0.12] dark:border-[#00A8E8]/[0.15] shadow-[0_1px_6px_-2px_rgba(0,168,232,0.1)]">
+                <div className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-gradient-to-r from-brand/[0.08] to-brand-deep/[0.05] dark:from-brand/[0.12] dark:to-brand-deep/[0.08] border border-brand/[0.12] dark:border-brand/[0.15] shadow-[0_1px_6px_-2px_rgba(0,168,232,0.1)]">
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A8E8] opacity-50" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#00A8E8]" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-50" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-brand" />
                   </span>
-                  <span className="font-orbitron font-bold text-[11px] tracking-[0.16em] text-[#00A8E8] uppercase">
+                  <span className="font-orbitron font-bold text-[11px] tracking-[0.16em] text-brand uppercase">
                     Our Services
                   </span>
                 </div>
@@ -1087,10 +1087,10 @@ export function Services() {
                 <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest">24 Enterprise Solutions</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-5 leading-[1.06] font-montserrat">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-extrabold tracking-tight text-navy dark:text-white mb-5 leading-[1.06] font-montserrat">
                 Technology Solutions Built{' '}
                 <br className="hidden sm:block" />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00A8E8] via-[#0ea5e9] to-[#0284C7]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-[#0ea5e9] to-brand-deep">
                   Around Your Business
                 </span>
               </h2>
@@ -1107,7 +1107,7 @@ export function Services() {
                 { value: '100%', label: 'In-House', icon: <Building2 size={14} /> },
               ].map((stat) => (
                 <div key={stat.label} className="group flex flex-col items-center px-6 py-3.5 rounded-2xl bg-gradient-to-b from-white to-slate-50/80 dark:from-[#0A1424] dark:to-[#0A1424]/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-[0_4px_16px_-4px_rgba(0,20,60,0.08)] dark:shadow-[0_4px_16px_-4px_rgba(0,168,232,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(0,168,232,0.15)] transition-shadow duration-300">
-                  <span className="font-orbitron font-extrabold text-xl text-[#00A8E8] leading-none">{stat.value}</span>
+                  <span className="font-orbitron font-extrabold text-xl text-brand leading-none">{stat.value}</span>
                   <div className="flex items-center gap-1 mt-1.5">
                     <span className="text-slate-400 dark:text-slate-500">{stat.icon}</span>
                     <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{stat.label}</span>
@@ -1115,7 +1115,7 @@ export function Services() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* ========================================================================= */}
@@ -1124,7 +1124,7 @@ export function Services() {
         <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-start">
 
           {/* LEFT COLUMN: Compact Category Navigation (6 Domain Cards) */}
-          <div className="lg:col-span-5 flex flex-col space-y-2 p-3 pt-[88px] rounded-3xl bg-slate-50/60 dark:bg-[#060e1a]/40 border border-slate-100 dark:border-white/[0.03]">
+          <div className="lg:col-span-5 flex flex-col space-y-2 p-3 pt-[88px] rounded-3xl bg-slate-50/60 dark:bg-ink-800/40 border border-slate-100 dark:border-white/[0.03]">
             {SERVICE_CATEGORIES.map((cat) => {
               const isSelected = activeCategoryId === cat.id;
 
@@ -1135,16 +1135,16 @@ export function Services() {
                   onClick={() => handleCategoryChange(cat.id)}
                   aria-expanded={isSelected}
                   aria-controls={`service-category-panel-${cat.id}`}
-                  className={`group relative text-left p-4 rounded-2xl transition-all duration-300 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${
+                  className={`group relative text-left p-4 rounded-2xl transition-all duration-300 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
                     isSelected
-                      ? 'bg-gradient-to-br from-white to-[#f8fbff] dark:from-[#0a1628] dark:to-[#0c1a30] border-[#00A8E8]/60 shadow-[0_8px_32px_-8px_rgba(0,168,232,0.2)] dark:shadow-[0_8px_32px_-8px_rgba(0,168,232,0.12)]'
-                      : 'bg-white/80 dark:bg-[#07111e]/50 border-slate-200/60 dark:border-white/[0.06] hover:border-[#00A8E8]/35 dark:hover:border-[#00A8E8]/20 hover:bg-white dark:hover:bg-[#0a1628]/60 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
+                      ? 'bg-gradient-to-br from-white to-[#f8fbff] dark:from-[#0a1628] dark:to-[#0c1a30] border-brand/60 shadow-[0_8px_32px_-8px_rgba(0,168,232,0.2)] dark:shadow-[0_8px_32px_-8px_rgba(0,168,232,0.12)]'
+                      : 'bg-white/80 dark:bg-ink-700/50 border-slate-200/60 dark:border-white/[0.06] hover:border-brand/35 dark:hover:border-brand/20 hover:bg-white dark:hover:bg-[#0a1628]/60 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
                   }`}
                 >
                   {isSelected && (
-                    <motion.div
+                    <m.div
                       layoutId="activeCategoryIndicator"
-                      className="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-[#00A8E8] to-[#0284C7] rounded-r-full"
+                      className="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-brand to-brand-deep rounded-r-full"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -1152,8 +1152,8 @@ export function Services() {
                   <div className="flex items-center gap-3 mb-2">
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
                       isSelected
-                        ? 'bg-gradient-to-br from-[#00A8E8] to-[#0284C7] text-white [&_svg]:text-white shadow-md shadow-[#00A8E8]/25'
-                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 group-hover:text-[#00A8E8]'
+                        ? 'bg-gradient-to-br from-brand to-brand-deep text-white [&_svg]:text-white shadow-md shadow-brand/25'
+                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 group-hover:text-brand'
                     }`}>
                       {cat.icon}
                     </div>
@@ -1161,14 +1161,14 @@ export function Services() {
                       <div className="flex items-center justify-between gap-2">
                         <h3 className={`font-montserrat font-extrabold text-[14px] transition-colors leading-snug truncate ${
                           isSelected
-                            ? 'text-[#0B2545] dark:text-white'
-                            : 'text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8]'
+                            ? 'text-navy dark:text-white'
+                            : 'text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light'
                         }`}>
                           {cat.name}
                         </h3>
                         <span className={`shrink-0 font-orbitron text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider transition-all duration-300 ${
                           isSelected
-                            ? 'bg-gradient-to-r from-[#0B2545] to-[#0a3060] text-white dark:from-[#0B2545]/90 dark:to-[#0a3060]/90 dark:text-sky-200'
+                            ? 'bg-gradient-to-r from-navy to-[#0a3060] text-white dark:from-navy/90 dark:to-[#0a3060]/90 dark:text-sky-200'
                             : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500'
                         }`}>
                           {cat.serviceIds.length.toString().padStart(2, '0')}
@@ -1195,12 +1195,12 @@ export function Services() {
               {/* Active Category Header Bar */}
               <div className="flex items-center justify-between p-4 mb-5 rounded-2xl bg-gradient-to-r from-slate-50 to-white dark:from-[#0a1628] dark:to-[#0c1a30] border border-slate-100 dark:border-white/[0.05]">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00A8E8] to-[#0284C7] text-white [&_svg]:text-white flex items-center justify-center shadow-[0_4px_16px_-4px_rgba(0,168,232,0.4)]">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand to-brand-deep text-white [&_svg]:text-white flex items-center justify-center shadow-[0_4px_16px_-4px_rgba(0,168,232,0.4)]">
                     {activeCategory.icon}
                   </div>
                   <div>
                     <div className="flex items-center gap-2.5 mb-1">
-                      <span className="font-orbitron text-[11px] font-bold text-[#00A8E8] tracking-wide">
+                      <span className="font-orbitron text-[11px] font-bold text-brand tracking-wide">
                         Domain {activeCategory.number}
                       </span>
                       <div className="h-3.5 w-px bg-gradient-to-b from-transparent via-slate-300/50 to-transparent dark:via-slate-700/50" />
@@ -1208,7 +1208,7 @@ export function Services() {
                         {activeCategory.serviceIds.length} Available Services
                       </span>
                     </div>
-                    <h3 className="font-montserrat font-extrabold text-xl sm:text-[22px] text-[#0B2545] dark:text-white leading-tight">
+                    <h3 className="font-montserrat font-extrabold text-xl sm:text-[22px] text-navy dark:text-white leading-tight">
                       {activeCategory.name}
                     </h3>
                   </div>
@@ -1221,7 +1221,7 @@ export function Services() {
 
               {/* 2-Column Service Card Grid */}
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.div
+                <m.div
                   key={activeCategory.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -1238,7 +1238,7 @@ export function Services() {
                         key={service.id}
                         type="button"
                         onClick={() => setSelectedServiceId(service.id)}
-                        className="group relative text-left rounded-2xl bg-white dark:bg-[#0b1729] border border-slate-200/60 dark:border-white/[0.06] hover:border-[#00A8E8]/40 dark:hover:border-[#00A8E8]/25 shadow-sm hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.18)] dark:hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.1)] transition-all duration-300 cursor-pointer overflow-hidden hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50 flex flex-col"
+                        className="group relative text-left rounded-2xl bg-white dark:bg-[#0b1729] border border-slate-200/60 dark:border-white/[0.06] hover:border-brand/40 dark:hover:border-brand/25 shadow-sm hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.18)] dark:hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.1)] transition-all duration-300 cursor-pointer overflow-hidden hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 flex flex-col"
                         aria-label={`View details for ${service.title}`}
                       >
                         {/* GIF Thumbnail */}
@@ -1249,10 +1249,10 @@ export function Services() {
                             className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                          <span className="absolute top-3 left-3 font-orbitron text-[10px] font-bold text-white bg-gradient-to-r from-[#00A8E8] to-[#0284C7] px-2.5 py-1 rounded-lg shadow-md shadow-[#00A8E8]/30">
+                          <span className="absolute top-3 left-3 font-orbitron text-[10px] font-bold text-white bg-gradient-to-r from-brand to-brand-deep px-2.5 py-1 rounded-lg shadow-md shadow-brand/30">
                             {service.originalNumber}
                           </span>
-                          <div className="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-[#00A8E8] flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
+                          <div className="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-brand flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
                             <ArrowRight size={15} />
                           </div>
                         </div>
@@ -1260,10 +1260,10 @@ export function Services() {
                         {/* Card Content */}
                         <div className="flex-1 px-4 py-3.5 border-t border-slate-100 dark:border-white/[0.04]">
                           <div className="flex items-center gap-2 mb-1.5">
-                            <span className="text-[#00A8E8] shrink-0">
+                            <span className="text-brand shrink-0">
                               {service.icon}
                             </span>
-                            <h4 className="font-montserrat font-bold text-[13px] text-[#0B2545] dark:text-white group-hover:text-[#00A8E8] dark:group-hover:text-[#38bdf8] transition-colors leading-snug truncate">
+                            <h4 className="font-montserrat font-bold text-[13px] text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light transition-colors leading-snug truncate">
                               {service.title}
                             </h4>
                           </div>
@@ -1274,7 +1274,7 @@ export function Services() {
                       </button>
                     );
                   })}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>
@@ -1293,8 +1293,8 @@ export function Services() {
                 key={cat.id}
                 className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                   isExpanded
-                    ? 'bg-white dark:bg-[#08111f] border-[#00A8E8]/60 shadow-[0_4px_20px_-6px_rgba(0,168,232,0.14)] dark:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
-                    : 'bg-white/80 dark:bg-[#07111e]/60 border-slate-200/70 dark:border-white/[0.06]'
+                    ? 'bg-white dark:bg-[#08111f] border-brand/60 shadow-[0_4px_20px_-6px_rgba(0,168,232,0.14)] dark:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
+                    : 'bg-white/80 dark:bg-ink-700/60 border-slate-200/70 dark:border-white/[0.06]'
                 }`}
               >
                 {/* Touch-Friendly Category Header Button */}
@@ -1305,12 +1305,12 @@ export function Services() {
                   }}
                   aria-expanded={isExpanded}
                   aria-controls={`mobile-panel-${cat.id}`}
-                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[60px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] cursor-pointer"
+                  className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 min-h-[60px] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand cursor-pointer"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <span className={`font-orbitron font-black text-xs px-2 py-0.5 rounded-md border shrink-0 ${
                       isExpanded
-                        ? 'bg-[#00A8E8]/15 text-[#00A8E8] border-[#00A8E8]/30'
+                        ? 'bg-brand/15 text-brand border-brand/30'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700'
                     }`}>
                       {cat.number}
@@ -1318,7 +1318,7 @@ export function Services() {
 
                     <div className="min-w-0 flex-1">
                       <h3 className={`font-montserrat font-extrabold text-sm sm:text-base leading-snug truncate ${
-                        isExpanded ? 'text-[#00A8E8] dark:text-[#38bdf8]' : 'text-[#0B2545] dark:text-white'
+                        isExpanded ? 'text-brand dark:text-brand-light' : 'text-navy dark:text-white'
                       }`}>
                         {cat.name}
                       </h3>
@@ -1331,7 +1331,7 @@ export function Services() {
                   {/* Expand / Collapse Icon Pill */}
                   <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border transition-all duration-300 ${
                     isExpanded
-                      ? 'bg-[#00A8E8] text-white border-[#00A8E8] shadow-[0_2px_8px_-2px_rgba(0,168,232,0.4)]'
+                      ? 'bg-brand text-white border-brand shadow-[0_2px_8px_-2px_rgba(0,168,232,0.4)]'
                       : 'bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-700/60'
                   }`}>
                     {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
@@ -1341,7 +1341,7 @@ export function Services() {
                 {/* Accordion Content Panel (Single-Active-Only) */}
                 <AnimatePresence initial={false}>
                   {isExpanded && (
-                    <motion.div
+                    <m.div
                       id={`mobile-panel-${cat.id}`}
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
@@ -1367,7 +1367,7 @@ export function Services() {
                           );
                         })}
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -1383,7 +1383,7 @@ export function Services() {
       {typeof document !== 'undefined' && createPortal(
         <AnimatePresence>
           {activeService !== null && (
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -1397,7 +1397,7 @@ export function Services() {
               onClick={() => setSelectedServiceId(null)}
             >
               {/* Modal Shell Container - Content-driven natural height with viewport max bounds */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, scale: 0.96, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -1416,10 +1416,10 @@ export function Services() {
                 {/* 1. FIXED MODAL HEADER */}
                 <header className="modal-header flex-none shrink-0 flex items-center justify-between px-4 sm:px-7 md:px-8 py-3 sm:py-3.5 border-b border-slate-200/60 dark:border-white/[0.06] bg-white/98 dark:bg-[#0a1628]/98 backdrop-blur-xl z-20">
                   <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap pr-4">
-                    <span className="px-2.5 py-1 rounded-lg bg-gradient-to-br from-[#0B2545] to-[#0a3060] text-white text-[10px] font-orbitron font-bold shadow-md shadow-[#0B2545]/30 border border-white/10">
+                    <span className="px-2.5 py-1 rounded-lg bg-gradient-to-br from-navy to-[#0a3060] text-white text-[10px] font-orbitron font-bold shadow-md shadow-navy/30 border border-white/10">
                       {activeService.originalNumber}
                     </span>
-                    <span className="font-orbitron font-bold text-[10px] sm:text-[11px] tracking-[0.15em] text-[#00A8E8] uppercase">
+                    <span className="font-orbitron font-bold text-[10px] sm:text-[11px] tracking-[0.15em] text-brand uppercase">
                       {activeService.eyebrow}
                     </span>
                     <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
@@ -1454,7 +1454,7 @@ export function Services() {
 
                     {/* LEFT COLUMN: Service Info, Tech Stack, Capabilities */}
                     <div className="lg:col-span-7 flex flex-col w-full">
-                      <h3 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold font-montserrat text-[#0B2545] dark:text-white leading-tight mb-2">
+                      <h3 className="text-xl sm:text-2xl lg:text-[28px] font-extrabold font-montserrat text-navy dark:text-white leading-tight mb-2">
                         {activeService.title}
                       </h3>
 
@@ -1465,8 +1465,8 @@ export function Services() {
                       {/* Technology / Architecture Stack */}
                       <div className="mb-4 p-3 sm:p-3.5 rounded-xl bg-slate-50/80 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]">
                         <div className="flex items-center gap-1.5 mb-2">
-                          <Layers size={13} className="text-[#00A8E8]" />
-                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
+                          <Layers size={13} className="text-brand" />
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-navy/70 dark:text-slate-400 uppercase">
                             Technologies &amp; Architecture
                           </h4>
                         </div>
@@ -1521,7 +1521,7 @@ export function Services() {
                       <div className="mb-4">
                         <div className="flex items-center gap-1.5 mb-2.5">
                           <CheckCircle2 size={14} className="text-emerald-500" />
-                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-navy/70 dark:text-slate-400 uppercase">
                             What We Build &amp; Deploy
                           </h4>
                         </div>
@@ -1543,8 +1543,8 @@ export function Services() {
                       {/* KEY CAPABILITIES Section */}
                       <div className="mb-1">
                         <div className="flex items-center gap-1.5 mb-2">
-                          <Sparkles size={13} className="text-[#00A8E8]" />
-                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-[#0B2545]/70 dark:text-slate-400 uppercase">
+                          <Sparkles size={13} className="text-brand" />
+                          <h4 className="font-orbitron font-bold text-[10px] tracking-[0.14em] text-navy/70 dark:text-slate-400 uppercase">
                             Key Capabilities
                           </h4>
                         </div>
@@ -1564,7 +1564,7 @@ export function Services() {
                     {/* DESKTOP RIGHT COLUMN: Live Animated Visual Screen */}
                     <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-start w-full pt-1">
                       <div className="w-full rounded-2xl bg-gradient-to-br from-[#0a1a2e] via-[#071322] to-[#040c18] border border-white/[0.08] shadow-[0_24px_48px_-12px_rgba(0,0,0,0.4)] overflow-hidden flex flex-col p-3 relative">
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#00A8E8]/[0.03] to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-brand/[0.03] to-transparent pointer-events-none" />
                         <div className="relative flex items-center justify-between px-2 py-1.5 border-b border-white/[0.06] mb-2">
                           <div className="flex items-center gap-2">
                             <span className="relative flex h-1.5 w-1.5">
@@ -1598,9 +1598,9 @@ export function Services() {
                 </main>
 
                 {/* 3. FIXED CTA FOOTER */}
-                <footer className="modal-footer flex-none shrink-0 px-4 sm:px-7 md:px-8 py-3.5 sm:py-4 bg-slate-50/80 dark:bg-[#060e1a]/80 backdrop-blur-sm border-t border-slate-200/50 dark:border-white/[0.05] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 z-20">
+                <footer className="modal-footer flex-none shrink-0 px-4 sm:px-7 md:px-8 py-3.5 sm:py-4 bg-slate-50/80 dark:bg-ink-800/80 backdrop-blur-sm border-t border-slate-200/50 dark:border-white/[0.05] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 z-20">
                   <div className="flex flex-col">
-                    <h4 className="text-sm sm:text-[15px] font-bold font-montserrat text-[#0B2545] dark:text-white">
+                    <h4 className="text-sm sm:text-[15px] font-bold font-montserrat text-navy dark:text-white">
                       Ready to discuss your project?
                     </h4>
                     <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-500">
@@ -1612,14 +1612,14 @@ export function Services() {
                       setSelectedServiceId(null);
                       navigate('/contact');
                     }}
-                    className="group cursor-pointer px-6 py-2.5 sm:py-2.5 rounded-xl text-xs sm:text-[12px] font-bold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284C7] hover:from-[#00b4f0] hover:to-[#0294d8] shadow-[0_2px_12px_rgba(0,168,232,0.25)] hover:shadow-[0_4px_20px_rgba(0,168,232,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
+                    className="group cursor-pointer px-6 py-2.5 sm:py-2.5 rounded-xl text-xs sm:text-[12px] font-bold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-deep hover:from-[#00b4f0] hover:to-[#0294d8] shadow-[0_2px_12px_rgba(0,168,232,0.25)] hover:shadow-brand-glow transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto"
                   >
                     <span>Get Free Consultation</span>
                     <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </button>
                 </footer>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>,
         document.body

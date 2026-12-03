@@ -62,9 +62,9 @@ export function Testimonials() {
   ];
 
   return (
-    <section ref={sectionRef} className="relative py-24 md:py-32 px-6 bg-[#F8FAFC] overflow-hidden border-t border-slate-200">
+    <section ref={sectionRef} className="relative py-24 md:py-32 px-6 bg-slate-50 overflow-hidden border-t border-slate-200">
       {/* Background Lighting Glow */}
-      <div className="absolute w-[450px] h-[450px] bg-[#00A8E8]/5 rounded-full blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <div className="absolute w-[450px] h-[450px] bg-brand/5 rounded-full blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
       {/* Infinite Auto-Marquee Animation Keyframes with GPU hardware acceleration */}
       <style>{`
@@ -96,10 +96,10 @@ export function Testimonials() {
         
         {/* Section Header */}
         <div className="mb-16">
-          <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase block mb-3">
+          <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase block mb-3">
             Client Testimonials
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B2545] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy mb-4">
             Client Partnership Feedback
           </h2>
           <p className="text-slate-600 max-w-xl mx-auto text-sm sm:text-base font-medium">
@@ -117,16 +117,16 @@ export function Testimonials() {
                 key={idx}
                 className="w-[320px] sm:w-[380px] md:w-[420px] shrink-0 text-left"
               >
-                <Card className="h-full bg-white border border-slate-200 shadow-md hover:border-[#00A8E8] hover:shadow-xl transition-all duration-300 rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative group">
-                  <div className="absolute top-4 right-6 text-slate-100 group-hover:text-[#00A8E8]/10 transition-colors pointer-events-none">
+                <Card className="h-full bg-white border border-slate-200 shadow-md hover:border-brand hover:shadow-xl transition-all duration-300 rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative group">
+                  <div className="absolute top-4 right-6 text-slate-100 group-hover:text-brand/10 transition-colors pointer-events-none">
                     <Quote size={60} />
                   </div>
 
                   <div>
                     {/* Star Rating */}
-                    <div className="flex gap-1 mb-4 text-[#00A8E8]">
+                    <div className="flex gap-1 mb-4 text-brand">
                       {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} size={15} fill="#00A8E8" className="text-[#00A8E8]" />
+                        <Star key={i} size={15} fill="#00A8E8" className="text-brand" />
                       ))}
                     </div>
 
@@ -146,7 +146,7 @@ export function Testimonials() {
                       )}
                     </div>
                     <div>
-                      <h3 className="font-montserrat font-extrabold text-xs sm:text-sm text-[#0B2545]">
+                      <h3 className="font-montserrat font-extrabold text-xs sm:text-sm text-navy">
                         {rev.author}
                       </h3>
                       <p className="text-[11px] text-slate-500 font-medium leading-tight mt-0.5">

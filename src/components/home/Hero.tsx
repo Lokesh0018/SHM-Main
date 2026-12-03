@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
 import { scrollToLazyAnchor } from '../common/LazySection';
-import { motion, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
 import { ArrowRight, Globe, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
@@ -20,7 +20,7 @@ const HERO_RIPPLE_EVENT = 'hero-sphere-ripple';
 const rippleFrom = (x: number, y: number) => () =>
   window.dispatchEvent(new CustomEvent(HERO_RIPPLE_EVENT, { detail: { x, y, z: 0.55 } }));
 
-const EarthCanvas = lazy(() => import('../3d/EarthCanvas').then(m => ({ default: m.EarthCanvas })));
+const EarthCanvas = lazy(() => import('../3d/EarthCanvas').then(mod => ({ default: mod.EarthCanvas })));
 
 const HERO_STATES = [
   {
@@ -256,7 +256,7 @@ function SynchronizedHeroNarrative({
       {/* ========================================================================= */}
       <ul className="flex flex-wrap items-center gap-2 text-xs font-medium mb-7" aria-label="Core capabilities">
         {CAPABILITIES.map(({ icon: Icon, label }, i) => (
-          <motion.li
+          <m.li
             key={label}
             initial={reduceMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -264,7 +264,7 @@ function SynchronizedHeroNarrative({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface/70 backdrop-blur-sm border border-border text-text-secondary"
           >
             <Icon size={12} className="text-accent-cyan" aria-hidden="true" /> {label}
-          </motion.li>
+          </m.li>
         ))}
       </ul>
 
@@ -279,7 +279,7 @@ function SynchronizedHeroNarrative({
           const isActive = st.id === currentState.id;
           const visible = isActive && showBody;
           return (
-            <motion.div
+            <m.div
               key={st.id}
               className={`[grid-area:1/1] w-full flex flex-col ${visible ? '' : 'pointer-events-none'}`}
               aria-hidden={!isActive}
@@ -330,7 +330,7 @@ function SynchronizedHeroNarrative({
                   </>
                 ) : null}
               </div>
-            </motion.div>
+            </m.div>
           );
         })}
       </div>
@@ -392,11 +392,61 @@ function CountUp({ to, from, delay, decimals = 2, suffix = '' }: { to: number; f
     const controls = animate(value, to, { duration: 1.6, delay, ease: EASE_OUT_QUINT });
     return () => controls.stop();
   }, [reduce, to, delay, value]);
-  return <motion.span className="tabular-nums">{text}</motion.span>;
+  return <m.span className="tabular-nums">{text}</m.span>;
+}
+
+/**
+ * Decides whether to mount the WebGL globe: only on capable devices (fine pointer, 4+ cores,
+ * no reduced-motion, no data-saver), and only once the browser is idle so it never competes
+ * with the first paint. Everyone else gets the lightweight StaticGlobe.
+ */
+function useGlobeEnabled() {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const mq = (q: string) => window.matchMedia(q).matches;
+    const cores = navigator.hardwareConcurrency ?? 4;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (mq('(prefers-reduced-motion: reduce)') || !mq('(pointer: fine)') || cores < 4 || saveData) return;
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setEnabled(true), { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setEnabled(true), 600);
+    return () => window.clearTimeout(t);
+  }, []);
+  return enabled;
+}
+
+/** Lightweight stand-in for the 3D globe: dotted CSS sphere with the SHM badge at its core. */
+function StaticGlobe() {
+  return (
+    <div aria-hidden="true" className="relative h-[60%] max-h-[420px] aspect-square">
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(0,168,232,0.16),rgba(11,37,69,0.06)_55%,transparent_72%)]" />
+      <div className="absolute inset-0 rounded-full opacity-70 [background-image:radial-gradient(rgba(0,168,232,0.45)_1.2px,transparent_1.4px)] [background-size:14px_14px] [mask-image:radial-gradient(circle,black_58%,transparent_70%)]" />
+      <div className="absolute inset-[6%] rounded-full border border-accent-cyan/20" />
+      <div className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-[0_12px_40px_-12px_rgba(11,37,69,0.45)] ring-4 ring-white">
+        <img
+          src="/logo-384.webp"
+          alt=""
+          width={384}
+          height={370}
+          decoding="async"
+          className="h-full w-full scale-[1.12] object-cover"
+          style={{ clipPath: 'circle(44.5% at 50% 49%)' }}
+        />
+      </div>
+    </div>
+  );
 }
 
 function TechnologyCoreVisual() {
   const reduce = useReducedMotion();
+  const globeEnabled = useGlobeEnabled();
   return (
     <div
       className="relative w-full h-[420px] sm:h-[480px] lg:h-[540px] flex items-center justify-center select-none"
@@ -417,68 +467,72 @@ function TechnologyCoreVisual() {
 
       {/* Embedded 3D Earth Globe beneath HUD */}
       <div className="absolute inset-0 z-0 flex items-center justify-center opacity-85">
-        <Suspense fallback={<div className="h-[60%] aspect-square rounded-full border border-border bg-accent-cyan/[0.03]" aria-hidden="true" />}>
-          <EarthCanvas />
-        </Suspense>
+        {globeEnabled ? (
+          <Suspense fallback={<StaticGlobe />}>
+            <EarthCanvas />
+          </Suspense>
+        ) : (
+          <StaticGlobe />
+        )}
       </div>
 
       {/* Layer: Floating telemetry badges */}
-      <motion.div
+      <m.div
         initial={reduce ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.1, ease: EASE_OUT_QUINT }}
         whileHover={{ y: -2 }}
         onMouseEnter={rippleFrom(0.65, 0.65)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[9%] right-0 lg:-right-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[9%] right-0 lg:-right-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
           <Activity size={11} className="text-accent-cyan" />
         </span>
         <span aria-label="Core SLA 99.99%">CORE SLA: <CountUp from={95} to={99.99} delay={1.2} suffix="%" /></span>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         initial={reduce ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.25, ease: EASE_OUT_QUINT }}
         whileHover={{ y: -2 }}
         onMouseEnter={rippleFrom(-0.6, -0.7)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[9%] left-0 lg:left-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[9%] left-0 lg:left-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/12" aria-hidden="true">
           <Zap size={11} className="text-emerald-600" />
         </span>
         <span>ZERO-LATENCY MESH</span>
-      </motion.div>
+      </m.div>
 
       {/* Two more badges on the opposite corners (desktop only, to keep smaller screens uncluttered) */}
-      <motion.div
+      <m.div
         initial={reduce ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.4, ease: EASE_OUT_QUINT }}
         whileHover={{ y: -2 }}
         onMouseEnter={rippleFrom(-0.75, 0.45)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[22%] left-0 lg:-left-2 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[22%] left-0 lg:-left-2 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/[0.08]" aria-hidden="true">
           <ShieldCheck size={11} className="text-primary" />
         </span>
         <span>SECURE BY DESIGN</span>
-      </motion.div>
+      </m.div>
 
-      <motion.div
+      <m.div
         initial={reduce ? false : { opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 1.55, ease: EASE_OUT_QUINT }}
         whileHover={{ y: -2 }}
         onMouseEnter={rippleFrom(0.8, -0.35)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[24%] right-0 lg:-right-4 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-[0_10px_28px_-14px_rgba(11,37,69,0.35)] text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
+        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[24%] right-0 lg:-right-4 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
       >
         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
           <Sparkles size={11} className="text-accent-cyan" />
         </span>
         <span>AI-DRIVEN SYSTEMS</span>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -535,7 +589,7 @@ export function Hero() {
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
 
         {/* 1. Left Ambient Light Bloom (Calm, Soft Cool Cyan) */}
-        <motion.div
+        <m.div
           animate={reduce ? undefined : {
             x: [0, 8, 0],
             y: [0, 10, 0]
@@ -545,12 +599,12 @@ export function Hero() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute w-[500px] sm:w-[680px] lg:w-[780px] h-[500px] sm:h-[680px] lg:h-[780px] bg-[#00A8E8]/5 dark:bg-[#00A8E8]/8 rounded-full blur-[140px] -top-24 -left-32"
+          className="absolute w-[500px] sm:w-[680px] lg:w-[780px] h-[500px] sm:h-[680px] lg:h-[780px] bg-brand/5 dark:bg-brand/8 rounded-full blur-[140px] -top-24 -left-32"
           style={{ transform: 'translate3d(calc(var(--hero-mx, 0px) * 0.4), calc(var(--hero-my, 0px) * 0.4), 0)', willChange: 'transform' }}
         />
 
         {/* 2. Right Atmospheric Bloom & Halo behind SHM Core Visual */}
-        <motion.div
+        <m.div
           animate={reduce ? undefined : {
             x: [0, -10, 0],
             y: [0, -8, 0]
@@ -560,7 +614,7 @@ export function Hero() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute w-[520px] sm:w-[680px] lg:w-[780px] h-[520px] sm:h-[680px] lg:h-[780px] bg-gradient-to-tr from-[#00A8E8]/10 via-[#0284c7]/8 to-indigo-500/6 dark:from-[#00A8E8]/12 dark:to-indigo-500/10 rounded-full blur-[130px] top-12 -right-24"
+          className="absolute w-[520px] sm:w-[680px] lg:w-[780px] h-[520px] sm:h-[680px] lg:h-[780px] bg-gradient-to-tr from-brand/10 via-brand-deep/8 to-indigo-500/6 dark:from-brand/12 dark:to-indigo-500/10 rounded-full blur-[130px] top-12 -right-24"
           style={{ transform: 'translate3d(calc(var(--hero-mx, 0px) * -0.4), calc(var(--hero-my, 0px) * -0.4), 0)', willChange: 'transform' }}
         />
 
@@ -568,7 +622,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_35%,rgba(0,168,232,0.045)_0%,rgba(11,37,69,0.02)_50%,transparent_80%)]" />
 
         {/* 4. Bottom Soft Cool-Blue Foundation Wash */}
-        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[650px] sm:w-[950px] h-[320px] bg-[#00A8E8]/4 dark:bg-[#00A8E8]/6 rounded-full blur-[140px]" />
+        <div className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[650px] sm:w-[950px] h-[320px] bg-brand/4 dark:bg-brand/6 rounded-full blur-[140px]" />
 
         {/* 5. Extremely Faint Micro-Texture */}
         <div
@@ -586,13 +640,13 @@ export function Hero() {
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
         {/* LEFT COLUMN: Synchronized Typewriter Typography & Narrative */}
-        <motion.div
+        <m.div
           className="lg:col-span-7 flex flex-col text-left"
           style={reduce ? undefined : { y: copyY, opacity: copyOpacity }}
         >
 
           {/* Step 1: Top tag badge */}
-          <motion.div
+          <m.div
             initial={reduce ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT_QUINT }}
@@ -603,26 +657,26 @@ export function Hero() {
               <span className="relative h-2 w-2 rounded-full bg-accent-cyan" />
             </span>
             Enterprise Software Partner
-          </motion.div>
+          </m.div>
 
           {/* Step 2: Synchronized Narrative (Title, Pills, Description, CTA) */}
           <SynchronizedHeroNarrative handleScrollTo={handleScrollTo} />
-        </motion.div>
+        </m.div>
 
         {/* RIGHT COLUMN: 3D Hologram Technology Core Visual */}
-        <motion.div
+        <m.div
           className="lg:col-span-5 w-full flex items-center justify-center relative"
           initial={reduce ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: EASE_OUT_QUINT, delay: 0.3 }}
         >
-          <motion.div
+          <m.div
             className="w-full"
             style={reduce ? undefined : { y: visualY, opacity: visualOpacity }}
           >
             <TechnologyCoreVisual />
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
       </div>
     </section>

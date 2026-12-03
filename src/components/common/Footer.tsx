@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Magnet } from '../ui/Magnet';
 import { Mail, Phone, MapPin, ArrowUp, ArrowRight, Sparkles, CircleCheck } from 'lucide-react';
 
@@ -424,14 +424,14 @@ function FooterNetworkBackground() {
       {/* Base wash */}
       <div className="absolute inset-0 bg-gradient-to-b from-slate-50 via-[#F1F6FB] to-[#E8F0F8]" />
       {/* Aurora blobs */}
-      <div className="animate-footer-aurora-a absolute -left-[10%] top-[30%] h-[460px] w-[460px] rounded-full bg-[#00A8E8]/12 blur-[120px]" />
+      <div className="animate-footer-aurora-a absolute -left-[10%] top-[30%] h-[460px] w-[460px] rounded-full bg-brand/12 blur-[120px]" />
       <div className="animate-footer-aurora-b absolute -right-[8%] bottom-[-10%] h-[520px] w-[520px] rounded-full bg-[#6D5BD0]/10 blur-[130px]" />
       {/* Tech grid, faded toward the edges */}
       <div className="bg-tech-grid absolute inset-0 opacity-70 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_60%,black,transparent)]" />
       {/* Network canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 block" />
       {/* Bottom horizon line */}
-      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#00A8E8]/40 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
     </div>
   );
 }
@@ -511,8 +511,8 @@ const SOCIAL_LINKS: { name: string; href: string; hover: string; icon: ReactNode
 
 function FooterHeading({ children }: { children: ReactNode }) {
   return (
-    <h4 className="mb-3 flex items-center gap-2.5 font-montserrat text-xs font-extrabold uppercase tracking-widest text-[#0B2545] sm:mb-5">
-      <span className="h-3.5 w-1 rounded-full bg-[#00A8E8]" aria-hidden="true" />
+    <h4 className="mb-3 flex items-center gap-2.5 font-montserrat text-xs font-extrabold uppercase tracking-widest text-navy sm:mb-5">
+      <span className="h-3.5 w-1 rounded-full bg-brand" aria-hidden="true" />
       {children}
     </h4>
   );
@@ -522,12 +522,12 @@ function FooterLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link
       to={to}
-      className="group relative inline-flex py-2 text-sm font-medium leading-snug text-slate-600 sm:py-0.5 transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:text-[#0B2545] focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 rounded"
+      className="group relative inline-flex py-2 text-sm font-medium leading-snug text-slate-600 sm:py-0.5 transition-colors duration-200 hover:text-navy focus:outline-none focus-visible:text-navy focus-visible:ring-2 focus-visible:ring-brand/60 rounded"
     >
       {children}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-[#00A8E8] transition-transform duration-300 group-hover:scale-x-100"
+        className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-brand transition-transform duration-300 group-hover:scale-x-100"
       />
     </Link>
   );
@@ -551,22 +551,22 @@ export function Footer() {
       <FooterNetworkBackground />
 
       {/* Top Border Cyan Light Sweep */}
-      <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00A8E8]/50 to-transparent pointer-events-none" />
+      <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-brand/50 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* ========================================================================= */}
         {/* PRE-FOOTER ENTERPRISE CTA BANNER                                          */}
         {/* ========================================================================= */}
-        <motion.div 
+        <m.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0B2545] text-white shadow-[0_30px_80px_-30px_rgba(11,37,69,0.65)] sm:mb-16 sm:rounded-3xl"
+          className="relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-navy text-white shadow-[0_30px_80px_-30px_rgba(11,37,69,0.65)] sm:mb-16 sm:rounded-3xl"
         >
           {/* Decorative layers */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0B2545] via-[#0D3059] to-[#0F4470]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-navy via-[#0D3059] to-[#0F4470]" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(rgba(255,255,255,0.55)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_65%)]"
@@ -581,6 +581,8 @@ export function Footer() {
             <div className="absolute inset-[-14%] rounded-full border border-white/[0.06]" />
             <img
               src="/logo-384.webp"
+              width={384}
+              height={370}
               alt=""
               loading="lazy"
               decoding="async"
@@ -588,21 +590,21 @@ export function Footer() {
               style={{ clipPath: 'circle(43% at 50% 49%)' }}
             />
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-[#00A8E8]/25 blur-[110px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-brand/25 blur-[110px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-indigo-500/15 blur-[110px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#00A8E8]/70 to-transparent" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-brand/70 to-transparent" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-8 lg:gap-12 p-5 sm:p-10 lg:p-14">
 
             {/* Left: message */}
             <div className="lg:col-span-7 text-left">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/35 bg-[#00A8E8]/10 px-3.5 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#5FD0FF]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand/35 bg-brand/10 px-3.5 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#5FD0FF]">
                 <Sparkles size={12} aria-hidden="true" />
                 Let's Build Something Great
               </span>
               <h3 className="mt-4 sm:mt-5 font-montserrat text-[26px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-white">
                 Ready to Accelerate Your{' '}
-                <span className="bg-gradient-to-r from-[#5FD0FF] to-[#00A8E8] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#5FD0FF] to-brand bg-clip-text text-transparent">
                   Digital Transformation?
                 </span>
               </h3>
@@ -629,7 +631,7 @@ export function Footer() {
                     <button
                       type="button"
                       onClick={() => navigate('/contact')}
-                      className="group flex w-full min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#00A8E8] px-8 py-4 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#0B2545] shadow-[0_8px_24px_-6px_rgba(0,168,232,0.6)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2545]"
+                      className="group flex w-full min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-8 py-4 font-orbitron text-xs font-extrabold uppercase tracking-wider text-navy shadow-[0_8px_24px_-6px_rgba(0,168,232,0.6)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                     >
                       Start a Project
                       <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -639,7 +641,7 @@ export function Footer() {
                     href="https://wa.me/918985756795"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2545]"
+                    className="flex w-full min-h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-8 py-4 text-xs font-bold uppercase tracking-wider text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                   >
                     <Phone size={15} aria-hidden="true" />
                     Talk to an Expert
@@ -655,7 +657,7 @@ export function Footer() {
             </div>
 
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 sm:gap-x-10 sm:gap-y-12 pb-10 sm:pb-14 text-left">
 
@@ -664,7 +666,7 @@ export function Footer() {
             <Link
               to="/"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-4 self-start rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-100"
+              className="group inline-flex items-center gap-4 self-start rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-100"
               aria-label="SHM Technologies Homepage"
             >
               {/* Logo badge: rotating gradient ring + soft halo, image cropped to the round badge (hides the PNG's dark corners) */}
@@ -689,11 +691,11 @@ export function Footer() {
                 </span>
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="font-montserrat text-xl font-extrabold tracking-tight text-[#0B2545]">
+                <span className="font-montserrat text-xl font-extrabold tracking-tight text-navy">
                   SHM <span className="text-[#0077A8]">Technologies</span>
                 </span>
                 <span className="mt-1 flex items-center gap-2 font-orbitron text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">
-                  <span className="h-px w-5 bg-[#00A8E8]" aria-hidden="true" />
+                  <span className="h-px w-5 bg-brand" aria-hidden="true" />
                   Innovating the Future
                 </span>
               </span>
@@ -713,7 +715,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={`SHM Technologies on ${name}`}
                     title={name}
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-10 sm:w-10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${hover}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-sm sm:h-10 sm:w-10 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${hover}`}
                   >
                     {icon}
                   </a>
@@ -756,13 +758,13 @@ export function Footer() {
                     href="https://maps.app.goo.gl/JKxEePTKEdZVCcX39"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
+                    className="group flex items-start gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#00A8E8]/20 bg-[#00A8E8]/10 text-[#0077A8]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-[#0077A8]">
                       <MapPin size={16} aria-hidden="true" />
                     </span>
-                    <span className="leading-relaxed text-slate-600 transition-colors duration-200 group-hover:text-[#0B2545]">
-                      <span className="block font-semibold text-[#0B2545]">Visakhapatnam, AP 530048</span>
+                    <span className="leading-relaxed text-slate-600 transition-colors duration-200 group-hover:text-navy">
+                      <span className="block font-semibold text-navy">Visakhapatnam, AP 530048</span>
                       R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Madhurawada
                     </span>
                   </a>
@@ -772,13 +774,13 @@ export function Footer() {
                     href="https://wa.me/918985756795"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
+                    className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700">
                       <Phone size={16} aria-hidden="true" />
                     </span>
-                    <span className="text-slate-600 transition-colors duration-200 group-hover:text-[#0B2545]">
-                      <span className="block font-semibold text-[#0B2545]">+91 8985756795</span>
+                    <span className="text-slate-600 transition-colors duration-200 group-hover:text-navy">
+                      <span className="block font-semibold text-navy">+91 8985756795</span>
                       Call or WhatsApp
                     </span>
                   </a>
@@ -788,13 +790,13 @@ export function Footer() {
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=info@shmtechnologies.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
+                    className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#00A8E8]/20 bg-[#00A8E8]/10 text-[#0077A8]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-[#0077A8]">
                       <Mail size={16} aria-hidden="true" />
                     </span>
-                    <span className="min-w-0 text-slate-600 transition-colors duration-200 group-hover:text-[#0B2545]">
-                      <span className="block truncate font-semibold text-[#0B2545]">info@shmtechnologies.com</span>
+                    <span className="min-w-0 text-slate-600 transition-colors duration-200 group-hover:text-navy">
+                      <span className="block truncate font-semibold text-navy">info@shmtechnologies.com</span>
                       Mon – Fri, 9:00 AM – 5:30 PM IST
                     </span>
                   </a>
@@ -815,7 +817,7 @@ export function Footer() {
             <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-medium text-slate-600">
               {LEGAL_LINKS.map((name) => (
                 <li key={name}>
-                  <Link to="/" className="inline-flex min-h-[40px] items-center rounded transition-colors duration-200 hover:text-[#0B2545] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 sm:min-h-0">
+                  <Link to="/" className="inline-flex min-h-[40px] items-center rounded transition-colors duration-200 hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 sm:min-h-0">
                     {name}
                   </Link>
                 </li>
@@ -825,7 +827,7 @@ export function Footer() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 sm:h-10 sm:px-4 text-xs font-bold uppercase tracking-wider text-[#0B2545] shadow-sm transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60"
+              className="group inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border border-slate-300 bg-white px-5 sm:h-10 sm:px-4 text-xs font-bold uppercase tracking-wider text-navy shadow-sm transition-colors duration-200 hover:border-brand hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
               aria-label="Scroll to top of page"
             >
               Back to top

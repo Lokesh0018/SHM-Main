@@ -1,5 +1,5 @@
 import React, { useRef, useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
@@ -53,7 +53,7 @@ export function SpotlightCard({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
@@ -67,7 +67,7 @@ export function SpotlightCard({
       style={{ transformStyle: 'preserve-3d' }}
       className={`relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-white/10 transition-all duration-300 ${
         isHovered
-          ? 'shadow-[0_20px_40px_-15px_rgba(0,168,232,0.22)] border-[#00A8E8]/60 dark:border-[#00A8E8]/70 -translate-y-1.5'
+          ? 'shadow-[0_20px_40px_-15px_rgba(0,168,232,0.22)] border-brand/60 dark:border-brand/70 -translate-y-1.5'
           : 'shadow-sm hover:shadow-md'
       } ${className}`}
       {...(props as any)}
@@ -83,13 +83,13 @@ export function SpotlightCard({
       />
 
       {/* Top Animated Neon Accent Line */}
-      <div className="w-full h-[3px] bg-gradient-to-r from-transparent via-[#00A8E8] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-center z-20 relative" />
+      <div className="w-full h-[3px] bg-gradient-to-r from-transparent via-brand to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-center z-20 relative" />
 
       {/* Card Content Container */}
       <div className="relative z-0 h-full w-full flex flex-col justify-between">
         {children}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

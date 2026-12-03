@@ -43,7 +43,7 @@ function ContactRow({ icon, iconClass, label, children, action }: ContactRowProp
       </div>
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">{label}</p>
-        <div className="mt-0.5 text-sm sm:text-[15px] font-bold text-[#0B2545]">{children}</div>
+        <div className="mt-0.5 text-sm sm:text-[15px] font-bold text-navy">{children}</div>
       </div>
       {action}
     </div>
@@ -150,7 +150,7 @@ export function Contact() {
       onClick={() => handleCopy(value, field)}
       aria-label={copiedField === field ? `${label} copied` : `Copy ${label}`}
       title={`Copy ${label}`}
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50 ${hover}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${hover}`}
     >
       {copiedField === field ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
     </button>
@@ -163,17 +163,17 @@ export function Contact() {
       className="relative py-24 md:py-32 px-6 overflow-hidden border-t border-white/60 bg-gradient-to-br from-[#EEF4FB] via-[#F6FAFE] to-[#E7F1FA]"
     >
       {/* Ambient Lighting Glow */}
-      <div aria-hidden="true" className="absolute w-[500px] h-[500px] bg-[#00A8E8]/20 rounded-full blur-[130px] top-1/4 -right-40 pointer-events-none" />
+      <div aria-hidden="true" className="absolute w-[500px] h-[500px] bg-brand/20 rounded-full blur-[130px] top-1/4 -right-40 pointer-events-none" />
       <div aria-hidden="true" className="absolute w-[420px] h-[420px] bg-[#6D5BD0]/12 rounded-full blur-[130px] bottom-0 -left-32 pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-14 md:mb-16">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/25 bg-white/70 px-4 py-1.5 font-orbitron text-[11px] font-extrabold uppercase tracking-widest text-[#0077A8] backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00A8E8]" aria-hidden="true" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-white/70 px-4 py-1.5 font-orbitron text-[11px] font-extrabold uppercase tracking-widest text-[#0077A8] backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
             Connect With Us
           </span>
-          <h2 id="contact-heading" className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B2545] leading-tight">
+          <h2 id="contact-heading" className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy leading-tight">
             Let's Build Your Next Digital Solution
           </h2>
           <p className="mt-4 text-slate-600 font-medium leading-relaxed text-base md:text-lg">
@@ -188,15 +188,15 @@ export function Contact() {
             <div className={`${panelClass} divide-y divide-slate-200/70`}>
               <ContactRow
                 icon={<Mail size={18} />}
-                iconClass="bg-[#00A8E8]/12 text-[#0077A8] border-[#00A8E8]/25"
+                iconClass="bg-brand/12 text-[#0077A8] border-brand/25"
                 label="Email Address"
-                action={copyButton(EMAIL, 'email', 'email address', 'hover:border-[#00A8E8] hover:text-[#00A8E8]')}
+                action={copyButton(EMAIL, 'email', 'email address', 'hover:border-brand hover:text-brand')}
               >
                 <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block truncate hover:text-[#00A8E8] transition-colors duration-200"
+                  className="block truncate hover:text-brand transition-colors duration-200"
                 >
                   {EMAIL}
                 </a>
@@ -231,12 +231,12 @@ export function Contact() {
             {/* Office + Map — grows to match form height on desktop */}
             <div className={`${panelClass} overflow-hidden flex flex-col flex-1`}>
               <div className="flex items-start gap-4 px-5 py-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-[#0B2545]/8 text-[#0B2545] border-[#0B2545]/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border bg-navy/8 text-navy border-navy/20">
                   <MapPin size={18} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">Corporate HQ</p>
-                  <p className="mt-0.5 text-sm font-semibold leading-relaxed text-[#0B2545]">{ADDRESS}</p>
+                  <p className="mt-0.5 text-sm font-semibold leading-relaxed text-navy">{ADDRESS}</p>
                 </div>
                 <a
                   href="https://maps.app.goo.gl/JKxEePTKEdZVCcX39"
@@ -244,7 +244,7 @@ export function Contact() {
                   rel="noopener noreferrer"
                   aria-label="Open office location in Google Maps"
                   title="Open in Google Maps"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:border-[#00A8E8] hover:text-[#00A8E8] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/50"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:border-brand hover:text-brand transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
                 >
                   <ArrowUpRight size={16} />
                 </a>
@@ -262,7 +262,7 @@ export function Contact() {
           {/* RIGHT COLUMN: Validated contact form */}
           <div className="lg:col-span-7 order-1 lg:order-2">
             <div className={`${panelClass} relative h-full overflow-hidden bg-white/85 p-6 sm:p-8 md:p-10`}>
-              <div aria-hidden="true" className="pointer-events-none absolute -top-28 -right-20 w-64 h-64 rounded-full bg-[#00A8E8]/12 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -top-28 -right-20 w-64 h-64 rounded-full bg-brand/12 blur-3xl" />
 
               <div className="relative">
                 {status === 'success' ? (
@@ -270,7 +270,7 @@ export function Contact() {
                     <div className="p-4 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-600 mb-6 motion-safe:animate-bounce">
                       <CheckCircle size={40} />
                     </div>
-                    <h3 className="text-2xl font-extrabold text-[#0B2545] mb-3">Message Sent Successfully</h3>
+                    <h3 className="text-2xl font-extrabold text-navy mb-3">Message Sent Successfully</h3>
                     <p className="text-slate-600 font-medium max-w-sm leading-relaxed">
                       Thank you. Your message has been received. Our solutions engineer will contact you within 24 hours.
                     </p>
@@ -281,7 +281,7 @@ export function Contact() {
                 ) : (
                   <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
                     <div>
-                      <h3 className="font-montserrat font-extrabold text-xl sm:text-2xl text-[#0B2545]">
+                      <h3 className="font-montserrat font-extrabold text-xl sm:text-2xl text-navy">
                         Send Us a Message
                       </h3>
                       <p className="mt-1.5 text-sm text-slate-600 font-medium">
@@ -304,10 +304,10 @@ export function Contact() {
                             role="radio"
                             aria-checked={active}
                             onClick={() => setInquiryType(id)}
-                            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/60 ${
+                            className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
                               active
-                                ? 'bg-[#0B2545] text-white shadow-[0_6px_18px_-6px_rgba(11,37,69,0.6)]'
-                                : 'text-slate-600 hover:text-[#0B2545] hover:bg-white'
+                                ? 'bg-navy text-white shadow-[0_6px_18px_-6px_rgba(11,37,69,0.6)]'
+                                : 'text-slate-600 hover:text-navy hover:bg-white'
                             }`}
                           >
                             <Icon size={15} aria-hidden="true" />
@@ -369,7 +369,7 @@ export function Contact() {
                       <label className="flex items-center gap-3 cursor-pointer select-none">
                         <input
                           type="checkbox"
-                          className="w-5 h-5 rounded border-slate-300 bg-white text-[#0B2545] accent-[#0B2545] focus:ring-2 focus:ring-[#00A8E8] focus:ring-offset-0 cursor-pointer"
+                          className="w-5 h-5 rounded border-slate-300 bg-white text-navy accent-navy focus:ring-2 focus:ring-brand focus:ring-offset-0 cursor-pointer"
                           aria-invalid={Boolean(errors.spamCheck)}
                           {...register('spamCheck')}
                         />
@@ -396,7 +396,7 @@ export function Contact() {
                       </Button>
                       <ul className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
                         <li className="flex items-center gap-1.5">
-                          <Timer size={14} className="text-[#00A8E8]" aria-hidden="true" />
+                          <Timer size={14} className="text-brand" aria-hidden="true" />
                           Reply within 24 hours
                         </li>
                         <li className="flex items-center gap-1.5">

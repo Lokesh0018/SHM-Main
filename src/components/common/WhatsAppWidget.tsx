@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 
 // Official WhatsApp brand glyph (Simple Icons)
@@ -37,21 +37,21 @@ export function WhatsAppWidget() {
       {/* Interactive Chat Popup Window */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             className="mb-4 w-[320px] sm:w-[360px] bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden text-left"
           >
             {/* Header */}
-            <div className="bg-[#0B2545] text-white p-4 flex items-center justify-between relative overflow-hidden">
+            <div className="bg-navy text-white p-4 flex items-center justify-between relative overflow-hidden">
               <div className="flex items-center gap-3 relative z-10">
                 <div className="relative">
                   <div className="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white font-extrabold shadow-md border-2 border-white">
                     <WhatsAppIcon size={22} />
                   </div>
                   {/* Online Badge */}
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#0B2545] rounded-full" />
+                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-navy rounded-full" />
                 </div>
                 <div>
                   <h4 className="font-extrabold text-sm text-white">SHM Technologies</h4>
@@ -90,7 +90,7 @@ export function WhatsAppWidget() {
                 onChange={(e) => setUserMsg(e.target.value)}
                 placeholder="Type your message or project inquiry..."
                 rows={2}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-[#0B2545] focus:outline-none focus:border-emerald-500 focus:bg-white transition-all font-sans resize-none"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-navy focus:outline-none focus:border-emerald-500 focus:bg-white transition-all font-sans resize-none"
               />
 
               <button
@@ -100,17 +100,17 @@ export function WhatsAppWidget() {
                 <WhatsAppIcon size={16} /> Start WhatsApp Chat
               </button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
       {/* Floating Action Trigger Button — compact, icon only */}
-      <motion.button
+      <m.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         whileHover={{ y: -2 }}
         whileTap={{ scale: 0.94 }}
-        className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#2EE07A] to-[#1DA851] text-white ring-4 ring-white shadow-[0_10px_28px_-6px_rgba(29,168,81,0.6)] transition-shadow duration-200 hover:shadow-[0_14px_32px_-6px_rgba(29,168,81,0.75)] focus:outline-none focus-visible:ring-[#0B2545]/40"
+        className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#2EE07A] to-[#1DA851] text-white ring-4 ring-white shadow-[0_10px_28px_-6px_rgba(29,168,81,0.6)] transition-shadow duration-200 hover:shadow-[0_14px_32px_-6px_rgba(29,168,81,0.75)] focus:outline-none focus-visible:ring-navy/40"
         aria-label={isOpen ? 'Close WhatsApp chat' : 'Chat with us on WhatsApp'}
         aria-expanded={isOpen}
         title="Chat on WhatsApp"
@@ -121,7 +121,7 @@ export function WhatsAppWidget() {
         )}
 
         <AnimatePresence mode="wait" initial={false}>
-          <motion.span
+          <m.span
             key={isOpen ? 'close' : 'wa'}
             initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
             animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -130,14 +130,14 @@ export function WhatsAppWidget() {
             className="relative flex"
           >
             {isOpen ? <X size={24} strokeWidth={2.5} aria-hidden="true" /> : <WhatsAppIcon size={28} />}
-          </motion.span>
+          </m.span>
         </AnimatePresence>
 
         {/* Online status dot */}
         {!isOpen && (
           <span aria-hidden="true" className="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-300" />
         )}
-      </motion.button>
+      </m.button>
     </div>
   );
 }

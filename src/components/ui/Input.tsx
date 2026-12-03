@@ -21,7 +21,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       <div className="w-full flex flex-col gap-1.5 text-left">
         <div className="flex items-center justify-between">
           {label && (
-            <label htmlFor={inputId} className="text-xs font-bold uppercase tracking-widest text-[#0B2545]">
+            <label htmlFor={inputId} className="text-xs font-bold uppercase tracking-widest text-navy">
               {label}
             </label>
           )}
@@ -36,7 +36,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
-          className={`w-full px-4 py-3.5 bg-white border rounded-xl text-[#0B2545] placeholder-slate-400 focus:outline-none focus:border-[#00A8E8] transition-all font-sans text-sm focus:ring-2 focus:ring-[#00A8E8]/20 shadow-sm font-medium ${
+          className={`w-full px-4 py-3.5 bg-white border rounded-xl text-navy placeholder-slate-400 focus:outline-none focus:border-brand transition-all font-sans text-sm focus:ring-2 focus:ring-brand/20 shadow-sm font-medium ${
             error ? 'border-red-500 bg-red-50/50' : 'border-slate-300 hover:border-slate-400'
           } ${className}`}
           {...props}
@@ -79,7 +79,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       <div className="w-full flex flex-col gap-1.5 text-left">
         <div className="flex items-center justify-between">
           {label && (
-            <label htmlFor={inputId} className="text-xs font-bold uppercase tracking-widest text-[#0B2545]">
+            <label htmlFor={inputId} className="text-xs font-bold uppercase tracking-widest text-navy">
               {label}
             </label>
           )}
@@ -95,7 +95,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           rows={rows}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
-          className={`w-full px-4 py-3.5 bg-white border rounded-xl text-[#0B2545] placeholder-slate-400 focus:outline-none focus:border-[#00A8E8] transition-all font-sans text-sm resize-none focus:ring-2 focus:ring-[#00A8E8]/20 shadow-sm font-medium ${
+          className={`w-full px-4 py-3.5 bg-white border rounded-xl text-navy placeholder-slate-400 focus:outline-none focus:border-brand transition-all font-sans text-sm resize-none focus:ring-2 focus:ring-brand/20 shadow-sm font-medium ${
             error ? 'border-red-500 bg-red-50/50' : 'border-slate-300 hover:border-slate-400'
           } ${className}`}
           {...props}

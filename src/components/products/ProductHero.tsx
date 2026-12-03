@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles, ArrowDown, ArrowRight, Target, Boxes, ShieldCheck, TrendingUp,
@@ -19,7 +19,7 @@ const PRODUCTS = [
     name: 'AI Vision',
     domain: 'Workplace Security',
     icon: ScanFace,
-    tint: 'text-[#0754A0] bg-[#00A8E8]/10 border-[#00A8E8]/25',
+    tint: 'text-[#0754A0] bg-brand/10 border-brand/25',
     position: 'top-[6%] left-[12%] w-[34%] h-[32%]',
   },
   {
@@ -65,7 +65,7 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
   return (
     <section
       aria-labelledby="products-heading"
-      className="relative isolate w-full overflow-hidden border-b border-[#E2EEF8] dark:border-white/10 bg-gradient-to-br from-[#F4F9FF] via-[#FAFCFF] to-[#EAF4FD] dark:from-[#060e1a] dark:via-[#071324] dark:to-[#060e1a] px-4 pt-32 pb-14 sm:px-6 sm:pt-36 sm:pb-16 lg:px-8 lg:pt-40 lg:pb-20 transition-colors duration-300"
+      className="relative isolate w-full overflow-hidden border-b border-[#E2EEF8] dark:border-white/10 bg-gradient-to-br from-[#F4F9FF] via-[#FAFCFF] to-[#EAF4FD] dark:from-ink-800 dark:via-ink-600 dark:to-ink-800 px-4 pt-32 pb-14 sm:px-6 sm:pt-36 sm:pb-16 lg:px-8 lg:pt-40 lg:pb-20 transition-colors duration-300"
     >
       {/* Decorative background */}
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
@@ -78,7 +78,7 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
             WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 60% 45%, black, transparent)',
           }}
         />
-        <div className="absolute -top-24 -left-20 h-[420px] w-[420px] rounded-full bg-[#00A8E8]/12 blur-[110px]" />
+        <div className="absolute -top-24 -left-20 h-[420px] w-[420px] rounded-full bg-brand/12 blur-[110px]" />
         <div className="absolute top-1/4 right-[8%] h-[520px] w-[520px] rounded-full bg-[#3B82F6]/12 blur-[130px]" />
         <div className="absolute bottom-[-20%] left-1/3 h-[380px] w-[380px] rounded-full bg-[#6D5BD0]/10 blur-[120px]" />
       </div>
@@ -89,17 +89,17 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
         {/* LEFT: narrative, actions, pillars                                  */}
         {/* ================================================================= */}
         <div className="flex flex-col items-start text-left lg:pl-4 xl:pl-6">
-          <motion.span
+          <m.span
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#8ED2F5] dark:border-[#00A8E8]/40 bg-white/80 dark:bg-[#071324] px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#0754A0] dark:text-[#38bdf8] shadow-sm backdrop-blur"
+            className="inline-flex items-center gap-2 rounded-full border border-[#8ED2F5] dark:border-brand/40 bg-white/80 dark:bg-ink-600 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#0754A0] dark:text-brand-light shadow-sm backdrop-blur"
           >
-            <Sparkles size={13} className="text-[#00A8E8]" aria-hidden="true" />
+            <Sparkles size={13} className="text-brand" aria-hidden="true" />
             Our Products
-          </motion.span>
+          </m.span>
 
-          <motion.h1
+          <m.h1
             id="products-heading"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -107,22 +107,22 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
             className="mt-6 max-w-[640px] font-montserrat text-[38px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#082B55] dark:text-white sm:text-[48px] xl:text-[56px]"
           >
             Digital Products for{' '}
-            <span className="bg-gradient-to-r from-[#008FE5] via-[#00A8E8] to-[#3B82F6] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#008FE5] via-brand to-[#3B82F6] bg-clip-text text-transparent">
               Real Operations
             </span>
-          </motion.h1>
+          </m.h1>
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
             className="mt-5 max-w-[580px] text-base font-medium leading-relaxed text-[#315D8D] dark:text-slate-300 lg:text-lg"
           >
             From workforce attendance to education and healthcare, SHM Technologies builds digital systems around the processes organizations manage every day.
-          </motion.p>
+          </m.p>
 
           {/* Actions */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
@@ -131,7 +131,7 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
             <button
               type="button"
               onClick={scrollToCatalog}
-              className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0B2545] px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_10px_26px_-8px_rgba(11,37,69,0.6)] transition-colors duration-200 hover:bg-[#00A8E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2"
+              className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_10px_26px_-8px_rgba(11,37,69,0.6)] transition-colors duration-200 hover:bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               Explore Products
               <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -139,15 +139,15 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
             <button
               type="button"
               onClick={() => navigate('/contact')}
-              className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0B2545]/20 dark:border-white/25 bg-white/80 dark:bg-white/5 px-8 text-xs font-bold uppercase tracking-wider text-[#0B2545] dark:text-white backdrop-blur transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] dark:hover:text-[#38bdf8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2"
+              className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full border border-navy/20 dark:border-white/25 bg-white/80 dark:bg-white/5 px-8 text-xs font-bold uppercase tracking-wider text-navy dark:text-white backdrop-blur transition-colors duration-200 hover:border-brand hover:text-[#0077A8] dark:hover:text-brand-light focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               Request a Demo
               <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </button>
-          </motion.div>
+          </m.div>
 
           {/* Value pillars */}
-          <motion.ul
+          <m.ul
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.28 }}
@@ -155,19 +155,19 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
           >
             {PILLARS.map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D6ECFA] dark:border-white/15 bg-white dark:bg-[#071324] text-[#008FE5] dark:text-[#38bdf8] shadow-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D6ECFA] dark:border-white/15 bg-white dark:bg-ink-600 text-[#008FE5] dark:text-brand-light shadow-sm">
                   <Icon size={17} aria-hidden="true" />
                 </span>
                 <span className="text-sm font-semibold leading-snug text-[#1E4A7A] dark:text-slate-300">{label}</span>
               </li>
             ))}
-          </motion.ul>
+          </m.ul>
         </div>
 
         {/* ================================================================= */}
         {/* RIGHT: ecosystem artwork + quick-pick chips                        */}
         {/* ================================================================= */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
@@ -208,7 +208,7 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
                 <button
                   type="button"
                   onClick={() => onSelectProduct?.(id)}
-                  className="group flex h-full w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-[#D6ECFA] dark:border-white/10 bg-white/85 dark:bg-white/5 px-3 py-2.5 text-left shadow-sm backdrop-blur transition-colors duration-200 hover:border-[#00A8E8]/60 hover:bg-white dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]"
+                  className="group flex h-full w-full cursor-pointer items-center gap-2.5 rounded-2xl border border-[#D6ECFA] dark:border-white/10 bg-white/85 dark:bg-white/5 px-3 py-2.5 text-left shadow-sm backdrop-blur transition-colors duration-200 hover:border-brand/60 hover:bg-white dark:hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${tint}`}>
                     <Icon size={17} aria-hidden="true" />
@@ -221,7 +221,7 @@ export function ProductHero({ onSelectProduct }: ProductHeroProps) {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

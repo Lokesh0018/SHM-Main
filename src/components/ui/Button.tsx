@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import type { HTMLMotionProps } from 'framer-motion';
 import type { ReactNode, ButtonHTMLAttributes } from 'react';
 
@@ -37,17 +37,17 @@ export function Button({
   };
 
   const variantStyles = {
-    primary: 'bg-[#0B2545] hover:bg-[#00A8E8] text-white border border-[#0B2545] shadow-md hover:shadow-lg',
-    secondary: 'bg-white hover:bg-slate-100 text-[#0B2545] border border-slate-300 hover:border-[#0B2545] shadow-sm',
-    outline: 'bg-transparent border-2 border-[#0B2545] hover:bg-[#0B2545] text-[#0B2545] hover:text-white',
-    accent: 'bg-gradient-to-r from-[#00A8E8] to-[#0B2545] hover:from-[#0090C8] hover:to-[#091E38] text-white border-none shadow-md hover:shadow-lg'
+    primary: 'bg-navy hover:bg-brand text-white border border-navy shadow-md hover:shadow-lg',
+    secondary: 'bg-white hover:bg-slate-100 text-navy border border-slate-300 hover:border-navy shadow-sm',
+    outline: 'bg-transparent border-2 border-navy hover:bg-navy text-navy hover:text-white',
+    accent: 'bg-gradient-to-r from-brand to-navy hover:from-[#0090C8] hover:to-[#091E38] text-white border-none shadow-md hover:shadow-lg'
   };
 
   // Separate standard button variables to avoid event type clashes inside motion tags
   const { type, onClick, disabled, ...rest } = props;
 
   return (
-    <motion.button
+    <m.button
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className} ${
@@ -69,7 +69,7 @@ export function Button({
       ) : (
         children
       )}
-    </motion.button>
+    </m.button>
   );
 }
 

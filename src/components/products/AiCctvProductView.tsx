@@ -197,9 +197,9 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       title: "System Owner's Control Room",
       description: 'The system owner control room managing multiple client companies from one central interface, with each client company completely isolated and sealed off from the others.',
       icon: ShieldCheck,
-      color: 'from-[#0B2545] to-[#040c17]',
-      accentColor: 'text-[#38bdf8]',
-      borderColor: 'border-[#00A8E8]/40',
+      color: 'from-navy to-ink-900',
+      accentColor: 'text-brand-light',
+      borderColor: 'border-brand/40',
       bullets: [
         'Multi-company client tenant isolation',
         'System-level license and deployment management',
@@ -213,9 +213,9 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       title: "Client Office Operations Manager",
       description: 'The office manager who manages employees, connects cameras, configures timing rules, runs payroll reports, and controls local security permissions.',
       icon: Users,
-      color: 'from-[#07192f] to-[#0B2545]',
-      accentColor: 'text-[#00A8E8]',
-      borderColor: 'border-[#00A8E8]/30',
+      color: 'from-[#07192f] to-navy',
+      accentColor: 'text-brand',
+      borderColor: 'border-brand/30',
       bullets: [
         'Add and manage employee facial records',
         'Configure IP/CCTV camera RTSP feeds',
@@ -230,7 +230,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       description: 'A view-only operational role. Sees real-time attendance, monitors daily punctuality, and pulls reports, but cannot alter camera feeds or system configuration.',
       icon: Eye,
       color: 'from-[#08182b] to-[#040d18]',
-      accentColor: 'text-[#38bdf8]',
+      accentColor: 'text-brand-light',
       borderColor: 'border-white/15',
       bullets: [
         'Live workforce present/absent monitor',
@@ -354,15 +354,15 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
   ];
 
   return (
-    <div className="w-full flex flex-col pt-16 sm:pt-20 bg-[#060e1a] text-slate-100 transition-colors duration-300 relative overflow-hidden">
+    <div className="w-full flex flex-col pt-16 sm:pt-20 bg-ink-800 text-slate-100 transition-colors duration-300 relative overflow-hidden">
       
       {/* Background Subtle Tech Grid & Ambient Radial Glow */}
       <div 
-        className="absolute inset-0 bg-[linear-gradient(to_right,#00A8E808_1px,transparent_1px),linear-gradient(to_bottom,#00A8E808_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none" 
+        className="absolute inset-0 bg-grid-brand bg-[size:36px_36px] pointer-events-none" 
         aria-hidden="true" 
       />
       <div 
-        className="absolute w-[800px] h-[800px] bg-[#00A8E8]/8 rounded-full blur-[180px] top-10 left-1/2 -translate-x-1/2 pointer-events-none" 
+        className="absolute w-[800px] h-[800px] bg-brand/8 rounded-full blur-[180px] top-10 left-1/2 -translate-x-1/2 pointer-events-none" 
         aria-hidden="true" 
       />
 
@@ -377,7 +377,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
           <div className="mb-6 sm:mb-8">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-xs font-orbitron font-extrabold uppercase tracking-wider text-[#00A8E8] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-orbitron font-extrabold uppercase tracking-wider text-brand hover:text-white transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Back to All Products</span>
@@ -391,10 +391,10 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               
               {/* Category & Badge */}
               <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="px-3 py-1 rounded-full bg-[#040c17] text-white text-[11px] font-orbitron font-extrabold border border-white/20">
+                <span className="px-3 py-1 rounded-full bg-ink-900 text-white text-[11px] font-orbitron font-extrabold border border-white/20">
                   01 / AI VISION
                 </span>
-                <span className="px-3 py-1 rounded-full bg-[#00A8E8]/20 text-[#38bdf8] text-[11px] font-orbitron font-extrabold tracking-wider border border-[#00A8E8]/40 uppercase">
+                <span className="px-3 py-1 rounded-full bg-brand/20 text-brand-light text-[11px] font-orbitron font-extrabold tracking-wider border border-brand/40 uppercase">
                   ON-PREMISES COMPUTER VISION
                 </span>
               </div>
@@ -402,13 +402,13 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold font-montserrat tracking-tight mb-3 leading-[1.14] text-white">
                 AI Smart CCTV <br />
-                <span className="bg-gradient-to-r from-[#00A8E8] via-[#38bdf8] to-white bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-brand via-brand-light to-white bg-clip-text text-transparent">
                   Attendance System
                 </span>
               </h1>
 
               {/* Supporting Headline */}
-              <p className="text-base sm:text-xl font-bold text-[#38bdf8] font-montserrat mb-4 leading-snug">
+              <p className="text-base sm:text-xl font-bold text-brand-light font-montserrat mb-4 leading-snug">
                 Attendance That Marks Itself — <br className="hidden sm:inline" />
                 From the Cameras You Already Have
               </p>
@@ -426,8 +426,8 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
                   { label: 'Local Face Privacy', icon: Lock },
                   { label: 'Existing Cameras', icon: Camera }
                 ].map((item, idx) => (
-                  <div key={idx} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#071324] border border-[#00A8E8]/20 text-[11px] font-semibold text-slate-300">
-                    <item.icon size={13} className="text-[#00A8E8] shrink-0" />
+                  <div key={idx} className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-ink-600 border border-brand/20 text-[11px] font-semibold text-slate-300">
+                    <item.icon size={13} className="text-brand shrink-0" />
                     <span className="truncate">{item.label}</span>
                   </div>
                 ))}
@@ -437,7 +437,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               <div className="flex flex-wrap gap-4 items-center">
                 <button
                   onClick={() => navigate('/contact')}
-                  className="group cursor-pointer px-7 py-3.5 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284c7] hover:from-[#00b4f0] hover:to-[#0369a1] shadow-[0_4px_20px_rgba(0,168,232,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
+                  className="group cursor-pointer px-7 py-3.5 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-deep hover:from-[#00b4f0] hover:to-brand-deeper shadow-brand-glow transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2"
                 >
                   <span>Get Free Consultation</span>
                   <ChevronRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -445,7 +445,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
 
                 <a
                   href="#workflow"
-                  className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold font-orbitron uppercase tracking-wider text-slate-200 hover:text-white border border-white/20 hover:border-[#00A8E8]/50 hover:bg-white/5 transition-all"
+                  className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-bold font-orbitron uppercase tracking-wider text-slate-200 hover:text-white border border-white/20 hover:border-brand/50 hover:bg-white/5 transition-all"
                 >
                   Explore Capabilities
                 </a>
@@ -455,13 +455,13 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
 
             {/* Right Column: Dedicated Product Image Showcase */}
             <div className="lg:col-span-5 flex justify-center w-full">
-              <div className="w-full max-w-[480px] rounded-3xl bg-[#040c17] border border-[#00A8E8]/30 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(0,168,232,0.18)] overflow-hidden relative flex flex-col items-center justify-center p-3.5 sm:p-4 backdrop-blur-xl group">
+              <div className="w-full max-w-[480px] rounded-3xl bg-ink-900 border border-brand/30 shadow-[0_25px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(0,168,232,0.18)] overflow-hidden relative flex flex-col items-center justify-center p-3.5 sm:p-4 backdrop-blur-xl group">
                 
                 {/* Subtle Technical Frame Header */}
                 <div className="w-full flex items-center justify-between px-2 pb-2.5 mb-1 border-b border-white/10 text-[10.5px] font-mono text-slate-400">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[#38bdf8] font-bold">RTSP STREAM · ONLINE</span>
+                    <span className="text-brand-light font-bold">RTSP STREAM · ONLINE</span>
                   </div>
                   <span>NVIDIA ACCELERATED</span>
                 </div>
@@ -470,6 +470,8 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
                 <div className="relative w-full rounded-2xl overflow-hidden bg-[#020710] flex items-center justify-center p-2 min-h-[340px] sm:min-h-[420px]">
                   <img
                     src={product.heroImage}
+                width={product.heroImageWidth}
+                height={product.heroImageHeight}
                     alt={product.name}
                     className="w-full h-auto max-h-[520px] object-contain rounded-xl filter-none transition-transform duration-500 group-hover:scale-[1.01]"
                   />
@@ -478,7 +480,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
                 {/* Frame Footer Spec Label */}
                 <div className="w-full mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[10.5px] text-slate-400 font-mono">
                   <span>TOUCH-FREE VERIFICATION</span>
-                  <span className="text-[#00A8E8] font-bold">100% ON-PREMISES</span>
+                  <span className="text-brand font-bold">100% ON-PREMISES</span>
                 </div>
 
               </div>
@@ -496,8 +498,8 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
-            <Sparkles size={13} className="text-[#00A8E8]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+            <Sparkles size={13} className="text-brand" />
             <span>QUEUE-FREE WORKFORCE FLOW</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -516,14 +518,14 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               title: 'Staff Member Walks In',
               desc: 'Natural entry through door with no stopping or badge tapping.',
               icon: Users,
-              accent: 'border-[#00A8E8]/40'
+              accent: 'border-brand/40'
             },
             {
               step: '02',
               title: 'Entrance Camera Sees Face',
               desc: 'Standard IP/CCTV video stream captures live facial features.',
               icon: Camera,
-              accent: 'border-[#00A8E8]/40'
+              accent: 'border-brand/40'
             },
             {
               step: '03',
@@ -549,14 +551,14 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
           ].map((item, idx) => (
             <div
               key={idx}
-              className={`relative rounded-2xl p-5 bg-[#071324] border ${item.accent} flex flex-col justify-between shadow-lg`}
+              className={`relative rounded-2xl p-5 bg-ink-600 border ${item.accent} flex flex-col justify-between shadow-lg`}
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-orbitron font-extrabold text-[#38bdf8] bg-[#0B2545] px-2.5 py-1 rounded-md border border-white/10">
+                  <span className="text-xs font-orbitron font-extrabold text-brand-light bg-navy px-2.5 py-1 rounded-md border border-white/10">
                     STEP {item.step}
                   </span>
-                  <div className="w-8 h-8 rounded-lg bg-[#0B2545] flex items-center justify-center text-[#00A8E8]">
+                  <div className="w-8 h-8 rounded-lg bg-navy flex items-center justify-center text-brand">
                     <item.icon size={16} />
                   </div>
                 </div>
@@ -569,7 +571,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               </div>
 
               {idx < 4 && (
-                <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-[#0B2545] border border-[#00A8E8]/50 items-center justify-center text-[#00A8E8]">
+                <div className="hidden md:flex absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-navy border border-brand/50 items-center justify-center text-brand">
                   <ArrowRight size={12} />
                 </div>
               )}
@@ -578,7 +580,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
         </div>
 
         {/* Verification Logic Callout */}
-        <div className="mt-6 p-4 rounded-2xl bg-[#040c17] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-300">
+        <div className="mt-6 p-4 rounded-2xl bg-ink-900 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-300">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-white font-bold">Match Confident?</span>
@@ -595,12 +597,12 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       {/* ========================================================================= */}
       {/* 3. HOW THE SYSTEM WORKS: 5 ACTUAL STEPS FROM PDF                          */}
       {/* ========================================================================= */}
-      <section id="workflow" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040c17] border-y border-white/10">
+      <section id="workflow" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-ink-900 border-y border-white/10">
         
         <div className="max-w-7xl mx-auto w-full">
           
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
               <span>5-STEP IMPLEMENTATION</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -622,24 +624,24 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
                   onClick={() => setActiveStep(idx)}
                   className={`cursor-pointer rounded-2xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between border ${
                     isSelected
-                      ? 'bg-gradient-to-b from-[#0B2545] to-[#071324] border-[#00A8E8] shadow-lg shadow-[#00A8E8]/15 -translate-y-1'
-                      : 'bg-[#071324] border-white/10 hover:border-[#00A8E8]/40 hover:bg-[#07192f]'
+                      ? 'bg-gradient-to-b from-navy to-ink-600 border-brand shadow-lg shadow-brand/15 -translate-y-1'
+                      : 'bg-ink-600 border-white/10 hover:border-brand/40 hover:bg-[#07192f]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className={`text-xs font-orbitron font-extrabold px-2.5 py-1 rounded-md ${
-                        isSelected ? 'bg-[#00A8E8] text-white' : 'bg-white/10 text-slate-300'
+                        isSelected ? 'bg-brand text-white' : 'bg-white/10 text-slate-300'
                       }`}>
                         {ws.step}
                       </span>
-                      <IconComp size={18} className={isSelected ? 'text-[#38bdf8]' : 'text-slate-300'} />
+                      <IconComp size={18} className={isSelected ? 'text-brand-light' : 'text-slate-300'} />
                     </div>
 
                     <h3 className="font-bold text-white text-base mb-1.5 font-montserrat">
                       {ws.title}
                     </h3>
-                    <p className="text-[11px] font-orbitron text-[#38bdf8] uppercase tracking-wider mb-3">
+                    <p className="text-[11px] font-orbitron text-brand-light uppercase tracking-wider mb-3">
                       {ws.subtitle}
                     </p>
                     <p className="text-xs text-slate-300 leading-relaxed">
@@ -649,7 +651,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
 
                   <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-400">
                     <span>{ws.tag}</span>
-                    <ChevronRight size={14} className={isSelected ? 'text-[#00A8E8]' : 'text-slate-500'} />
+                    <ChevronRight size={14} className={isSelected ? 'text-brand' : 'text-slate-500'} />
                   </div>
                 </div>
               );
@@ -666,7 +668,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
             <span>CORE DELIVERABLES</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -683,22 +685,22 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
             return (
               <div
                 key={feat.id}
-                className="rounded-2xl p-6 bg-[#071324] border border-[#00A8E8]/25 hover:border-[#00A8E8]/60 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_12px_40px_rgba(0,168,232,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+                className="rounded-2xl p-6 bg-ink-600 border border-brand/25 hover:border-brand/60 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:shadow-[0_12px_40px_rgba(0,168,232,0.2)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#0B2545] border border-[#00A8E8]/40 flex items-center justify-center text-[#38bdf8] group-hover:scale-110 group-hover:border-[#00A8E8] transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-navy border border-brand/40 flex items-center justify-center text-brand-light group-hover:scale-110 group-hover:border-brand transition-all">
                       <IconComp size={20} />
                     </div>
-                    <span className="text-[10px] font-orbitron font-extrabold text-[#38bdf8] uppercase tracking-wider bg-[#00A8E8]/15 px-2.5 py-1 rounded-full border border-[#00A8E8]/35">
+                    <span className="text-[10px] font-orbitron font-extrabold text-brand-light uppercase tracking-wider bg-brand/15 px-2.5 py-1 rounded-full border border-brand/35">
                       {feat.highlight}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white mb-1.5 font-montserrat group-hover:text-[#38bdf8] transition-colors">
+                  <h3 className="text-lg font-bold text-white mb-1.5 font-montserrat group-hover:text-brand-light transition-colors">
                     {feat.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#00A8E8] mb-2 font-mono">
+                  <p className="text-xs font-semibold text-brand mb-2 font-mono">
                     {feat.subtitle}
                   </p>
                   <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
@@ -715,12 +717,12 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       {/* ========================================================================= */}
       {/* 5. KEY CAPABILITIES: BUILT AROUND EVERYDAY ATTENDANCE OPERATIONS           */}
       {/* ========================================================================= */}
-      <section id="capabilities" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040c17] border-y border-white/10">
+      <section id="capabilities" className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-ink-900 border-y border-white/10">
         
         <div className="max-w-7xl mx-auto w-full">
           
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
               <span>FEATURE MATRIX</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -737,14 +739,14 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl p-5 bg-[#071324] border border-white/10 hover:border-[#00A8E8]/50 hover:shadow-lg hover:shadow-[#00A8E8]/10 transition-all duration-300 flex flex-col justify-between group"
+                  className="rounded-2xl p-5 bg-ink-600 border border-white/10 hover:border-brand/50 hover:shadow-lg hover:shadow-brand/10 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div className="flex items-start gap-3.5 mb-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#0B2545] border border-[#00A8E8]/30 flex items-center justify-center text-[#00A8E8] shrink-0 group-hover:scale-110 transition-transform">
+                    <div className="w-9 h-9 rounded-xl bg-navy border border-brand/30 flex items-center justify-center text-brand shrink-0 group-hover:scale-110 transition-transform">
                       <IconComp size={18} />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white mb-1 font-montserrat group-hover:text-[#38bdf8] transition-colors">
+                      <h3 className="text-sm font-bold text-white mb-1 font-montserrat group-hover:text-brand-light transition-colors">
                         {cap.title}
                       </h3>
                       <p className="text-xs text-slate-300 leading-relaxed">
@@ -767,7 +769,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
             <span>ACCESS CONTROL & ROLES</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -797,7 +799,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
                   <h3 className="text-lg font-extrabold text-white mb-1 font-orbitron">
                     {ur.role}
                   </h3>
-                  <p className="text-xs font-semibold text-[#38bdf8] mb-3">
+                  <p className="text-xs font-semibold text-brand-light mb-3">
                     {ur.title}
                   </p>
                   <p className="text-xs text-slate-300 leading-relaxed mb-5">
@@ -823,13 +825,13 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       {/* ========================================================================= */}
       {/* 7. SECURITY & DATA PRIVACY: YOUR DATA STAYS YOURS                          */}
       {/* ========================================================================= */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040c17] border-y border-white/10">
+      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-ink-900 border-y border-white/10">
         
         <div className="max-w-7xl mx-auto w-full">
           
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
-              <ShieldCheck size={14} className="text-[#00A8E8]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+              <ShieldCheck size={14} className="text-brand" />
               <span>ON-PREMISES DATA GUARANTEE</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -846,10 +848,10 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl p-6 bg-[#071324] border border-[#00A8E8]/25 hover:border-[#00A8E8]/60 transition-all duration-300 flex flex-col justify-between shadow-lg"
+                  className="rounded-2xl p-6 bg-ink-600 border border-brand/25 hover:border-brand/60 transition-all duration-300 flex flex-col justify-between shadow-lg"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#0B2545] border border-[#00A8E8]/40 flex items-center justify-center text-[#38bdf8] mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-navy border border-brand/40 flex items-center justify-center text-brand-light mb-4">
                       <IconComp size={20} />
                     </div>
                     <h3 className="text-base font-bold text-white mb-2 font-montserrat">
@@ -874,7 +876,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
             <span>TECHNICAL SPECIFICATIONS</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -891,14 +893,14 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
             return (
               <div
                 key={tr.title}
-                className="rounded-2xl p-6 bg-[#071324] border border-white/10 hover:border-[#00A8E8]/40 transition-all duration-300 flex flex-col justify-between"
+                className="rounded-2xl p-6 bg-ink-600 border border-white/10 hover:border-brand/40 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[10px] font-orbitron font-extrabold text-[#38bdf8] uppercase tracking-wider bg-white/5 px-2.5 py-1 rounded-md border border-white/10">
+                    <span className="text-[10px] font-orbitron font-extrabold text-brand-light uppercase tracking-wider bg-white/5 px-2.5 py-1 rounded-md border border-white/10">
                       {tr.badge}
                     </span>
-                    <IconComp size={20} className="text-[#00A8E8]" />
+                    <IconComp size={20} className="text-brand" />
                   </div>
 
                   <h3 className="text-lg font-bold text-white mb-1 font-montserrat">
@@ -927,12 +929,12 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       {/* ========================================================================= */}
       {/* 9. WHY OFFICES CHOOSE IT: VALUE COMPARISON                                 */}
       {/* ========================================================================= */}
-      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#040c17] border-y border-white/10">
+      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-ink-900 border-y border-white/10">
         
         <div className="max-w-7xl mx-auto w-full">
           
           <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
               <span>THE PRACTICAL ADVANTAGE</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-3">
@@ -949,11 +951,11 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl p-6 bg-[#071324] border border-white/10 hover:border-[#00A8E8]/50 transition-all duration-300 flex flex-col justify-between"
+                  className="rounded-2xl p-6 bg-ink-600 border border-white/10 hover:border-brand/50 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-xl bg-[#0B2545] border border-[#00A8E8]/30 flex items-center justify-center text-[#00A8E8]">
+                      <div className="w-10 h-10 rounded-xl bg-navy border border-brand/30 flex items-center justify-center text-brand">
                         <IconComp size={20} />
                       </div>
                       <span className="text-[10px] font-orbitron font-extrabold text-emerald-400 uppercase tracking-wider bg-emerald-950/40 px-2.5 py-1 rounded-md border border-emerald-500/30">
@@ -974,8 +976,8 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
           </div>
 
           {/* Slogan Banner */}
-          <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-[#0B2545] via-[#07192f] to-[#0B2545] border border-[#00A8E8]/40 text-center flex flex-col items-center justify-center">
-            <span className="text-xs font-orbitron font-extrabold tracking-widest text-[#38bdf8] uppercase mb-1">
+          <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-navy via-[#07192f] to-navy border border-brand/40 text-center flex flex-col items-center justify-center">
+            <span className="text-xs font-orbitron font-extrabold tracking-widest text-brand-light uppercase mb-1">
               OFFICIAL SYSTEM PROMISE
             </span>
             <p className="text-lg sm:text-xl font-extrabold text-white font-montserrat">
@@ -990,15 +992,15 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       {/* ========================================================================= */}
       {/* 10. LIVE DEMONSTRATION CTA SECTION                                         */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#060e1a] via-[#071324] to-[#040c17] relative z-10">
-        <div className="max-w-4xl mx-auto text-center rounded-3xl p-8 sm:p-12 bg-gradient-to-b from-[#07192f] to-[#040c17] border border-[#00A8E8]/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(0,168,232,0.15)] relative overflow-hidden">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-ink-800 via-ink-600 to-ink-900 relative z-10">
+        <div className="max-w-4xl mx-auto text-center rounded-3xl p-8 sm:p-12 bg-gradient-to-b from-[#07192f] to-ink-900 border border-brand/40 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(0,168,232,0.15)] relative overflow-hidden">
           
           {/* Subtle Ambient Glow */}
-          <div className="absolute w-72 h-72 rounded-full bg-[#00A8E8]/15 blur-3xl -top-10 left-1/2 -translate-x-1/2 pointer-events-none" />
+          <div className="absolute w-72 h-72 rounded-full bg-brand/15 blur-3xl -top-10 left-1/2 -translate-x-1/2 pointer-events-none" />
 
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A8E8]/15 border border-[#00A8E8]/40 text-[#38bdf8] text-xs font-bold font-orbitron tracking-widest uppercase mb-4">
-              <Sparkles size={13} className="text-[#38bdf8]" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/15 border border-brand/40 text-brand-light text-xs font-bold font-orbitron tracking-widest uppercase mb-4">
+              <Sparkles size={13} className="text-brand-light" />
               <span>SCHEDULE A LIVE DEMONSTRATION</span>
             </div>
 
@@ -1014,7 +1016,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
             <div className="flex flex-wrap justify-center gap-4">
               <button
                 onClick={() => navigate('/contact')}
-                className="group cursor-pointer px-8 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-[#00A8E8] to-[#0284c7] hover:from-[#00b4f0] hover:to-[#0369a1] shadow-[0_4px_25px_rgba(0,168,232,0.4)] transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2"
+                className="group cursor-pointer px-8 py-4 rounded-full text-xs sm:text-sm font-extrabold font-orbitron uppercase tracking-wider text-white bg-gradient-to-r from-brand to-brand-deep hover:from-[#00b4f0] hover:to-brand-deeper shadow-[0_4px_25px_rgba(0,168,232,0.4)] transition-all duration-300 hover:-translate-y-0.5 flex items-center gap-2"
               >
                 <span>Get Free Consultation</span>
                 <ChevronRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />

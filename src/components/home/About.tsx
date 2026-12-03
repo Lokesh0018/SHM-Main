@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import {
   Code2,
@@ -16,13 +16,13 @@ const PILLARS = [
     title: "Practical Engineering",
     desc: "Software that solves real operational bottlenecks — no unnecessary complexity.",
     icon: Code2,
-    accent: "from-[#00A8E8] to-[#0284C7]",
+    accent: "from-brand to-brand-deep",
   },
   {
     title: "Workflow-First Design",
     desc: "Every system built around actual people, steps, and data in your operations.",
     icon: Workflow,
-    accent: "from-[#0B2545] to-[#134074]",
+    accent: "from-navy to-[#134074]",
   },
   {
     title: "Security Built In",
@@ -34,7 +34,7 @@ const PILLARS = [
     title: "Direct Collaboration",
     desc: "We work side-by-side with stakeholders to build tools teams love to use.",
     icon: Users2,
-    accent: "from-[#00A8E8] to-[#06B6D4]",
+    accent: "from-brand to-[#06B6D4]",
   },
 ];
 
@@ -59,14 +59,14 @@ export function About() {
       className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#050C16] overflow-hidden transition-colors duration-300"
     >
       {/* Parallax background accent */}
-      <motion.div
+      <m.div
         style={{ y: bgY }}
         className="absolute inset-0 pointer-events-none z-0"
         aria-hidden="true"
       >
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#00A8E8]/[0.04] dark:bg-[#00A8E8]/[0.06] rounded-full blur-[160px] translate-x-1/3 -translate-y-1/4" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0B2545]/[0.03] dark:bg-[#00A8E8]/[0.03] rounded-full blur-[140px] -translate-x-1/4 translate-y-1/4" />
-      </motion.div>
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand/[0.04] dark:bg-brand/[0.06] rounded-full blur-[160px] translate-x-1/3 -translate-y-1/4" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-navy/[0.03] dark:bg-brand/[0.03] rounded-full blur-[140px] -translate-x-1/4 translate-y-1/4" />
+      </m.div>
 
       <div className="max-w-7xl mx-auto relative z-10">
 
@@ -74,7 +74,7 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start mb-16 lg:mb-20">
 
           {/* Left — Eyebrow + Headline + Description */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -82,12 +82,12 @@ export function About() {
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00A8E8]/[0.08] dark:bg-[#00A8E8]/[0.12]">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand/[0.08] dark:bg-brand/[0.12]">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00A8E8] opacity-60" />
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#00A8E8]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand opacity-60" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-brand" />
                 </span>
-                <span className="font-orbitron font-bold text-[10px] tracking-[0.18em] text-[#00A8E8] uppercase">
+                <span className="font-orbitron font-bold text-[10px] tracking-[0.18em] text-brand uppercase">
                   Who We Are
                 </span>
               </div>
@@ -100,15 +100,15 @@ export function About() {
             </div>
 
             {/* Headline */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0B2545] dark:text-white leading-[1.1] mb-5">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-navy dark:text-white leading-[1.1] mb-5">
               Technology built around{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00A8E8] to-[#0284C7]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand to-brand-deep">
                 real business needs
               </span>
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
-              <strong className="font-semibold text-[#0B2545] dark:text-white">SHM Technologies</strong> is a software engineering company that builds custom digital products — turning everyday processes into simpler, connected experiences.
+              <strong className="font-semibold text-navy dark:text-white">SHM Technologies</strong> is a software engineering company that builds custom digital products — turning everyday processes into simpler, connected experiences.
             </p>
 
             <p className="text-sm sm:text-[15px] text-slate-500 dark:text-slate-400 leading-relaxed mt-3">
@@ -119,7 +119,7 @@ export function About() {
             <div className="flex flex-wrap gap-8 sm:gap-10 mt-8 pt-7 border-t border-slate-200/70 dark:border-white/[0.06]">
               {STATS.map((stat) => (
                 <div key={stat.label}>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
+                  <div className="text-2xl sm:text-3xl font-extrabold text-navy dark:text-white tracking-tight">
                     {stat.value}
                   </div>
                   <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
@@ -128,10 +128,10 @@ export function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right — Capability list with connecting line */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -148,16 +148,16 @@ export function About() {
               ].map((item, idx) => (
                 <div
                   key={item.label}
-                  className="group flex items-start gap-4 p-4 rounded-xl hover:bg-[#f8fafc] dark:hover:bg-white/[0.02] transition-colors duration-200 -mx-4"
+                  className="group flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors duration-200 -mx-4"
                 >
                   <div className="flex flex-col items-center pt-1">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#00A8E8]/80 group-hover:bg-[#00A8E8] transition-colors duration-200 ring-4 ring-[#00A8E8]/[0.08] group-hover:ring-[#00A8E8]/[0.15]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand/80 group-hover:bg-brand transition-colors duration-200 ring-4 ring-brand/[0.08] group-hover:ring-brand/[0.15]" />
                     {idx < 4 && (
-                      <div className="w-px flex-1 mt-2 bg-gradient-to-b from-[#00A8E8]/20 to-transparent min-h-[28px]" />
+                      <div className="w-px flex-1 mt-2 bg-gradient-to-b from-brand/20 to-transparent min-h-[28px]" />
                     )}
                   </div>
                   <div className="flex-1 pb-1">
-                    <h4 className="font-bold text-[14px] sm:text-[15px] text-[#0B2545] dark:text-white mb-1 group-hover:text-[#00A8E8] transition-colors duration-200">
+                    <h4 className="font-bold text-[14px] sm:text-[15px] text-navy dark:text-white mb-1 group-hover:text-brand transition-colors duration-200">
                       {item.label}
                     </h4>
                     <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -167,12 +167,12 @@ export function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </m.div>
 
         </div>
 
         {/* ── MIDDLE: Process flow — horizontal on desktop, vertical on mobile ── */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
@@ -181,59 +181,59 @@ export function About() {
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 relative">
             {/* Connecting line — desktop */}
-            <div className="hidden md:block absolute top-10 left-[16.66%] right-[16.66%] h-px bg-gradient-to-r from-[#0B2545]/20 via-[#00A8E8]/40 to-emerald-500/20 dark:from-[#00A8E8]/10 dark:via-[#00A8E8]/30 dark:to-emerald-500/15 z-0" />
+            <div className="hidden md:block absolute top-10 left-[16.66%] right-[16.66%] h-px bg-gradient-to-r from-navy/20 via-brand/40 to-emerald-500/20 dark:from-brand/10 dark:via-brand/30 dark:to-emerald-500/15 z-0" />
 
             {[
-              { step: "01", title: "Business Need", sub: "Identify the real operational goal", color: "bg-[#0B2545]" },
-              { step: "02", title: "Custom Engineering", sub: "Build tailored software around your workflow", color: "bg-[#00A8E8]" },
+              { step: "01", title: "Business Need", sub: "Identify the real operational goal", color: "bg-navy" },
+              { step: "02", title: "Custom Engineering", sub: "Build tailored software around your workflow", color: "bg-brand" },
               { step: "03", title: "Production Use", sub: "Deploy reliable systems that scale with growth", color: "bg-emerald-500" },
             ].map((item, idx) => (
               <div key={item.step} className="relative z-10 flex flex-col items-center text-center px-6 py-6">
                 <div className={`w-10 h-10 rounded-xl ${item.color} text-white flex items-center justify-center font-orbitron font-bold text-sm mb-4 shadow-lg`}>
                   {item.step}
                 </div>
-                <h4 className="font-bold text-[15px] text-[#0B2545] dark:text-white mb-1.5">
+                <h4 className="font-bold text-[15px] text-navy dark:text-white mb-1.5">
                   {item.title}
                 </h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-[200px]">
                   {item.sub}
                 </p>
                 {idx < 2 && (
-                  <ArrowRight size={14} className="text-[#00A8E8]/50 mt-4 md:hidden" />
+                  <ArrowRight size={14} className="text-brand/50 mt-4 md:hidden" />
                 )}
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
 
         {/* ── BOTTOM: 4 Pillars ── */}
         <div>
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, ease: EASE }}
             className="mb-10"
           >
-            <span className="font-orbitron font-bold text-[10px] tracking-[0.2em] text-[#00A8E8] uppercase block mb-2">
+            <span className="font-orbitron font-bold text-[10px] tracking-[0.2em] text-brand uppercase block mb-2">
               Engineering Mindset
             </span>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2545] dark:text-white tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-navy dark:text-white tracking-tight">
               How We Approach Technology
             </h3>
-          </motion.div>
+          </m.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
-                <motion.div
+                <m.div
                   key={pillar.title}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-30px" }}
                   transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
-                  className="group relative p-5 sm:p-6 rounded-2xl bg-[#f8fafc] dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[#00A8E8]/30 dark:hover:border-[#00A8E8]/20 transition-all duration-300 cursor-pointer overflow-hidden"
+                  className="group relative p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-brand/30 dark:hover:border-brand/20 transition-all duration-300 cursor-pointer overflow-hidden"
                 >
                   {/* Top gradient bar */}
                   <div className={`absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r ${pillar.accent} scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left`} />
@@ -242,14 +242,14 @@ export function About() {
                     <Icon size={16} />
                   </div>
 
-                  <h4 className="font-bold text-[15px] text-[#0B2545] dark:text-white mb-2 leading-snug">
+                  <h4 className="font-bold text-[15px] text-navy dark:text-white mb-2 leading-snug">
                     {pillar.title}
                   </h4>
 
                   <p className="text-xs sm:text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
                     {pillar.desc}
                   </p>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>

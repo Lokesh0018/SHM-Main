@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles, ArrowRight, ArrowDown, Code2, BrainCircuit, ShieldAlert, CloudFog, Wifi, Palette
@@ -40,7 +40,7 @@ export function ServicesPage() {
         className="relative isolate w-full overflow-hidden bg-[#051428] px-4 sm:px-6 pt-36 pb-24 sm:pt-40 lg:pt-44 lg:pb-32"
       >
         {/* Background photo with slow settle-in */}
-        <motion.div
+        <m.div
           initial={{ scale: 1.06 }}
           animate={{ scale: 1 }}
           transition={{ duration: 8, ease: EASE }}
@@ -56,26 +56,26 @@ export function ServicesPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#041126]/95 via-[#061a36]/85 to-[#061a36]/55" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#041126]/80 via-transparent to-[#041126]/60" />
           <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.5)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_70%_70%_at_30%_40%,black,transparent)]" />
-          <div className="absolute -top-24 left-[10%] h-[420px] w-[420px] rounded-full bg-[#00A8E8]/20 blur-[120px]" />
+          <div className="absolute -top-24 left-[10%] h-[420px] w-[420px] rounded-full bg-brand/20 blur-[120px]" />
           <div className="absolute bottom-[-20%] right-[5%] h-[460px] w-[460px] rounded-full bg-[#6D5BD0]/20 blur-[130px]" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00A8E8]/50 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
         </div>
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
 
           {/* Left: message */}
           <div className="lg:col-span-7 text-left">
-            <motion.span
+            <m.span
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/40 bg-[#00A8E8]/15 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#7DD8FF] backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#7DD8FF] backdrop-blur-md"
             >
               <Sparkles size={13} aria-hidden="true" />
               Our Services
-            </motion.span>
+            </m.span>
 
-            <motion.h1
+            <m.h1
               id="services-heading"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -83,21 +83,21 @@ export function ServicesPage() {
               className="mt-6 font-montserrat text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[58px]"
             >
               Software Solutions &amp;{' '}
-              <span className="bg-gradient-to-r from-[#5FD0FF] via-[#00A8E8] to-[#7C9BFF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#5FD0FF] via-brand to-[#7C9BFF] bg-clip-text text-transparent">
                 Digital Engineering
               </span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.16, ease: EASE }}
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg"
             >
               From enterprise platforms to web, mobile, and AI solutions, we build secure technology designed to scale.
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: EASE }}
@@ -106,7 +106,7 @@ export function ServicesPage() {
               <button
                 type="button"
                 onClick={scrollToServices}
-                className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#00A8E8] px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#0B2545] shadow-[0_10px_28px_-8px_rgba(0,168,232,0.7)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#051428]"
+                className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-navy shadow-[0_10px_28px_-8px_rgba(0,168,232,0.7)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#051428]"
               >
                 Explore Services
                 <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -119,9 +119,9 @@ export function ServicesPage() {
                 Talk to an Expert
                 <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
               </button>
-            </motion.div>
+            </m.div>
 
-            <motion.dl
+            <m.dl
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.36 }}
@@ -136,11 +136,11 @@ export function ServicesPage() {
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Specialist services</dt>
                 <dd className="mt-1 font-montserrat text-3xl font-extrabold text-white">24</dd>
               </div>
-            </motion.dl>
+            </m.dl>
           </div>
 
           {/* Right: practice areas panel */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
@@ -154,9 +154,9 @@ export function ServicesPage() {
                     <button
                       type="button"
                       onClick={scrollToServices}
-                      className="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-left transition-colors duration-200 hover:border-[#00A8E8]/50 hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]/70"
+                      className="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-left transition-colors duration-200 hover:border-brand/50 hover:bg-white/[0.09] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/70"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#00A8E8]/30 bg-[#00A8E8]/15 text-[#7DD8FF]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand/30 bg-brand/15 text-[#7DD8FF]">
                         <Icon size={18} aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -169,7 +169,7 @@ export function ServicesPage() {
                 ))}
               </ul>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Soft fade into the services section below */}

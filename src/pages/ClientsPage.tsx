@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
   Building2,
@@ -34,7 +34,7 @@ const getCategoryIcon = (category: string) => {
   if (norm.includes('BANK')) return <Landmark size={13} className="shrink-0 text-indigo-500" />;
   if (norm.includes('COMMERCE') || norm.includes('SOFTWARE')) return <Cpu size={13} className="shrink-0 text-cyan-500" />;
   if (norm.includes('RETAIL')) return <ShoppingCart size={13} className="shrink-0 text-rose-500" />;
-  return <Building2 size={13} className="shrink-0 text-[#00A8E8]" />;
+  return <Building2 size={13} className="shrink-0 text-brand" />;
 };
 
 // Fine-tuned individual logo sizing for visual balance inside normalized cards
@@ -121,7 +121,7 @@ function MarqueeRow({ clients, direction, durationSec, onSelectClient }: Marquee
                   onClick={() => onSelectClient(client)}
                   title={`${client.name} · ${client.category}`}
                   aria-label={hidden ? undefined : `${client.name}, ${client.category}. View details`}
-                  className="group relative flex h-[72px] w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 shadow-[0_6px_18px_-8px_rgba(11,37,69,0.18)] transition-[border-color,box-shadow] duration-200 hover:border-[#00A8E8]/60 hover:shadow-[0_14px_30px_-10px_rgba(0,168,232,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] dark:border-white/10 dark:bg-[#071324] sm:h-[84px] sm:w-[176px]"
+                  className="group relative flex h-[72px] w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 shadow-[0_6px_18px_-8px_rgba(11,37,69,0.18)] transition-[border-color,box-shadow] duration-200 hover:border-brand/60 hover:shadow-[0_14px_30px_-10px_rgba(0,168,232,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-ink-600 sm:h-[84px] sm:w-[176px]"
                 >
                   <img
                     src={client.logo}
@@ -132,7 +132,7 @@ function MarqueeRow({ clients, direction, durationSec, onSelectClient }: Marquee
                     className={`block w-auto object-contain transition-[filter,opacity] duration-300 grayscale-[35%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 ${getLogoClass(client.name)}`}
                   />
                   {/* Category strip revealed on hover/focus */}
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-[#0B2545] py-1 text-center text-[9.5px] font-bold uppercase tracking-wider text-[#7DD8FF] transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-navy py-1 text-center text-[9.5px] font-bold uppercase tracking-wider text-[#7DD8FF] transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0">
                     {client.category}
                   </span>
                 </button>
@@ -160,66 +160,68 @@ function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) 
       <div aria-hidden="true" className="absolute inset-0 -z-10 pointer-events-none select-none">
         <img
           src={clientsHeroBg}
+          width={1024}
+          height={576}
           alt=""
           className="absolute inset-0 h-full w-full object-cover object-center"
           loading="eager"
           decoding="async"
           draggable={false}
         />
-        <div className="absolute inset-0 bg-white/40 dark:bg-[#060e1a]/80" />
+        <div className="absolute inset-0 bg-white/40 dark:bg-ink-800/80" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_35%,rgba(255,255,255,0.9),transparent_75%)] dark:bg-[radial-gradient(ellipse_50%_45%_at_50%_35%,rgba(6,14,26,0.9),transparent_75%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#f8fafc] to-transparent dark:from-[#060e1a]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-slate-50 to-transparent dark:from-ink-800" />
       </div>
 
       {/* Narrative */}
       <div className="relative mx-auto flex max-w-3xl flex-col items-center px-4 text-center">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="relative mb-6 flex items-center justify-center"
         >
-          <div aria-hidden="true" className="absolute -inset-5 rounded-full border border-dashed border-[#00A8E8]/35 animate-[footerRingSpin_50s_linear_infinite]" />
-          <div className="relative h-[96px] w-[96px] rounded-full bg-gradient-to-br from-[#00A8E8] via-[#0B2545] to-[#5FD0FF] p-[3px] shadow-[0_16px_40px_-12px_rgba(11,37,69,0.45)] sm:h-[116px] sm:w-[116px]">
-            <div className="flex h-full w-full items-center justify-center rounded-full bg-white p-2.5 dark:bg-[#071324]">
-              <img src={shmLogo} alt="SHM Technologies" className="h-full w-full object-contain" />
+          <div aria-hidden="true" className="absolute -inset-5 rounded-full border border-dashed border-brand/35 animate-[footerRingSpin_50s_linear_infinite]" />
+          <div className="relative h-[96px] w-[96px] rounded-full bg-gradient-to-br from-brand via-navy to-[#5FD0FF] p-[3px] shadow-[0_16px_40px_-12px_rgba(11,37,69,0.45)] sm:h-[116px] sm:w-[116px]">
+            <div className="flex h-full w-full items-center justify-center rounded-full bg-white p-2.5 dark:bg-ink-600">
+              <img src={shmLogo} width={384} height={384} alt="SHM Technologies" className="h-full w-full object-contain" />
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
-        <motion.span
+        <m.span
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05 }}
-          className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/30 bg-white/90 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#0077A8] shadow-sm backdrop-blur-sm dark:bg-[#07111e]/90 dark:text-[#38bdf8]"
+          className="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-white/90 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#0077A8] shadow-sm backdrop-blur-sm dark:bg-ink-700/90 dark:text-brand-light"
         >
           <Sparkles size={13} aria-hidden="true" />
           Our Clients
-        </motion.span>
+        </m.span>
 
-        <motion.h1
+        <m.h1
           id="clients-heading"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 font-montserrat text-4xl font-extrabold leading-[1.1] tracking-tight text-[#0B2545] dark:text-white sm:text-5xl lg:text-[56px]"
+          className="mt-5 font-montserrat text-4xl font-extrabold leading-[1.1] tracking-tight text-navy dark:text-white sm:text-5xl lg:text-[56px]"
         >
           Trusted Across{' '}
-          <span className="bg-gradient-to-r from-[#00A8E8] to-[#0B2545] bg-clip-text text-transparent dark:from-[#38bdf8] dark:to-white">
+          <span className="bg-gradient-to-r from-brand to-navy bg-clip-text text-transparent dark:from-brand-light dark:to-white">
             Industries
           </span>
-        </motion.h1>
+        </m.h1>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.16 }}
           className="mt-4 max-w-xl text-base font-medium leading-relaxed text-slate-700 dark:text-slate-300 sm:text-lg"
         >
           Organizations across hospitality, banking, industry, finance, retail and technology.
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.22 }}
@@ -227,12 +229,12 @@ function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) 
         >
           <dl className="flex items-center gap-5 rounded-full border border-white/80 bg-white/80 px-6 py-2.5 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/5">
             <div className="flex items-baseline gap-1.5">
-              <dd className="font-montserrat text-xl font-extrabold text-[#0B2545] dark:text-white">{collaborationClientsData.length}+</dd>
+              <dd className="font-montserrat text-xl font-extrabold text-navy dark:text-white">{collaborationClientsData.length}+</dd>
               <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Clients</dt>
             </div>
             <div className="h-5 w-px bg-slate-200 dark:bg-white/10" aria-hidden="true" />
             <div className="flex items-baseline gap-1.5">
-              <dd className="font-montserrat text-xl font-extrabold text-[#0B2545] dark:text-white">{INDUSTRY_COUNT}</dd>
+              <dd className="font-montserrat text-xl font-extrabold text-navy dark:text-white">{INDUSTRY_COUNT}</dd>
               <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Industries</dt>
             </div>
           </dl>
@@ -240,7 +242,7 @@ function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) 
             <button
               type="button"
               onClick={onBrowse}
-              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0B2545] px-7 font-orbitron text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_10px_26px_-8px_rgba(11,37,69,0.6)] transition-colors duration-200 hover:bg-[#00A8E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2"
+              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-7 font-orbitron text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_10px_26px_-8px_rgba(11,37,69,0.6)] transition-colors duration-200 hover:bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             >
               Browse All Clients
               <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -248,17 +250,17 @@ function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) 
             <button
               type="button"
               onClick={onContact}
-              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0B2545]/20 bg-white/85 px-7 text-xs font-bold uppercase tracking-wider text-[#0B2545] backdrop-blur transition-colors duration-200 hover:border-[#00A8E8] hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8] focus-visible:ring-offset-2 dark:border-white/25 dark:bg-white/5 dark:text-white"
+              className="group inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-navy/20 bg-white/85 px-7 text-xs font-bold uppercase tracking-wider text-navy backdrop-blur transition-colors duration-200 hover:border-brand hover:text-[#0077A8] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 dark:border-white/25 dark:bg-white/5 dark:text-white"
             >
               Work With Us
               <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
             </button>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
       {/* Logo marquee: three rows, alternating directions and speeds */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -269,7 +271,7 @@ function ClientsHero({ onSelectClient, onBrowse, onContact }: ClientsHeroProps) 
         <MarqueeRow clients={MARQUEE_ROWS[0]} direction="left" durationSec={70} onSelectClient={onSelectClient} />
         <MarqueeRow clients={MARQUEE_ROWS[1]} direction="right" durationSec={85} onSelectClient={onSelectClient} />
         <MarqueeRow clients={MARQUEE_ROWS[2]} direction="left" durationSec={78} onSelectClient={onSelectClient} />
-      </motion.div>
+      </m.div>
     </section>
   );
 }
@@ -324,15 +326,15 @@ export function ClientsPage() {
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="w-full flex flex-col bg-[#f8fafc] dark:bg-[#060e1a] min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden">
+    <div className="w-full flex flex-col bg-slate-50 dark:bg-ink-800 min-h-screen text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden">
 
       {/* Background Subtle Tech Grid & Ambient Radial Glow */}
       <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,#00A8E808_1px,transparent_1px),linear-gradient(to_bottom,#00A8E808_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none"
+        className="absolute inset-0 bg-grid-brand bg-[size:36px_36px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute w-[800px] h-[800px] bg-[#00A8E8]/7 dark:bg-[#00A8E8]/12 rounded-full blur-[170px] top-4 left-1/2 -translate-x-1/2 pointer-events-none"
+        className="absolute w-[800px] h-[800px] bg-brand/7 dark:bg-brand/12 rounded-full blur-[170px] top-4 left-1/2 -translate-x-1/2 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -350,10 +352,10 @@ export function ClientsPage() {
 
         {/* Section Intro Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00A8E8]/10 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-3">
             <span>OUR CLIENT ECOSYSTEM</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0B2545] dark:text-white tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy dark:text-white tracking-tight mb-3">
             A Diverse Client Ecosystem
           </h2>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
@@ -374,8 +376,8 @@ export function ClientsPage() {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`cursor-pointer shrink-0 px-4 py-2.5 rounded-full text-xs font-bold font-orbitron tracking-wider transition-all duration-200 flex items-center gap-2 select-none ${isSelected
-                    ? 'bg-gradient-to-r from-[#0B2545] to-[#00A8E8] text-white shadow-md shadow-[#00A8E8]/20 scale-105'
-                    : 'bg-white dark:bg-[#07111e] text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/10 hover:border-[#00A8E8]/50 hover:bg-slate-50 dark:hover:bg-[#0d1e33]'
+                    ? 'bg-gradient-to-r from-navy to-brand text-white shadow-md shadow-brand/20 scale-105'
+                    : 'bg-white dark:bg-ink-700 text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/10 hover:border-brand/50 hover:bg-slate-50 dark:hover:bg-[#0d1e33]'
                     }`}
                 >
                   <span>{cat}</span>
@@ -398,7 +400,7 @@ export function ClientsPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search clients..."
-              className="w-full pl-9 pr-8 py-2.5 rounded-full text-xs font-medium bg-white dark:bg-[#07111e] border border-slate-200/90 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#00A8E8] focus:ring-2 focus:ring-[#00A8E8]/20 transition-all shadow-xs"
+              className="w-full pl-9 pr-8 py-2.5 rounded-full text-xs font-medium bg-white dark:bg-ink-700 border border-slate-200/90 dark:border-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all shadow-xs"
             />
             {searchQuery && (
               <button
@@ -414,14 +416,14 @@ export function ClientsPage() {
         {/* Live Filter Result Counter Strip */}
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-6 px-1">
           <div className="flex items-center gap-2 font-medium">
-            <SlidersHorizontal size={13} className="text-[#00A8E8]" />
+            <SlidersHorizontal size={13} className="text-brand" />
             <span>
-              Showing <strong className="text-[#0B2545] dark:text-white">{filteredClients.length}</strong> of{' '}
-              <strong className="text-[#0B2545] dark:text-white">{collaborationClientsData.length}</strong> organizations
+              Showing <strong className="text-navy dark:text-white">{filteredClients.length}</strong> of{' '}
+              <strong className="text-navy dark:text-white">{collaborationClientsData.length}</strong> organizations
             </span>
           </div>
           {searchQuery && (
-            <span className="text-[11px] text-[#00A8E8] font-bold">
+            <span className="text-[11px] text-brand font-bold">
               Matching query &ldquo;{searchQuery}&rdquo;
             </span>
           )}
@@ -430,7 +432,7 @@ export function ClientsPage() {
         {/* ========================================================================= */}
         {/* 3. COMPLETE 59-CLIENT MODULAR BRAND WALL (CHESSBOARD / EDITORIAL GRID)     */}
         {/* ========================================================================= */}
-        <motion.div
+        <m.div
           layout
           className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5"
         >
@@ -443,7 +445,7 @@ export function ClientsPage() {
               const logoStyle = getLogoClass(client.name);
 
               return (
-                <motion.div
+                <m.div
                   layout
                   key={client.id || client.name}
                   initial={{ opacity: 0, scale: 0.96 }}
@@ -452,16 +454,16 @@ export function ClientsPage() {
                   transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   onClick={() => setSelectedClient(client)}
                   className={`group relative rounded-2xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 cursor-pointer select-none border ${isNavy
-                    ? 'bg-gradient-to-br from-[#0B2545] to-[#071324] border-[#00A8E8]/30 hover:border-[#00A8E8] text-white shadow-sm hover:shadow-xl hover:shadow-[#00A8E8]/15 hover:-translate-y-1.5'
+                    ? 'bg-gradient-to-br from-navy to-ink-600 border-brand/30 hover:border-brand text-white shadow-sm hover:shadow-xl hover:shadow-brand/15 hover:-translate-y-1.5'
                     : isIceBlue
-                      ? 'bg-[#f0f7ff] dark:bg-[#07192f] border-sky-200/90 dark:border-sky-800/40 hover:border-[#00A8E8] text-[#0B2545] dark:text-white shadow-xs hover:shadow-xl hover:-translate-y-1.5'
-                      : 'bg-white dark:bg-[#07111e] border-slate-200/90 dark:border-white/10 hover:border-[#00A8E8] text-[#0B2545] dark:text-white shadow-xs hover:shadow-xl hover:-translate-y-1.5'
+                      ? 'bg-[#f0f7ff] dark:bg-[#07192f] border-sky-200/90 dark:border-sky-800/40 hover:border-brand text-navy dark:text-white shadow-xs hover:shadow-xl hover:-translate-y-1.5'
+                      : 'bg-white dark:bg-ink-700 border-slate-200/90 dark:border-white/10 hover:border-brand text-navy dark:text-white shadow-xs hover:shadow-xl hover:-translate-y-1.5'
                     }`}
                 >
                   {/* Top Bar: Category Pill + Domain Icon */}
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-orbitron font-bold uppercase tracking-wider ${isNavy
-                      ? 'bg-white/15 text-[#38bdf8]'
+                      ? 'bg-white/15 text-brand-light'
                       : isIceBlue
                         ? 'bg-sky-100 dark:bg-sky-900/40 text-[#0077b6] dark:text-sky-300'
                         : 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300'
@@ -470,7 +472,7 @@ export function ClientsPage() {
                       <span className="truncate">{client.category}</span>
                     </div>
 
-                    <div className={`w-2 h-2 rounded-full transition-transform group-hover:scale-125 ${isNavy ? 'bg-[#00A8E8]' : 'bg-emerald-500'
+                    <div className={`w-2 h-2 rounded-full transition-transform group-hover:scale-125 ${isNavy ? 'bg-brand' : 'bg-emerald-500'
                       }`} />
                   </div>
 
@@ -490,7 +492,7 @@ export function ClientsPage() {
                     ) : (
                       <div className="w-full h-full flex items-center justify-center px-2 text-center">
                         <div className="inline-flex items-center gap-1.5 opacity-85 group-hover:opacity-100 transition-opacity">
-                          <Building2 size={18} className={isNavy ? 'text-[#38BDF8]' : 'text-[#00A8E8]'} />
+                          <Building2 size={18} className={isNavy ? 'text-brand-light' : 'text-brand'} />
                           <span className="font-orbitron font-extrabold text-[12px] tracking-wider uppercase line-clamp-1">
                             {client.name}
                           </span>
@@ -501,7 +503,7 @@ export function ClientsPage() {
 
                   {/* Bottom Footer: Client Name & Verified Tag */}
                   <div className="mt-3 pt-2.5 border-t border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2">
-                    <h3 className={`font-bold text-xs sm:text-[12.5px] leading-tight truncate ${isNavy ? 'text-white' : 'text-[#0B2545] dark:text-white'
+                    <h3 className={`font-bold text-xs sm:text-[12.5px] leading-tight truncate ${isNavy ? 'text-white' : 'text-navy dark:text-white'
                       }`}>
                       {client.name}
                     </h3>
@@ -509,17 +511,17 @@ export function ClientsPage() {
                       SST Network
                     </span>
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </AnimatePresence>
-        </motion.div>
+        </m.div>
 
         {/* Empty State when Search has No Matches */}
         {filteredClients.length === 0 && (
-          <div className="text-center py-16 px-4 bg-white dark:bg-[#07111e] rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs max-w-md mx-auto my-8">
+          <div className="text-center py-16 px-4 bg-white dark:bg-ink-700 rounded-3xl border border-slate-200/90 dark:border-white/10 shadow-xs max-w-md mx-auto my-8">
             <Building2 size={36} className="text-slate-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-[#0B2545] dark:text-white mb-1">
+            <h3 className="text-base font-bold text-navy dark:text-white mb-1">
               No matching organizations found
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
@@ -530,7 +532,7 @@ export function ClientsPage() {
                 setSearchQuery('');
                 setSelectedCategory('ALL');
               }}
-              className="cursor-pointer px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#0B2545] to-[#00A8E8] shadow-sm"
+              className="cursor-pointer px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-navy to-brand shadow-sm"
             >
               Reset Filters
             </button>
@@ -544,12 +546,12 @@ export function ClientsPage() {
       <AnimatePresence>
         {selectedClient && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.95, y: 15 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 15 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-lg bg-white dark:bg-[#07111e] border border-slate-200 dark:border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg bg-white dark:bg-ink-700 border border-slate-200 dark:border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden"
             >
               {/* Close Button */}
               <button
@@ -561,7 +563,7 @@ export function ClientsPage() {
               </button>
 
               {/* Modal Category Pill */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#00A8E8]/10 text-[#00A8E8] text-xs font-bold font-orbitron tracking-wider uppercase mb-4">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-bold font-orbitron tracking-wider uppercase mb-4">
                 {getCategoryIcon(selectedClient.category)}
                 <span>{selectedClient.category}</span>
               </div>
@@ -578,7 +580,7 @@ export function ClientsPage() {
               )}
 
               {/* Client Name & Verification */}
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2545] dark:text-white tracking-tight mb-2">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-navy dark:text-white tracking-tight mb-2">
                 {selectedClient.name}
               </h3>
 
@@ -616,7 +618,7 @@ export function ClientsPage() {
                     setSelectedClient(null);
                     navigate('/contact');
                   }}
-                  className="cursor-pointer flex-1 py-3 px-5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#0B2545] to-[#00A8E8] hover:from-[#081d37] hover:to-[#00b4f0] shadow-md transition-all flex items-center justify-center gap-2"
+                  className="cursor-pointer flex-1 py-3 px-5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-navy to-brand hover:from-[#081d37] hover:to-[#00b4f0] shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <span>Discuss a Similar Solution</span>
                   <ArrowRight size={14} />
@@ -628,7 +630,7 @@ export function ClientsPage() {
                   Close
                 </button>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         )}
       </AnimatePresence>
@@ -636,15 +638,15 @@ export function ClientsPage() {
       {/* ========================================================================= */}
       {/* 5. BOTTOM CALL-TO-ACTION SECTION                                          */}
       {/* ========================================================================= */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#f0f7ff]/40 to-[#f8fafc] dark:from-[#060e1a] dark:via-[#071324] dark:to-[#060e1a] border-t border-slate-200/80 dark:border-white/10 relative z-10">
+      <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-[#f0f7ff]/40 to-slate-50 dark:from-ink-800 dark:via-ink-600 dark:to-ink-800 border-t border-slate-200/80 dark:border-white/10 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-xs font-bold font-orbitron tracking-widest uppercase mb-4">
-            <Sparkles size={13} className="text-[#00A8E8]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand/10 border border-brand/30 text-brand text-xs font-bold font-orbitron tracking-widest uppercase mb-4">
+            <Sparkles size={13} className="text-brand" />
             <span>ENTERPRISE COLLABORATION</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#0B2545] dark:text-white tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy dark:text-white tracking-tight mb-3">
             Building Something for Your Industry?
           </h2>
 
@@ -655,10 +657,10 @@ export function ClientsPage() {
           <div className="flex justify-center">
             <button
               onClick={() => navigate('/contact')}
-              className="group cursor-pointer px-7 sm:px-9 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#0B2545] via-[#092c57] to-[#00A8E8] hover:from-[#081d37] hover:to-[#00b4f0] border border-[#0B2545]/20 shadow-[0_4px_20px_rgba(0,168,232,0.25)] hover:shadow-[0_6px_25px_rgba(0,168,232,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+              className="group cursor-pointer px-7 sm:px-9 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-navy via-[#092c57] to-brand hover:from-[#081d37] hover:to-[#00b4f0] border border-navy/20 shadow-[0_4px_20px_rgba(0,168,232,0.25)] hover:shadow-[0_6px_25px_rgba(0,168,232,0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
             >
               <span>GET FREE CONSULTATION</span>
-              <ArrowRight size={16} className="text-[#00A8E8] group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight size={16} className="text-brand group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </div>

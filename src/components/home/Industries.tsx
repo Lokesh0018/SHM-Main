@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Card } from '../ui/Card';
 import { 
   Heart, Landmark, Factory, ShoppingCart, 
@@ -18,70 +18,70 @@ interface IndustryItem {
 export function Industries() {
   const staticIndustriesList: IndustryItem[] = [
     {
-      icon: <Heart size={20} className="text-[#00A8E8]" />,
+      icon: <Heart size={20} className="text-brand" />,
       title: "Healthcare",
       desc: "HIPAA-compliant hospital databases, custom patient portals, and automated scheduling systems.",
       image: "/images/stock/industry-healthcare.webp",
       tag: "HIPAA Compliant"
     },
     {
-      icon: <Landmark size={20} className="text-[#0B2545]" />,
+      icon: <Landmark size={20} className="text-navy" />,
       title: "Finance",
       desc: "Robust banking applications, custom transaction logs, and end-to-end payment encryption.",
       image: "/images/stock/industry-finance.webp",
       tag: "Bank-Grade Cyber"
     },
     {
-      icon: <Factory size={20} className="text-[#00A8E8]" />,
+      icon: <Factory size={20} className="text-brand" />,
       title: "Manufacturing",
       desc: "ERP platforms coordinating supply chains, tracking materials, and automating invoices.",
       image: "/images/stock/industry-manufacturing.webp",
       tag: "Smart ERP"
     },
     {
-      icon: <ShoppingCart size={20} className="text-[#0B2545]" />,
+      icon: <ShoppingCart size={20} className="text-navy" />,
       title: "Retail",
       desc: "High-yield e-commerce systems, inventory control logs, and loyalty database management.",
       image: "/images/stock/industry-retail.webp",
       tag: "High-Yield Commerce"
     },
     {
-      icon: <GraduationCap size={20} className="text-[#00A8E8]" />,
+      icon: <GraduationCap size={20} className="text-brand" />,
       title: "Education",
       desc: "Secure portals for student files, grading systems, and custom intranet platforms.",
       image: "/images/stock/industry-education.webp",
       tag: "EdTech Portals"
     },
     {
-      icon: <Building2 size={20} className="text-[#0B2545]" />,
+      icon: <Building2 size={20} className="text-navy" />,
       title: "Government",
       desc: "Highly-secure localized municipal systems, public portals, and cloud configurations.",
       image: "/images/stock/industry-government.webp",
       tag: "Civic Security"
     },
     {
-      icon: <Hotel size={20} className="text-[#00A8E8]" />,
+      icon: <Hotel size={20} className="text-brand" />,
       title: "Hospitality",
       desc: "Hotel property management software, secure online booking, and remote network setups.",
       image: "/images/stock/industry-hospitality.webp",
       tag: "PMS Systems"
     },
     {
-      icon: <Building size={20} className="text-[#0B2545]" />,
+      icon: <Building size={20} className="text-navy" />,
       title: "Real Estate",
       desc: "Interactive property portals, contract sign dashboards, and automated lead processing.",
       image: "/images/stock/industry-real-estate.webp",
       tag: "Smart CRM"
     },
     {
-      icon: <Truck size={20} className="text-[#00A8E8]" />,
+      icon: <Truck size={20} className="text-brand" />,
       title: "Logistics",
       desc: "Live transport tracking maps, fleet dashboard monitors, and database synchronization.",
       image: "/images/stock/industry-logistics.webp",
       tag: "Fleet Tracking"
     },
     {
-      icon: <Zap size={20} className="text-[#0B2545]" />,
+      icon: <Zap size={20} className="text-navy" />,
       title: "Startups",
       desc: "Next-gen MVP software, custom database planning, and scalability blueprints.",
       image: "/images/stock/team-collaboration-1200.webp",
@@ -94,17 +94,17 @@ export function Industries() {
   return (
     <section className="relative py-24 md:py-32 px-6 bg-white overflow-hidden border-t border-slate-200">
       {/* Ambient background glows */}
-      <div className="absolute w-[450px] h-[450px] bg-[#00A8E8]/5 rounded-full blur-[120px] top-1/3 right-0 pointer-events-none" />
-      <div className="absolute w-[400px] h-[400px] bg-[#0B2545]/5 rounded-full blur-[100px] bottom-10 left-10 pointer-events-none" />
+      <div className="absolute w-[450px] h-[450px] bg-brand/5 rounded-full blur-[120px] top-1/3 right-0 pointer-events-none" />
+      <div className="absolute w-[400px] h-[400px] bg-navy/5 rounded-full blur-[100px] bottom-10 left-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
         <div className="max-w-3xl text-left mb-16">
-          <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase block mb-3">
+          <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase block mb-3">
             Industries We Serve
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B2545] mb-4 leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy mb-4 leading-tight">
             Empowering Modern Business Sectors
           </h2>
           <p className="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
@@ -162,7 +162,7 @@ function IndustryCard({ industry, index }: { industry: IndustryItem; index: numb
   };
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -179,15 +179,17 @@ function IndustryCard({ industry, index }: { industry: IndustryItem; index: numb
         }}
         className="w-full h-full"
       >
-        <Card className="group flex flex-col justify-between w-full h-full relative transition-all duration-300 border border-slate-200 hover:border-[#00A8E8] bg-white shadow-sm hover:shadow-2xl overflow-hidden !p-0 rounded-2xl">
+        <Card className="group flex flex-col justify-between w-full h-full relative transition-all duration-300 border border-slate-200 hover:border-brand bg-white shadow-sm hover:shadow-2xl overflow-hidden !p-0 rounded-2xl">
           {/* Top Cyan Accent Line on Hover */}
-          <div className="w-full h-[3px] bg-gradient-to-r from-[#00A8E8] via-[#0B2545] to-[#00A8E8] scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+          <div className="w-full h-[3px] bg-gradient-to-r from-brand via-navy to-brand scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
 
           {/* Clean High-Def Image Banner (NO White Fade Overlay) */}
           <div className="relative h-40 w-full overflow-hidden bg-slate-900">
             {industry.image ? (
-              <img 
-                src={industry.image} 
+              <img loading="lazy" decoding="async" 
+                src={industry.image}
+                    width={1200}
+                    height={800} 
                 alt={industry.title} 
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 opacity-95 group-hover:opacity-100"
               />
@@ -200,7 +202,7 @@ function IndustryCard({ industry, index }: { industry: IndustryItem; index: numb
             <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent pointer-events-none" />
 
             {/* Tag Badge */}
-            <span className="absolute top-2.5 right-2.5 font-orbitron text-[9px] font-bold text-[#0B2545] bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-slate-200 shadow-md uppercase tracking-wider group-hover:border-[#00A8E8] transition-colors">
+            <span className="absolute top-2.5 right-2.5 font-orbitron text-[9px] font-bold text-navy bg-white/90 backdrop-blur-md px-2 py-0.5 rounded-full border border-slate-200 shadow-md uppercase tracking-wider group-hover:border-brand transition-colors">
               {industry.tag}
             </span>
           </div>
@@ -209,10 +211,10 @@ function IndustryCard({ industry, index }: { industry: IndustryItem; index: numb
           <div className="p-5 flex flex-col justify-between flex-grow">
             <div>
               <div className="flex items-center gap-2.5 mb-2.5">
-                <div className="p-2 rounded-lg bg-slate-100 border border-slate-200/60 shrink-0 group-hover:border-[#00A8E8] transition-colors shadow-sm">
+                <div className="p-2 rounded-lg bg-slate-100 border border-slate-200/60 shrink-0 group-hover:border-brand transition-colors shadow-sm">
                   {industry.icon}
                 </div>
-                <h3 className="font-montserrat font-extrabold text-base text-[#0B2545] group-hover:text-[#00A8E8] transition-colors leading-snug">
+                <h3 className="font-montserrat font-extrabold text-base text-navy group-hover:text-brand transition-colors leading-snug">
                   {industry.title}
                 </h3>
               </div>
@@ -224,7 +226,7 @@ function IndustryCard({ industry, index }: { industry: IndustryItem; index: numb
           </div>
         </Card>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

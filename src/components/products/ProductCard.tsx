@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   ArrowRight,
   Check,
@@ -17,7 +17,7 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
   const isDark = product.cardTheme === 'dark';
 
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
@@ -46,6 +46,8 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
         <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] border border-[#D7E9F5] bg-[#EAF5FB]">
           <img
             src={product.heroImage}
+                width={product.heroImageWidth}
+                height={product.heroImageHeight}
             alt={`${product.name} preview`}
             loading="lazy"
             decoding="async"
@@ -145,7 +147,7 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
           </div>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 

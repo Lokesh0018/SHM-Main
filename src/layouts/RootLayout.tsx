@@ -7,6 +7,7 @@ import { Navbar } from '../components/common/Navbar';
 import { Footer } from '../components/common/Footer';
 import { Loader } from '../components/common/Loader';
 import { WhatsAppWidget } from '../components/common/WhatsAppWidget';
+import { ROUTE_META, usePageMeta } from '../hooks/usePageMeta';
 
 /**
  * RootLayout defines the master template.
@@ -15,6 +16,8 @@ import { WhatsAppWidget } from '../components/common/WhatsAppWidget';
 export function RootLayout() {
   const [isLoading, setIsLoading] = useState(() => {
     try {
+      // Skip the intro for reduced-motion users; otherwise show it once per session
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       return !sessionStorage.getItem('shm_visited');
     } catch {
       return false;
@@ -24,6 +27,11 @@ export function RootLayout() {
 
   // Activate Lenis smooth scroll on all routed pages
   useLenis();
+
+  // Per-page title/description for fixed routes (product detail pages set their own;
+  // aliases like /our-clients map to their canonical page)
+  const metaPath = location.pathname === '/our-clients' ? '/clients' : location.pathname === '/our-gallery' ? '/gallery' : location.pathname;
+  usePageMeta(ROUTE_META[metaPath] ?? null, metaPath);
 
   // Automatically reset window scroll position immediately before paint on route change
   useLayoutEffect(() => {
@@ -46,7 +54,7 @@ export function RootLayout() {
   }, [isLoading]);
 
   return (
-    <div className="relative min-h-screen bg-[#F8FAFC] text-[#0B2545] flex flex-col overflow-x-hidden">
+    <div className="relative min-h-screen bg-slate-50 text-navy flex flex-col overflow-x-hidden">
       {/* Page content mounts immediately so it loads in parallel with the intro;
           the loader is just an overlay on top that fades out (first visit per session only). */}
       <div className="flex flex-col min-h-screen w-full relative z-10">

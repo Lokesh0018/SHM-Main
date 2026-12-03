@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, CheckCircle2, Workflow, ShieldCheck } from 'lucide-react';
 import type { ProductData } from '../../data/productsData';
 
@@ -70,7 +70,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
         className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden p-3 sm:p-5 lg:p-8"
       >
         {/* Full-screen Backdrop */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -80,7 +80,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
         />
 
         {/* Modal Dialog Card Shell */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 18, scale: 0.975 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.975 }}
@@ -161,6 +161,8 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-[#D7EAF6] bg-[#EAF5FB] shadow-[0_12px_30px_rgba(8,43,85,0.08)]">
                   <img
                     src={product.heroImage}
+                width={product.heroImageWidth}
+                height={product.heroImageHeight}
                     alt={product.name}
                     className="h-full w-full object-cover"
                   />
@@ -243,7 +245,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
               Get Free Consultation
             </button>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </AnimatePresence>,
     document.body

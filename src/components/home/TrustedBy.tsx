@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { CLIENT_LOGOS, type ClientLogo } from '../../data/clientsData';
 
 const getLogoSize = (name: string): string => {
@@ -37,7 +37,7 @@ function TiltLogo({ client, onError, hasError }: {
   }, [mouseX, mouseY]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
@@ -47,10 +47,10 @@ function TiltLogo({ client, onError, hasError }: {
     >
 
       {/* Glass border that appears on hover */}
-      <div className="absolute inset-0 rounded-2xl border border-transparent group-hover:border-[#00A8E8]/25 dark:group-hover:border-[#00A8E8]/20 transition-[border-color] duration-300" />
+      <div className="absolute inset-0 rounded-2xl border border-transparent group-hover:border-brand/25 dark:group-hover:border-brand/20 transition-[border-color] duration-300" />
 
       {/* Bottom accent line */}
-      <div className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#00A8E8] to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center" />
+      <div className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-transparent via-brand to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center" />
 
       {!hasError ? (
         <img
@@ -65,7 +65,7 @@ function TiltLogo({ client, onError, hasError }: {
           {client.name}
         </span>
       )}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -83,7 +83,7 @@ export function TrustedBy() {
   return (
     <section
       id="trusted-by"
-      className="py-12 sm:py-16 md:py-20 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden relative transition-colors duration-300"
+      className="py-12 sm:py-16 md:py-20 bg-slate-50 dark:bg-ink-800 overflow-hidden relative transition-colors duration-300"
     >
       <style>{`
         @keyframes slideLeft {
@@ -140,11 +140,11 @@ export function TrustedBy() {
 
       {/* Section header — centered, minimal */}
       <div className="text-center mb-10 sm:mb-12 md:mb-14 px-4">
-        <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-[#00A8E8] dark:text-[#00A8E8]/80 uppercase mb-2">
+        <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] text-brand dark:text-brand/80 uppercase mb-2">
           Our Network
         </p>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#0B2545] dark:text-white tracking-tight">
-          Trusted by <span className="text-[#00A8E8]">60+</span> enterprises worldwide
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-navy dark:text-white tracking-tight">
+          Trusted by <span className="text-brand">60+</span> enterprises worldwide
         </h2>
       </div>
 

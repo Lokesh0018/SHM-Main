@@ -14,6 +14,11 @@ if (typeof window !== 'undefined') {
   window.scrollTo(0, 0);
 }
 
+// Landing on the home page: start fetching its (lazy) chunk right away, in parallel with React booting
+if (typeof window !== 'undefined' && window.location.pathname === '/') {
+  void import('./pages/Home');
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

@@ -26,7 +26,7 @@ export function Card({
         sweep ? 'sweep-container' : ''
       } ${
         hoverGlow 
-          ? 'hover:border-[#00A8E8]/50 hover:shadow-[0_12px_35px_0_rgba(11,37,69,0.12)]' 
+          ? 'hover:border-brand/50 hover:shadow-[0_12px_35px_0_rgba(11,37,69,0.12)]' 
           : ''
       } ${className}`}
     >

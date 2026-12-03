@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 import { Card } from '../ui/Card';
 
@@ -15,20 +15,20 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
     <Card className="!p-0 overflow-hidden bg-white border-slate-200 shadow-sm" hoverGlow={false} sweep={false}>
       <button 
         onClick={onToggle}
-        className="w-full p-6 md:p-8 flex items-center justify-between gap-4 select-none cursor-pointer text-left focus:outline-none focus:bg-slate-50 focus:ring-1 focus:ring-[#00A8E8]/30"
+        className="w-full p-6 md:p-8 flex items-center justify-between gap-4 select-none cursor-pointer text-left focus:outline-none focus:bg-slate-50 focus:ring-1 focus:ring-brand/30"
         aria-expanded={isOpen}
       >
-        <h3 className="font-montserrat font-extrabold text-base md:text-lg text-[#0B2545]">
+        <h3 className="font-montserrat font-extrabold text-base md:text-lg text-navy">
           {question}
         </h3>
-        <span className="p-1.5 rounded bg-slate-100 text-[#0B2545] shrink-0" aria-hidden="true">
+        <span className="p-1.5 rounded bg-slate-100 text-navy shrink-0" aria-hidden="true">
           {isOpen ? <Minus size={16} /> : <Plus size={16} />}
         </span>
       </button>
 
       <AnimatePresence initial={false}>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -37,7 +37,7 @@ function FAQItem({ question, answer, isOpen, onToggle }: FAQItemProps) {
             <div className="px-6 md:px-8 pb-6 md:pb-8 text-left text-sm md:text-base text-slate-700 border-t border-slate-100 pt-4 leading-relaxed font-normal">
               {answer}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </Card>
@@ -78,16 +78,16 @@ export function FAQ() {
   return (
     <section className="relative py-24 md:py-32 px-6 bg-white overflow-hidden border-t border-slate-200">
       {/* Background glow shadow */}
-      <div className="absolute w-[400px] h-[400px] bg-[#00A8E8]/5 rounded-full blur-[100px] -bottom-40 left-10 pointer-events-none" />
+      <div className="absolute w-[400px] h-[400px] bg-brand/5 rounded-full blur-[100px] -bottom-40 left-10 pointer-events-none" />
 
       <div className="max-w-4xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-20">
-          <span className="font-orbitron font-extrabold text-xs tracking-widest text-[#00A8E8] uppercase block mb-3">
+          <span className="font-orbitron font-extrabold text-xs tracking-widest text-brand uppercase block mb-3">
             Questions &amp; Answers
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0B2545] mb-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-navy mb-6">
             Frequently Asked Questions
           </h2>
           <p className="text-slate-700 font-medium max-w-xl mx-auto">

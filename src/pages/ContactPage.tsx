@@ -71,15 +71,15 @@ export const contactHeroContent = {
  */
 export function ContactPage() {
   return (
-    <div className="w-full flex flex-col bg-[#f4f9fd] dark:bg-[#060e1a] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden font-sans">
+    <div className="w-full flex flex-col bg-[#f4f9fd] dark:bg-ink-800 text-slate-900 dark:text-slate-100 transition-colors duration-300 relative overflow-hidden font-sans">
       
       {/* Subtle Background Grid & Glow */}
       <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,#00A8E808_1px,transparent_1px),linear-gradient(to_bottom,#00A8E808_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none"
+        className="absolute inset-0 bg-grid-brand bg-[size:36px_36px] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute w-[800px] h-[800px] bg-[#00A8E8]/7 dark:bg-[#00A8E8]/10 rounded-full blur-[180px] top-10 left-1/3 -translate-x-1/2 pointer-events-none"
+        className="absolute w-[800px] h-[800px] bg-brand/7 dark:bg-brand/10 rounded-full blur-[180px] top-10 left-1/3 -translate-x-1/2 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -93,6 +93,8 @@ export function ContactPage() {
         {/* Background photo */}
         <img
           src={contactHeroBg}
+          width={1671}
+          height={941}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 -z-20 h-full w-full select-none object-cover object-[68%_center] lg:object-[60%_center]"
@@ -107,17 +109,17 @@ export function ContactPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#06101f]/95 via-[#06101f]/75 to-[#06101f]/10 lg:via-[#06101f]/60 lg:to-transparent" />
           <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#06101f]/60 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#06101f]/80 to-transparent" />
-          <div className="absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-[#00A8E8]/15 blur-[120px]" />
+          <div className="absolute -left-24 top-1/3 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[120px]" />
         </div>
 
         <div className="relative mx-auto w-full max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pt-36 lg:px-8 lg:pb-20 lg:pt-40">
           <div className="flex max-w-2xl flex-col items-start text-left">
 
             {/* Eyebrow */}
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#00A8E8]/40 bg-[#00A8E8]/15 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#7DD8FF] backdrop-blur-md">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand/40 bg-brand/15 px-4 py-1.5 font-orbitron text-[11px] font-bold uppercase tracking-widest text-[#7DD8FF] backdrop-blur-md">
               <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#00A8E8] opacity-60 motion-safe:animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00A8E8]" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-brand opacity-60 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
               </span>
               {contactHeroContent.eyebrow}
             </span>
@@ -129,7 +131,7 @@ export function ContactPage() {
             >
               {contactHeroContent.title.line1}{' '}
               <span className="sm:block">{contactHeroContent.title.line2}</span>{' '}
-              <span className="bg-gradient-to-r from-[#5FD0FF] to-[#00A8E8] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#5FD0FF] to-brand bg-clip-text text-transparent">
                 {contactHeroContent.title.accent}
               </span>
             </h1>
@@ -144,7 +146,7 @@ export function ContactPage() {
               <button
                 type="button"
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#00A8E8] px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#04223F] shadow-[0_10px_28px_-8px_rgba(0,168,232,0.7)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101f]"
+                className="group inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-brand px-8 font-orbitron text-xs font-extrabold uppercase tracking-wider text-[#04223F] shadow-[0_10px_28px_-8px_rgba(0,168,232,0.7)] transition-colors duration-200 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#06101f]"
               >
                 Send a Message
                 <ArrowDown size={16} className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
@@ -168,13 +170,13 @@ export function ContactPage() {
                     href={action.href}
                     target={action.target}
                     rel={action.rel}
-                    className="group flex h-full items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-colors duration-200 hover:border-[#00A8E8]/60 hover:bg-white/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00A8E8]"
+                    className="group flex h-full items-center gap-3.5 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md transition-colors duration-200 hover:border-brand/60 hover:bg-white/[0.12] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   >
                     <span
                       className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${
                         action.icon === 'chat'
                           ? 'border-emerald-400/35 bg-emerald-400/15 text-emerald-300'
-                          : 'border-[#00A8E8]/35 bg-[#00A8E8]/15 text-[#7DD8FF]'
+                          : 'border-brand/35 bg-brand/15 text-[#7DD8FF]'
                       }`}
                     >
                       {action.icon === 'mail' && <Mail size={19} aria-hidden="true" />}
@@ -199,7 +201,7 @@ export function ContactPage() {
                 Typically replies within 24 hours
               </span>
               <span className="inline-flex items-center gap-2 font-orbitron text-[11px] font-bold uppercase tracking-widest text-slate-400">
-                <span className="h-[2px] w-5 bg-[#00A8E8]" aria-hidden="true" />
+                <span className="h-[2px] w-5 bg-brand" aria-hidden="true" />
                 People · Technology · Impact
               </span>
             </div>

@@ -1,5 +1,5 @@
 import React, { useRef, useState, useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface MagnetProps {
   children: React.ReactNode;
@@ -42,7 +42,7 @@ export function Magnet({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={magnetRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -51,7 +51,7 @@ export function Magnet({
       className={`inline-block ${className}`}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 

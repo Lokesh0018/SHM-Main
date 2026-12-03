@@ -29,7 +29,7 @@ export function Home() {
   }, []);
 
   return (
-    <div className="w-full flex flex-col bg-[#F8FAFC] text-[#0B2545] transition-colors duration-300">
+    <div className="w-full flex flex-col bg-slate-50 text-navy transition-colors duration-300">
       {/* Hero fold with 3D Globe */}
       <Hero />
 

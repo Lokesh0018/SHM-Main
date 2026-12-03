@@ -88,8 +88,8 @@ export function ErrorPage() {
     >
       {/* Ambient brand glow + grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-[#00A8E8]/20 blur-[120px]" />
-        <div className="absolute bottom-0 right-0 h-[320px] w-[320px] rounded-full bg-[#0B2545]/10 blur-[100px] dark:bg-[#06B6D4]/10" />
+        <div className="absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]" />
+        <div className="absolute bottom-0 right-0 h-[320px] w-[320px] rounded-full bg-navy/10 blur-[100px] dark:bg-[#06B6D4]/10" />
         <div
           className="absolute inset-0 opacity-[0.35] dark:opacity-[0.12]"
           style={{
@@ -104,7 +104,7 @@ export function ErrorPage() {
 
       <header className="relative z-10 px-4 sm:px-8 pt-6">
         <a href="/" className="inline-flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan">
-          <img src="/logo-384.webp" alt="SHM Technologies home" className="h-9 w-auto" />
+          <img src="/logo-384.webp" width={384} height={370} alt="SHM Technologies home" className="h-9 w-auto" />
         </a>
       </header>
 
@@ -144,7 +144,7 @@ export function ErrorPage() {
               type="button"
               onClick={handleReload}
               disabled={isReloading}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#0B2545] bg-[#0B2545] px-6 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-colors duration-200 hover:border-[#00A8E8] hover:bg-[#00A8E8] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 disabled:cursor-wait disabled:opacity-70 dark:border-[#00A8E8] dark:bg-[#00A8E8] dark:text-[#040914]"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-navy bg-navy px-6 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-colors duration-200 hover:border-brand hover:bg-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan/50 disabled:cursor-wait disabled:opacity-70 dark:border-brand dark:bg-brand dark:text-[#040914]"
             >
               <RefreshCw className={`h-4 w-4 ${isReloading ? 'motion-safe:animate-spin' : ''}`} aria-hidden />
               {isReloading ? 'Reloading…' : 'Reload page'}

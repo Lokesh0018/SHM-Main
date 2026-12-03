@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   Layers, 
   Server, 
@@ -485,7 +485,7 @@ const CATEGORIES: TechCategory[] = [
     id: "frontend",
     name: "Frontend & Web",
     role: "High-performance reactive interfaces",
-    icon: <Layers size={18} className="text-[#00A8E8]" />,
+    icon: <Layers size={18} className="text-brand" />,
     techs: [
       { name: "React 19", logo: TechLogos.react },
       { name: "TypeScript", logo: TechLogos.typescript },
@@ -498,7 +498,7 @@ const CATEGORIES: TechCategory[] = [
     id: "backend",
     name: "Backend & APIs",
     role: "Scalable microservice architectures",
-    icon: <Server size={18} className="text-[#00A8E8]" />,
+    icon: <Server size={18} className="text-brand" />,
     techs: [
       { name: "Node.js", logo: TechLogos.nodejs },
       { name: "Go Services", logo: TechLogos.golang },
@@ -511,7 +511,7 @@ const CATEGORIES: TechCategory[] = [
     id: "mobile",
     name: "Mobile Engineering",
     role: "Native & cross-platform applications",
-    icon: <Smartphone size={18} className="text-[#00A8E8]" />,
+    icon: <Smartphone size={18} className="text-brand" />,
     techs: [
       { name: "Flutter", logo: TechLogos.flutter },
       { name: "React Native", logo: TechLogos.react },
@@ -523,7 +523,7 @@ const CATEGORIES: TechCategory[] = [
     id: "ai",
     name: "AI & Intelligence",
     role: "Neural engines & language models",
-    icon: <BrainCircuit size={18} className="text-[#00A8E8]" />,
+    icon: <BrainCircuit size={18} className="text-brand" />,
     techs: [
       { name: "LLM Pipelines", logo: TechLogos.llm },
       { name: "RAG Systems", logo: TechLogos.rag },
@@ -535,7 +535,7 @@ const CATEGORIES: TechCategory[] = [
     id: "cloud",
     name: "Cloud & Edge",
     role: "Multi-tenant cloud infrastructure",
-    icon: <Cloud size={18} className="text-[#00A8E8]" />,
+    icon: <Cloud size={18} className="text-brand" />,
     techs: [
       { name: "AWS Services", logo: TechLogos.aws },
       { name: "Docker", logo: TechLogos.docker },
@@ -547,7 +547,7 @@ const CATEGORIES: TechCategory[] = [
     id: "databases",
     name: "Databases & Storage",
     role: "High-throughput data storage",
-    icon: <Database size={18} className="text-[#00A8E8]" />,
+    icon: <Database size={18} className="text-brand" />,
     techs: [
       { name: "PostgreSQL", logo: TechLogos.postgresql },
       { name: "MySQL (PDO)", logo: TechLogos.mysql },
@@ -559,7 +559,7 @@ const CATEGORIES: TechCategory[] = [
     id: "security",
     name: "Cyber Defense",
     role: "Hardened security & compliance",
-    icon: <ShieldCheck size={18} className="text-[#00A8E8]" />,
+    icon: <ShieldCheck size={18} className="text-brand" />,
     techs: [
       { name: "OWASP Hardening", logo: TechLogos.owasp },
       { name: "Pen-testing", logo: TechLogos.pentest },
@@ -571,7 +571,7 @@ const CATEGORIES: TechCategory[] = [
     id: "devops",
     name: "DevOps & Automation",
     role: "Continuous delivery & sync pipelines",
-    icon: <Workflow size={18} className="text-[#00A8E8]" />,
+    icon: <Workflow size={18} className="text-brand" />,
     techs: [
       { name: "CI/CD Pipelines", logo: TechLogos.cicd },
       { name: "Terraform", logo: TechLogos.terraform },
@@ -726,15 +726,15 @@ export function TechStack() {
     return (
       <section 
         id="tech-stack" 
-        className="relative py-20 sm:py-24 md:py-28 px-4 sm:px-6 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden border-t border-slate-200/80 dark:border-white/10"
+        className="relative py-20 sm:py-24 md:py-28 px-4 sm:px-6 bg-slate-50 dark:bg-ink-800 overflow-hidden border-t border-slate-200/80 dark:border-white/10"
       >
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl text-left mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00A8E8]/30 bg-[#00A8E8]/10 text-[#00A8E8] text-xs font-extrabold font-orbitron tracking-widest uppercase mb-3.5">
-              <Sparkles size={12} className="text-[#00A8E8]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/30 bg-brand/10 text-brand text-xs font-extrabold font-orbitron tracking-widest uppercase mb-3.5">
+              <Sparkles size={12} className="text-brand" />
               <span>Technology Ecosystem</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3.5 leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white mb-3.5 leading-tight">
               Technologies We Build With
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-2xl">
@@ -743,14 +743,14 @@ export function TechStack() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {CATEGORIES.map((cat) => (
-              <div key={cat.id} className="w-full flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/90 dark:border-white/10 shadow-xs">
+              <div key={cat.id} className="w-full flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/90 dark:border-white/10 shadow-xs">
                 <div>
                   <div className="flex items-center gap-3 mb-3.5">
                     <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0">
                       {cat.icon}
                     </div>
                     <div>
-                      <h3 className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wider text-[#0B2545] dark:text-white uppercase">{cat.name}</h3>
+                      <h3 className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wider text-navy dark:text-white uppercase">{cat.name}</h3>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1">{cat.role}</p>
                     </div>
                   </div>
@@ -762,7 +762,7 @@ export function TechStack() {
                         type="button"
                         data-tech-chip={tech.name}
                         onClick={(e) => handleTechSelect(tech, e.currentTarget)}
-                        className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-[11px] sm:text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer hover:border-[#00A8E8]/50"
+                        className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-[11px] sm:text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer hover:border-brand/50"
                       >
                         <span className="shrink-0 flex items-center justify-center w-4 h-4" aria-hidden="true">{tech.logo}</span>
                         <span className="truncate">{tech.name}</span>
@@ -791,13 +791,13 @@ export function TechStack() {
     <section 
       ref={sectionRef}
       id="tech-stack" 
-      className="relative py-20 sm:py-24 md:py-28 px-4 sm:px-6 bg-[#f8fafc] dark:bg-[#060e1a] overflow-hidden border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300"
+      className="relative py-20 sm:py-24 md:py-28 px-4 sm:px-6 bg-slate-50 dark:bg-ink-800 overflow-hidden border-t border-slate-200/80 dark:border-white/10 transition-colors duration-300"
     >
       {/* ========================================================================= */}
       {/* ATMOSPHERIC BACKGROUND LAYERS                                             */}
       {/* ========================================================================= */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute top-1/4 -left-28 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] rounded-full bg-[#00A8E8]/5 dark:bg-[#00A8E8]/8 blur-[140px]" />
+        <div className="absolute top-1/4 -left-28 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] rounded-full bg-brand/5 dark:bg-brand/8 blur-[140px]" />
         <div className="absolute top-1/3 -right-28 w-[450px] sm:w-[600px] h-[450px] sm:h-[600px] rounded-full bg-indigo-500/5 dark:bg-indigo-500/7 blur-[140px]" />
         <div 
           className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
@@ -811,25 +811,25 @@ export function TechStack() {
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header */}
-        <motion.div 
+        <m.div 
           initial={{ opacity: 0, y: 15 }}
           animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl text-left mb-12 sm:mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#00A8E8]/30 bg-[#00A8E8]/10 text-[#00A8E8] text-xs font-extrabold font-orbitron tracking-widest uppercase mb-3.5">
-            <Sparkles size={12} className="text-[#00A8E8]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/30 bg-brand/10 text-brand text-xs font-extrabold font-orbitron tracking-widest uppercase mb-3.5">
+            <Sparkles size={12} className="text-brand" />
             <span>Technology Ecosystem</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B2545] dark:text-white mb-3.5 leading-tight font-montserrat">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy dark:text-white mb-3.5 leading-tight font-montserrat">
             Technologies We Build With
           </h2>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed max-w-2xl">
             We use proven technologies across web, mobile, AI, cloud, and enterprise engineering to build secure, scalable digital products.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* ========================================================================= */}
         {/* CARD CONTAINER: MASTER CARD -> SPLIT TO 8 CARDS                           */}
@@ -838,16 +838,16 @@ export function TechStack() {
           
           {/* Master Play Card (Visible initially and resets when leaving viewport) */}
           {!isAnimationComplete && (
-            <motion.div
+            <m.div
               initial={{ opacity: 1, scale: 1, y: 0 }}
               animate={isRevealed ? { opacity: 0, scale: 1.06, y: -15, pointerEvents: 'none' } : { opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 z-30 flex items-center justify-center pointer-events-none px-4"
             >
-              <div className="w-full max-w-[540px] p-7 sm:p-9 rounded-3xl bg-white/95 dark:bg-[#07111e]/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_25px_60px_-15px_rgba(0,168,232,0.25),0_0_35px_rgba(0,168,232,0.15)] text-center relative overflow-hidden flex flex-col items-center pointer-events-auto">
+              <div className="w-full max-w-[540px] p-7 sm:p-9 rounded-3xl bg-white/95 dark:bg-ink-700/95 backdrop-blur-2xl border border-slate-200/90 dark:border-white/15 shadow-[0_25px_60px_-15px_rgba(0,168,232,0.25),0_0_35px_rgba(0,168,232,0.15)] text-center relative overflow-hidden flex flex-col items-center pointer-events-auto">
                 
                 {/* Top ambient glow inside master card */}
-                <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-[#00A8E8]/25 blur-[60px] pointer-events-none" />
+                <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-brand/25 blur-[60px] pointer-events-none" />
 
                 {/* Floating Orbiting Tech Pills */}
                 <div className="flex flex-wrap justify-center gap-2 mb-5">
@@ -873,10 +873,10 @@ export function TechStack() {
 
                 {/* Central Title */}
                 <div className="mb-2.5">
-                  <span className="text-[11px] font-orbitron font-extrabold tracking-widest text-[#00A8E8] uppercase block mb-1">
+                  <span className="text-[11px] font-orbitron font-extrabold tracking-widest text-brand uppercase block mb-1">
                     CORE PLATFORMS
                   </span>
-                  <h3 className="text-3xl sm:text-4xl font-black font-orbitron tracking-tight bg-gradient-to-r from-[#0B2545] via-[#00A8E8] to-[#0B2545] dark:from-white dark:via-[#38bdf8] dark:to-white bg-clip-text text-transparent uppercase">
+                  <h3 className="text-3xl sm:text-4xl font-black font-orbitron tracking-tight bg-gradient-to-r from-navy via-brand to-navy dark:from-white dark:via-brand-light dark:to-white bg-clip-text text-transparent uppercase">
                     TECHNOLOGIES
                   </h3>
                 </div>
@@ -886,12 +886,12 @@ export function TechStack() {
                 </p>
 
                 {/* Bottom Visual Indicator */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00A8E8]/10 border border-[#00A8E8]/30 text-[#00A8E8] text-[10.5px] font-orbitron font-extrabold tracking-wider uppercase">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand/10 border border-brand/30 text-brand text-[10.5px] font-orbitron font-extrabold tracking-wider uppercase">
                   <span>DEPLOYED STACK</span>
-                  <ArrowRight size={13} className="text-[#00A8E8]" />
+                  <ArrowRight size={13} className="text-brand" />
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           )}
 
           {/* ========================================================================= */}
@@ -908,7 +908,7 @@ export function TechStack() {
               const startRotate = cols === 1 ? 0 : (colIndex - centerCol) * 2.5;
 
               return (
-                <motion.div
+                <m.div
                   key={cat.id}
                   initial={{ opacity: 0, x: startX, y: startY, scale: 0.82, rotate: startRotate }}
                   animate={
@@ -922,15 +922,15 @@ export function TechStack() {
                     ease: [0.16, 1, 0.3, 1]
                   }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                  className="w-full flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#07111e] border border-slate-200/90 dark:border-white/10 shadow-xs hover:shadow-lg hover:border-[#00A8E8]/40 transition-shadow duration-200 group"
+                  className="w-full flex flex-col justify-between p-5 sm:p-6 rounded-2xl bg-white dark:bg-ink-700 border border-slate-200/90 dark:border-white/10 shadow-xs hover:shadow-lg hover:border-brand/40 transition-shadow duration-200 group"
                 >
                   <div>
                     <div className="flex items-center gap-3 mb-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0 group-hover:border-[#00A8E8]/40 group-hover:bg-[#00A8E8]/5 transition-colors">
+                      <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0 group-hover:border-brand/40 group-hover:bg-brand/5 transition-colors">
                         {cat.icon}
                       </div>
                       <div>
-                        <h3 className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wider text-[#0B2545] dark:text-white uppercase">
+                        <h3 className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wider text-navy dark:text-white uppercase">
                           {cat.name}
                         </h3>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1">
@@ -970,8 +970,8 @@ export function TechStack() {
                             }}
                             className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-[11.5px] font-semibold transition-all duration-150 cursor-pointer text-left ${
                               isSelected
-                                ? 'bg-[#00A8E8]/15 border border-[#00A8E8] text-[#00A8E8] shadow-xs'
-                                : 'bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-[#00A8E8]/50 hover:bg-[#00A8E8]/5'
+                                ? 'bg-brand/15 border border-brand text-brand shadow-xs'
+                                : 'bg-slate-50/90 dark:bg-slate-800/80 border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-brand/50 hover:bg-brand/5'
                             }`}
                           >
                             <span className="shrink-0 flex items-center justify-center w-4 h-4" aria-hidden="true">
@@ -988,7 +988,7 @@ export function TechStack() {
                     <span>Verified Stack</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80 animate-pulse" />
                   </div>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -1002,7 +1002,7 @@ export function TechStack() {
       {/* ========================================================================= */}
       <AnimatePresence>
         {activeTech && (
-          <motion.div
+          <m.div
             ref={consoleRef}
             initial={{ opacity: 0, y: 6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -1017,7 +1017,7 @@ export function TechStack() {
                   }
                 : undefined
             }
-            className={`fixed z-50 rounded-2xl bg-white/98 dark:bg-[#07111e]/98 backdrop-blur-2xl border border-slate-200/90 dark:border-white/20 shadow-[0_20px_50px_-10px_rgba(0,168,232,0.3),0_0_25px_rgba(0,0,0,0.15)] p-4 text-left pointer-events-auto ${
+            className={`fixed z-50 rounded-2xl bg-white/98 dark:bg-ink-700/98 backdrop-blur-2xl border border-slate-200/90 dark:border-white/20 shadow-[0_20px_50px_-10px_rgba(0,168,232,0.3),0_0_25px_rgba(0,0,0,0.15)] p-4 text-left pointer-events-auto ${
               !activeTech.coords
                 ? 'bottom-5 left-4 right-4 max-w-[calc(100vw-32px)] mx-auto'
                 : 'w-[290px] sm:w-[310px]'
@@ -1037,7 +1037,7 @@ export function TechStack() {
                 <div className="w-6 h-6 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center shrink-0">
                   {activeTech.tech.logo}
                 </div>
-                <span className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wide text-[#0B2545] dark:text-white uppercase truncate">
+                <span className="font-orbitron font-bold text-xs sm:text-[13px] tracking-wide text-navy dark:text-white uppercase truncate">
                   {activeTech.def.name}
                 </span>
               </div>
@@ -1056,7 +1056,7 @@ export function TechStack() {
 
             {/* Category Pill */}
             <div className="mb-2">
-              <span className="inline-block text-[10px] font-extrabold font-orbitron tracking-wider text-[#00A8E8] uppercase bg-[#00A8E8]/10 px-2 py-0.5 rounded-md border border-[#00A8E8]/20">
+              <span className="inline-block text-[10px] font-extrabold font-orbitron tracking-wider text-brand uppercase bg-brand/10 px-2 py-0.5 rounded-md border border-brand/20">
                 {activeTech.def.category}
               </span>
             </div>
@@ -1075,7 +1075,7 @@ export function TechStack() {
                 {activeTech.def.language}
               </span>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>
