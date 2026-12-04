@@ -84,7 +84,7 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
   {
     id: 'meghana',
     name: 'SEERAM MEGHANA',
-    role: 'DATA ANALYST & TRAINEE',
+    role: 'DATA ANALYST TRAINER',
     subtitle: 'SHM Technologies Team',
     image: '/images/team/meghana.webp',
     fallbackImage: '/images/team/meghana.webp',
