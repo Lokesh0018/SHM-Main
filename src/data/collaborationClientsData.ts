@@ -96,7 +96,7 @@ export const collaborationClientsData: CollaborationClient[] = [
   },
 
   // =========================================================================
-  // 2. INDUSTRIES & MANUFACTURING (17 Clients)
+  // 2. INDUSTRIES & MANUFACTURING (19 Clients)
   // =========================================================================
   {
     id: 'andhra-paper-mill',
@@ -227,6 +227,22 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/rslogo.webp',
     source: 'SST Collaboration Network',
     description: 'Industrial EPC contractors and commercial infrastructure project developers.',
+  },
+  {
+    id: 'r-techh-prowess',
+    name: 'R Techh Prowess',
+    category: 'Industries',
+    logo: '/assets/clients/rtechh.webp',
+    source: 'SST Collaboration Network',
+    description: 'Metal casting, foundry, and industrial engineering solutions.',
+  },
+  {
+    id: 'sri-ayyappa-bala-sai-nursery',
+    name: 'Sri Ayyappa Bala Sai Nursery',
+    category: 'Industries',
+    logo: '/assets/clients/sabsn.webp',
+    source: 'SST Collaboration Network',
+    description: 'Plant nursery, saplings, and horticulture supply.',
   },
 
   // =========================================================================
@@ -439,7 +455,7 @@ export const collaborationClientsData: CollaborationClient[] = [
   },
 
   // =========================================================================
-  // 6. RETAIL & AUTOMOTIVE (8 Clients)
+  // 6. RETAIL & AUTOMOTIVE (9 Clients)
   // =========================================================================
   {
     id: 'varun-motors',
@@ -504,5 +520,13 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/reliance-fresh.webp',
     source: 'SST Collaboration Network',
     description: 'Convenience fresh produce and retail supermarket store network by Reliance Retail.',
+  },
+  {
+    id: 'sri-sadguru-traders',
+    name: 'Sri Sadguru Traders',
+    category: 'Retail',
+    logo: '/assets/clients/sri-sadguru-traders.webp',
+    source: 'SST Collaboration Network',
+    description: 'Security, surveillance, and access control equipment trading and supply.',
   },
 ];

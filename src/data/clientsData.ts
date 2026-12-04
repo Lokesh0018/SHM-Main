@@ -221,6 +221,11 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     "isSvg": false
   },
   {
+    "name": "R Techh Prowess",
+    "src": "/assets/clients/rtechh.webp",
+    "isSvg": false
+  },
+  {
     "name": "Reliance Fresh",
     "src": "/assets/clients/reliance-fresh.webp",
     "isSvg": true
@@ -284,6 +289,16 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     "name": "Splash",
     "src": "/assets/clients/splash-festival.webp",
     "isSvg": true
+  },
+  {
+    "name": "Sri Ayyappa Bala Sai Nursery",
+    "src": "/assets/clients/sabsn.webp",
+    "isSvg": false
+  },
+  {
+    "name": "Sri Sadguru Traders",
+    "src": "/assets/clients/sri-sadguru-traders.webp",
+    "isSvg": false
   },
   {
     "name": "SS Infotech",
