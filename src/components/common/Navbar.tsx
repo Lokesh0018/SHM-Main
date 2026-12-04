@@ -1,12 +1,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState, useRef } from 'react';
-import {
-  Menu,
-  X,
-  ChevronRight,
-  Sparkles
-} from 'lucide-react';
-import { AnimatePresence, m } from 'framer-motion';
+import { Menu, X, ArrowRight, ArrowUpRight, Phone, Mail } from 'lucide-react';
+import { AnimatePresence, m, useScroll, useSpring } from 'framer-motion';
 
 const prefetchRoutes = {
   home: () => import('../../pages/Home'),
@@ -18,31 +13,52 @@ const prefetchRoutes = {
   contact: () => import('../../pages/ContactPage'),
 };
 
+interface NavItem {
+  label: string;
+  to: string;
+  prefetch: () => Promise<unknown>;
+  isActive: (path: string) => boolean;
+}
+
+const NAV_ITEMS: NavItem[] = [
+  { label: 'Home', to: '/', prefetch: prefetchRoutes.home, isActive: (p) => p === '/' },
+  { label: 'About', to: '/about', prefetch: prefetchRoutes.about, isActive: (p) => p === '/about' },
+  { label: 'Services', to: '/services', prefetch: prefetchRoutes.services, isActive: (p) => p === '/services' },
+  { label: 'Products', to: '/products', prefetch: prefetchRoutes.products, isActive: (p) => p.startsWith('/products') },
+  { label: 'Clients', to: '/clients', prefetch: prefetchRoutes.clients, isActive: (p) => p === '/clients' || p === '/our-clients' },
+  { label: 'Gallery', to: '/gallery', prefetch: prefetchRoutes.gallery, isActive: (p) => p === '/gallery' || p === '/our-gallery' },
+  { label: 'Contact', to: '/contact', prefetch: prefetchRoutes.contact, isActive: (p) => p === '/contact' },
+];
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
 /**
- * Integrated Homepage Navbar Component
- * Features clean direct navigation links and responsive mobile drawer
+ * Site navbar: transparent over the hero, a frosted bar once scrolled, hides while scrolling down.
+ * Desktop links sit in a pill rail with a sliding active indicator; mobile uses a full-height drawer.
  */
 export function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+
   const location = useLocation();
   const navigate = useNavigate();
-  
-  const menuRef = useRef<HTMLDivElement>(null);
-  
+  const path = location.pathname;
+
   const lastScrollY = useRef(0);
   const isVisibleRef = useRef(true);
   const mobileMenuOpenRef = useRef(false);
 
+  // Thin reading-progress line under the scrolled bar
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.3 });
+
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
-  }, [location.pathname]);
+  }, [path]);
 
-
-  // Keep mobileMenuOpenRef in sync and ensure navbar remains visible when mobile drawer is open
+  // Keep the ref in sync; the navbar always stays visible while the drawer is open
   useEffect(() => {
     mobileMenuOpenRef.current = mobileMenuOpen;
     if (mobileMenuOpen) {
@@ -51,531 +67,353 @@ export function Navbar() {
     }
   }, [mobileMenuOpen]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll while the drawer is open; close it if the viewport grows to desktop
   useEffect(() => {
-    if (mobileMenuOpen) {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-
-      const handleResize = () => {
-        if (window.innerWidth >= 768) {
-          setMobileMenuOpen(false);
-        }
-      };
-      window.addEventListener('resize', handleResize);
-
-      return () => {
-        document.body.style.overflow = originalOverflow;
-        window.removeEventListener('resize', handleResize);
-      };
-    }
-  }, [mobileMenuOpen]);
-
-  // Escape key listener for mobile drawer
-  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (mobileMenuOpen) setMobileMenuOpen(false);
-      }
+      if (e.key === 'Escape') setMobileMenuOpen(false);
     };
-
+    window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = originalOverflow;
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
-  // Scroll direction listener: visible at top, hides when scrolling down, reappears on scroll up / top
+  // Visible at the top, hides when scrolling down, reappears when scrolling up
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY > 15) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      // If mobile menu is open, never hide the navbar
-      if (mobileMenuOpenRef.current) {
-        if (!isVisibleRef.current) {
-          setIsVisible(true);
-          isVisibleRef.current = true;
-        }
-        lastScrollY.current = currentScrollY;
-        return;
-      }
-
-      // At the very top: navbar is always visible and completely integrated
-      if (currentScrollY <= 15) {
-        if (!isVisibleRef.current) {
-          setIsVisible(true);
-          isVisibleRef.current = true;
-        }
-        lastScrollY.current = currentScrollY;
-        return;
-      }
-
-      const diff = currentScrollY - lastScrollY.current;
-      const threshold = 6;
-
-      if (diff > threshold) {
-        // Scrolling DOWN -> smoothly slide up and hide
-        if (isVisibleRef.current) {
-          setIsVisible(false);
-          isVisibleRef.current = false;
-        }
-        lastScrollY.current = currentScrollY;
-      } else if (diff < -threshold) {
-        // Scrolling UP -> show
-        if (!isVisibleRef.current) {
-          setIsVisible(true);
-          isVisibleRef.current = true;
-        }
-        lastScrollY.current = currentScrollY;
+    const show = (visible: boolean) => {
+      if (isVisibleRef.current !== visible) {
+        isVisibleRef.current = visible;
+        setIsVisible(visible);
       }
     };
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled(y > 15);
 
+      if (mobileMenuOpenRef.current || y <= 15) {
+        show(true);
+        lastScrollY.current = y;
+        return;
+      }
+
+      const diff = y - lastScrollY.current;
+      if (diff > 6) {
+        show(false);
+        lastScrollY.current = y;
+      } else if (diff < -6) {
+        show(true);
+        lastScrollY.current = y;
+      }
+    };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isProductsActive = location.pathname.startsWith('/products');
-  const isContactActive = location.pathname === '/contact';
-  const isProductDetailPage = location.pathname.startsWith('/products/');
-  const isDarkHeroPage =
-    isProductDetailPage ||
-    location.pathname === '/contact' ||
-    location.pathname === '/services';
+  const isDarkHeroPage = path.startsWith('/products/') || path === '/contact' || path === '/services';
+  // Light text over a dark hero until the frosted bar appears
+  const onDark = isDarkHeroPage && !isScrolled;
 
-  const getNavColor = (isActive: boolean) => {
-    if (isActive) {
-      return 'text-brand font-bold';
-    }
-    if (isDarkHeroPage && !isScrolled) {
-      return 'text-[rgba(255,255,255,0.95)] hover:text-brand';
-    }
-    return 'text-[#08284A] dark:text-slate-200 hover:text-brand';
-  };
+  const linkClass = (active: boolean) =>
+    active
+      ? onDark
+        ? 'text-navy'
+        : 'text-white'
+      : onDark
+        ? 'text-white/85 hover:text-white hover:bg-white/10'
+        : 'text-slate-600 hover:text-navy hover:bg-slate-900/[0.04] dark:text-slate-300 dark:hover:text-white dark:hover:bg-white/10';
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color,box-shadow,padding] duration-300 ease-out ${
           isVisible ? 'translate-y-0' : '-translate-y-full'
         } ${
           isScrolled
-            ? 'bg-white/95 dark:bg-ink-800/95 backdrop-blur-md border-b border-slate-200/50 dark:border-white/10 shadow-xs py-2 sm:py-2.5'
-            : 'bg-transparent border-b border-transparent shadow-none backdrop-blur-none py-2.5 sm:py-3'
+            ? 'border-b border-slate-200/70 bg-white/85 py-2 shadow-[0_8px_30px_-18px_rgba(11,37,69,0.35)] backdrop-blur-xl backdrop-saturate-150 dark:border-white/10 dark:bg-ink-800/85'
+            : 'border-b border-transparent bg-transparent py-3 sm:py-4'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative z-10">
-          
-          {/* 1. BRAND LOGO */}
+        <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* 1. Brand */}
           <m.div
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center"
+            transition={{ duration: 0.5, ease: EASE_OUT }}
+            className="flex shrink-0 items-center"
           >
             <Link
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              onMouseEnter={() => prefetchRoutes.home()}
-              onFocus={() => prefetchRoutes.home()}
-              className="flex items-center group relative transition-all duration-200 focus:outline-none"
-              aria-label="SHM Technologies Homepage"
+              onMouseEnter={prefetchRoutes.home}
+              onFocus={prefetchRoutes.home}
+              className="group flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+              aria-label="SHM Technologies homepage"
             >
-              <div className="relative w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] lg:w-[68px] lg:h-[68px] rounded-full bg-white border-2 border-white shadow-[0_2px_10px_rgba(11,37,69,0.08)] overflow-hidden flex items-center justify-center transition-shadow duration-200 ease-out md:group-hover:shadow-[0_4px_14px_rgba(0,168,232,0.18)] shrink-0">
+              <span
+                className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 transition-all duration-300 ease-out ${
+                  isScrolled ? 'h-11 w-11 sm:h-12 sm:w-12' : 'h-12 w-12 sm:h-14 sm:w-14 lg:h-16 lg:w-16'
+                } ${
+                  onDark
+                    ? 'ring-white/30 shadow-[0_6px_20px_-6px_rgba(0,0,0,0.5)]'
+                    : 'ring-slate-200 shadow-[0_4px_14px_-6px_rgba(11,37,69,0.25)] group-hover:ring-brand/40'
+                }`}
+              >
                 <img
-                  src="/logo-384.webp" width={384} height={370}
-                  alt="SHM Technologies Logo"
-                  className="w-full h-full object-cover transition-all duration-200 ease-out scale-[1.24] md:group-hover:scale-[1.50] md:group-hover:contrast-[1.06]"
-                  style={{
-                    clipPath: 'circle(43% at 50% 50%)'
-                  }}
+                  src="/logo-384.webp"
+                  width={384}
+                  height={370}
+                  alt=""
+                  className="h-full w-full scale-[1.24] object-cover transition-transform duration-300 ease-out group-hover:scale-[1.34]"
+                  style={{ clipPath: 'circle(43% at 50% 50%)' }}
                 />
-              </div>
+              </span>
+              <span className="hidden flex-col leading-none xl:flex">
+                <span
+                  className={`font-space-grotesk text-[15px] font-bold tracking-tight transition-colors duration-300 ${
+                    onDark ? 'text-white' : 'text-navy dark:text-white'
+                  }`}
+                >
+                  SHM Technologies
+                </span>
+                <span
+                  className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    onDark ? 'text-brand-light' : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  Software · AI · Security
+                </span>
+              </span>
             </Link>
           </m.div>
 
-          {/* 2. DESKTOP NAVIGATION MENU ITEMS */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-8 text-[13.5px] sm:text-[14px] font-semibold tracking-tight">
-            
-            {/* 01. Home */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}>
-              <Link
-                to="/"
-                onMouseEnter={() => prefetchRoutes.home()}
-                onFocus={() => prefetchRoutes.home()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  location.pathname === '/'
-                )}`}
-              >
-                <span>Home</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
+          {/* 2. Desktop link rail */}
+          <m.nav
+            aria-label="Primary"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT }}
+            className={`hidden items-center gap-0.5 rounded-full border p-1 transition-colors duration-300 lg:flex ${
+              onDark
+                ? 'border-white/15 bg-white/[0.06] backdrop-blur-md'
+                : isScrolled
+                  ? 'border-slate-200/80 bg-slate-50/80 dark:border-white/10 dark:bg-white/5'
+                  : 'border-slate-200/80 bg-white/70 shadow-[0_4px_20px_-12px_rgba(11,37,69,0.25)] backdrop-blur-md dark:border-white/10 dark:bg-white/5'
+            }`}
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = item.isActive(path);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onMouseEnter={item.prefetch}
+                  onFocus={item.prefetch}
+                  aria-current={active ? 'page' : undefined}
+                  className={`relative cursor-pointer rounded-full px-3.5 py-2 text-[13.5px] font-semibold tracking-tight transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand xl:px-4 ${linkClass(active)}`}
+                >
+                  {active && (
+                    <m.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className={`absolute inset-0 rounded-full ${
+                        onDark
+                          ? 'bg-white shadow-[0_4px_14px_-4px_rgba(0,0,0,0.4)]'
+                          : 'bg-navy shadow-[0_4px_14px_-6px_rgba(11,37,69,0.6)]'
+                      }`}
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                </Link>
+              );
+            })}
+          </m.nav>
 
-            {/* 02. About */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 }}>
-              <Link
-                to="/about"
-                onMouseEnter={() => prefetchRoutes.about()}
-                onFocus={() => prefetchRoutes.about()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  location.pathname === '/about'
-                )}`}
-              >
-                <span>About</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/about' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-            {/* 03. Services */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.11 }}>
-              <Link
-                to="/services"
-                onMouseEnter={() => prefetchRoutes.services()}
-                onFocus={() => prefetchRoutes.services()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  location.pathname === '/services'
-                )}`}
-              >
-                <span>Services</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/services' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-            {/* 04. Our Products (Direct link to /products - no dropdown) */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.14 }}>
-              <Link
-                to="/products"
-                onMouseEnter={() => prefetchRoutes.products()}
-                onFocus={() => prefetchRoutes.products()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  isProductsActive
-                )}`}
-              >
-                <span>Our Products</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  isProductsActive ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-            {/* 05. Our Clients */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.16 }}>
-              <Link
-                to="/clients"
-                onMouseEnter={() => prefetchRoutes.clients()}
-                onFocus={() => prefetchRoutes.clients()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  location.pathname === '/clients' || location.pathname === '/our-clients'
-                )}`}
-              >
-                <span>Our Clients</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/clients' || location.pathname === '/our-clients' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-            {/* 06. Our Gallery */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.18 }}>
-              <Link
-                to="/gallery"
-                onMouseEnter={() => prefetchRoutes.gallery()}
-                onFocus={() => prefetchRoutes.gallery()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  location.pathname === '/gallery' || location.pathname === '/our-gallery'
-                )}`}
-              >
-                <span>Our Gallery</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-
-            {/* 08. Contact */}
-            <m.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.23 }}>
-              <Link
-                to="/contact"
-                onMouseEnter={() => prefetchRoutes.contact()}
-                onFocus={() => prefetchRoutes.contact()}
-                style={isDarkHeroPage && !isScrolled ? { textShadow: '0 1px 3px rgba(0,0,0,0.5)' } : undefined}
-                className={`transition-colors duration-200 cursor-pointer relative py-1.5 flex items-center gap-1.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm ${getNavColor(
-                  isContactActive
-                )}`}
-              >
-                <span>Contact</span>
-                <span className={`absolute bottom-0 left-0 h-[2px] bg-brand rounded-full transition-all duration-200 ease-out ${
-                  isContactActive ? 'w-full shadow-dot' : 'w-0 group-hover:w-full'
-                }`} />
-              </Link>
-            </m.div>
-
-
-          </nav>
-
-          {/* 3. DESKTOP RIGHT SIDE CTA */}
-          <m.div 
+          {/* 3. Desktop CTA */}
+          <m.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="hidden md:flex items-center"
+            transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT }}
+            className="hidden shrink-0 items-center lg:flex"
           >
             <button
+              type="button"
               onClick={() => navigate('/contact')}
-              onMouseEnter={() => prefetchRoutes.contact()}
-              onFocus={() => prefetchRoutes.contact()}
-              className="group cursor-pointer px-5 sm:px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-navy via-[#092c57] to-brand hover:from-[#081d37] hover:to-[#00b4f0] border border-white/20 shadow-[0_2px_10px_rgba(11,37,69,0.18)] hover:shadow-[0_4px_16px_rgba(0,168,232,0.28)] transition-all duration-300 hover:-translate-y-[0.5px] active:translate-y-0 flex items-center gap-1.5"
+              onMouseEnter={prefetchRoutes.contact}
+              onFocus={prefetchRoutes.contact}
+              className={`group relative flex cursor-pointer items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r ${onDark ? 'from-brand-deep to-brand' : 'from-navy to-[#0a3a6b]'} py-2.5 pl-5 pr-2 text-[13px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(11,37,69,0.6)] ring-1 ring-white/15 transition-all duration-300 hover:shadow-brand-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 active:scale-[0.98]`}
             >
-              <span>Get Free Consultation</span>
-              <ChevronRight size={14} className="text-brand group-hover:text-white transition-transform duration-300 group-hover:translate-x-1" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-brand-deep to-brand opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span className="relative">Free Consultation</span>
+              <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-colors duration-300 group-hover:bg-white/25">
+                <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
             </button>
           </m.div>
 
-          {/* 4. MOBILE MENU TOGGLE BUTTON */}
+          {/* 4. Mobile / tablet toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`md:hidden p-2 rounded-xl transition-colors focus:outline-none cursor-pointer ${
-              isDarkHeroPage && !isScrolled
-                ? 'text-white hover:bg-white/10'
-                : 'text-[#08284A] dark:text-white hover:bg-slate-200/50 dark:hover:bg-slate-800/50'
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand lg:hidden ${
+              onDark
+                ? 'border-white/20 bg-white/10 text-white backdrop-blur-md hover:bg-white/20'
+                : 'border-slate-200 bg-white/80 text-navy shadow-xs backdrop-blur-md hover:border-brand/40 hover:text-brand dark:border-white/10 dark:bg-white/5 dark:text-white'
             }`}
-            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
             aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            <Menu size={20} aria-hidden="true" />
           </button>
         </div>
+
+        {/* Scroll progress (only once the bar is visible) */}
+        <m.div
+          aria-hidden="true"
+          style={{ scaleX: progress }}
+          className={`absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-brand-deep via-brand to-brand-light transition-opacity duration-300 ${
+            isScrolled ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
       </header>
 
-      {/* =========================================================================
-          MOBILE NAVIGATION DRAWER OVERLAY
-          ========================================================================= */}
+      {/* Mobile / tablet drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-[100] flex justify-end">
-
-            {/* Backdrop Overlay */}
+          <div className="fixed inset-0 z-[100] flex justify-end lg:hidden" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Site navigation">
             <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-ink-900/70 backdrop-blur-sm"
               aria-hidden="true"
             />
 
-            {/* Mobile Drawer Panel */}
             <m.div
-              ref={menuRef}
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-              className="relative w-full sm:w-[380px] max-w-full h-full min-h-[100dvh] max-h-[100dvh] bg-ink-600 text-white border-l border-white/10 shadow-2xl flex flex-col z-[101] overflow-hidden"
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              className="relative z-[101] flex h-[100dvh] w-full flex-col overflow-hidden bg-ink-600 text-white shadow-2xl sm:w-[400px] sm:border-l sm:border-white/10"
             >
-              {/* Drawer Top Bar */}
-              <div className="p-5 flex items-center justify-between border-b border-white/10 bg-ink-900 shrink-0">
-                <Link
-                  to="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.home()}
-                  className="flex items-center gap-2.5"
-                >
-                  <div className="w-[44px] h-[44px] rounded-full bg-white border-2 border-white shadow-xs overflow-hidden flex items-center justify-center">
-                    <img 
-                      src="/logo-384.webp" width={384} height={370} 
-                      alt="SHM Technologies" 
-                      className="w-full h-full object-cover" 
-                      style={{
-                        clipPath: 'circle(41% at 50% 50%)',
-                        transform: 'scale(1.22)'
-                      }}
+              {/* Ambient glow + grid */}
+              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-[90px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-brand bg-size-[32px_32px] opacity-60" />
+
+              {/* Top bar */}
+              <div className="relative flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
+                <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
+                  <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/20">
+                    <img
+                      src="/logo-384.webp"
+                      width={384}
+                      height={370}
+                      alt=""
+                      className="h-full w-full object-cover"
+                      style={{ clipPath: 'circle(41% at 50% 50%)', transform: 'scale(1.22)' }}
                     />
-                  </div>
-                  <span className="font-orbitron font-extrabold text-sm tracking-wider text-white">
-                    SHM TECHNOLOGIES LLP
+                  </span>
+                  <span className="flex flex-col leading-none">
+                    <span className="font-space-grotesk text-[15px] font-bold tracking-tight">SHM Technologies</span>
+                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-light">Software · AI · Security</span>
                   </span>
                 </Link>
-
                 <button
+                  type="button"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors focus:outline-none cursor-pointer"
+                  className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   aria-label="Close navigation"
                 >
-                  <X size={22} />
+                  <X size={20} aria-hidden="true" />
                 </button>
               </div>
 
-              {/* Scrollable Navigation Items */}
-              <nav className="flex-1 overflow-y-auto px-5 py-6 space-y-1.5 text-left custom-modal-scrollbar">
-                
-                {/* 1. Home */}
-                <Link
-                  to="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.home()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Home</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-                {/* 2. About */}
-                <Link
-                  to="/about"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.about()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/about'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/about' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>About</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/about' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-                {/* 3. Services */}
-                <Link
-                  to="/services"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.services()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/services'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/services' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Services</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/services' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-                {/* 4. Our Products (Direct link on mobile) */}
-                <Link
-                  to="/products"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.products()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    isProductsActive
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${isProductsActive ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Our Products</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${isProductsActive ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-                {/* 5. Our Clients */}
-                <Link
-                  to="/clients"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.clients()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/clients' || location.pathname === '/our-clients'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Our Clients</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/clients' || location.pathname === '/our-clients' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-                {/* 6. Our Gallery */}
-                <Link
-                  to="/gallery"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.gallery()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/gallery' || location.pathname === '/our-gallery'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Our Gallery</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/gallery' || location.pathname === '/our-gallery' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-
-                {/* 08. Contact */}
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  onMouseEnter={() => prefetchRoutes.contact()}
-                  className={`flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm tracking-wide transition-all ${
-                    location.pathname === '/contact'
-                      ? 'bg-brand/15 text-brand font-extrabold shadow-xs'
-                      : 'text-slate-200 hover:text-brand hover:bg-white/5'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${location.pathname === '/contact' ? 'bg-brand' : 'bg-transparent'}`} />
-                    <span>Contact</span>
-                  </div>
-                  <ChevronRight size={16} className={`transition-transform ${location.pathname === '/contact' ? 'text-brand translate-x-0.5' : 'text-slate-400'}`} />
-                </Link>
-
-
+              {/* Links */}
+              <nav aria-label="Mobile" className="custom-modal-scrollbar relative flex-1 overflow-y-auto px-4 py-5">
+                <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500">Menu</p>
+                <ul className="space-y-1">
+                  {NAV_ITEMS.map((item, i) => {
+                    const active = item.isActive(path);
+                    return (
+                      <m.li
+                        key={item.to}
+                        initial={{ opacity: 0, x: 24 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.35, delay: 0.06 + i * 0.035, ease: EASE_OUT }}
+                      >
+                        <Link
+                          to={item.to}
+                          onClick={() => setMobileMenuOpen(false)}
+                          onTouchStart={item.prefetch}
+                          onMouseEnter={item.prefetch}
+                          aria-current={active ? 'page' : undefined}
+                          className={`group flex min-h-[52px] items-center gap-4 rounded-2xl border px-4 py-3 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                            active
+                              ? 'border-brand/30 bg-brand/10 text-white'
+                              : 'border-transparent text-slate-300 hover:border-white/10 hover:bg-white/[0.04] hover:text-white'
+                          }`}
+                        >
+                          <span className={`w-6 font-mono text-[11px] font-semibold tabular-nums ${active ? 'text-brand' : 'text-slate-500'}`}>
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <span className="flex-1 font-space-grotesk text-[17px] font-semibold tracking-tight">{item.label}</span>
+                          {active ? (
+                            <span className="h-2 w-2 rounded-full bg-brand shadow-dot" aria-hidden="true" />
+                          ) : (
+                            <ArrowUpRight size={16} className="text-slate-500 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+                          )}
+                        </Link>
+                      </m.li>
+                    );
+                  })}
+                </ul>
               </nav>
 
-              {/* Drawer Bottom CTA */}
-              <div className="p-5 border-t border-white/10 bg-ink-900 shrink-0">
+              {/* Bottom: quick contact + CTA */}
+              <div className="relative shrink-0 space-y-3 border-t border-white/10 bg-ink-900/80 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href="tel:+918985756795"
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-200 transition-colors hover:border-brand/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  >
+                    <Phone size={14} className="text-brand" aria-hidden="true" /> Call us
+                  </a>
+                  <a
+                    href="mailto:info@shmtechnologies.com"
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-200 transition-colors hover:border-brand/40 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                  >
+                    <Mail size={14} className="text-brand" aria-hidden="true" /> Email us
+                  </a>
+                </div>
                 <button
+                  type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
                     navigate('/contact');
                   }}
-                  onMouseEnter={() => prefetchRoutes.contact()}
-                  className="w-full py-3.5 px-4 rounded-xl text-xs font-extrabold uppercase tracking-wider text-white bg-gradient-to-r from-navy to-brand hover:from-[#091f3a] hover:to-[#00b4f0] shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                  onTouchStart={prefetchRoutes.contact}
+                  className="group flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-deep to-brand text-sm font-semibold text-white shadow-brand-glow transition-transform active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  <Sparkles size={14} className="text-brand" />
                   Get Free Consultation
+                  <ArrowRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                 </button>
-                <p className="text-[11px] text-slate-400 text-center font-medium mt-3">
-                  Enterprise Software &amp; Next-Gen AI
-                </p>
               </div>
             </m.div>
-
           </div>
         )}
       </AnimatePresence>

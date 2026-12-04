@@ -111,7 +111,7 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     image: '/images/team/lokesh.webp',
     fallbackImage: '/images/team/lokesh.webp',
     bio: 'Full Stack Developer specializing in responsive frontend architectures, scalable backend services, RESTful APIs, and modern web application development.',
-    linkedin: 'https://linkedin.com',
+    linkedin: 'https://www.linkedin.com/in/lokesh-munakala-417241311/',
     highlights: ['Full Stack Development', 'Frontend Architecture', 'API Engineering']
   },
   {

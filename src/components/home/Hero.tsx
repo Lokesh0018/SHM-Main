@@ -3,7 +3,7 @@ import { scrollToLazyAnchor } from '../common/LazySection';
 import { m, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
-import { ArrowRight, Globe, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
 
 const CAPABILITIES = [
   { icon: Cpu, label: 'Digital Solutions' },
@@ -30,8 +30,19 @@ const HERO_STATES = [
     titleLine2: 'AI Solutions',
     desc: 'SHM Technologies engineers secure, scalable software solutions for modern businesses, from enterprise platforms and AI systems to cloud applications built for long-term growth.',
     type: 'business'
+  },
+  {
+    id: 'internship',
+    label: 'For Students',
+    titleLine1: 'Build Your Future With',
+    titleLine2: 'SHM Technologies',
+    desc: 'Build real-world technology experience with SHM Technologies through hands-on internships, practical projects, and opportunities to learn from industry-focused development teams.',
+    type: 'internship'
   }
 ];
+
+/** Internship applications are handled on the separate SHM internship site. */
+const INTERNSHIP_URL = 'https://shmtechnologies.in';
 
 /**
  * Synchronized Hero Narrative Component
@@ -328,7 +339,21 @@ function SynchronizedHeroNarrative({
                       </Button>
                     </Magnet>
                   </>
-                ) : null}
+                ) : (
+                  <Magnet strength={12}>
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      onClick={() => window.open(INTERNSHIP_URL, '_blank', 'noopener,noreferrer')}
+                      aria-label="Apply for Internship (opens shmtechnologies.in in a new tab)"
+                      className="group gap-2 shadow-glow-cyan hover:shadow-xl dark:bg-accent-cyan dark:border-accent-cyan dark:text-[#040914]"
+                    >
+                      <GraduationCap size={16} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:-rotate-6" />
+                      <span>Apply for Internship</span>
+                      <ArrowRight size={14} aria-hidden="true" className="transition-transform duration-200 ease-out group-hover:translate-x-1" />
+                    </Button>
+                  </Magnet>
+                )}
               </div>
             </m.div>
           );
