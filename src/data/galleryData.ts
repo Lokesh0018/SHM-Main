@@ -176,11 +176,10 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     cover: 'araku-sea-of-clouds-viewpoint',
     coverPosition: '50% 45%',
     photos: [
-      photo('araku', 'araku-team-group-photo', 'Team group photo', 'SHM team group photo on a hilltop clearing in Araku Valley', 2400, 1351),
-      photo('araku', 'araku-team-cloud-view', 'Above the clouds', 'SHM team sitting on a rocky hilltop, waving, with a sea of clouds behind them', 2400, 1350),
-      photo('araku', 'araku-sea-of-clouds-viewpoint', 'Sea of clouds viewpoint', 'Team members seated on rocks looking out over a valley filled with clouds', 2400, 1350),
-      photo('araku', 'araku-team-relaxing-on-hilltop', 'Relaxing on the hilltop', 'Team members relaxing on a rocky hilltop overlooking the misty valley', 2400, 1350),
-      photo('araku', 'araku-team-selfie', 'Team selfie', 'Group selfie of SHM team members sitting together on a hilltop rock', 2400, 1350),
+      photo('araku', 'araku-team-group-photo', 'Team group photo', 'SHM team group photo on a hilltop clearing in Araku Valley', 1672, 941),
+      photo('araku', 'araku-team-cloud-view', 'Above the clouds', 'SHM team sitting on a rocky hilltop, waving, with a sea of clouds behind them', 1672, 941),
+      photo('araku', 'araku-sea-of-clouds-viewpoint', 'Sea of clouds viewpoint', 'Team members seated on rocks looking out over a valley filled with clouds', 1672, 941),
+      photo('araku', 'araku-team-selfie', 'Team selfie', 'Group selfie of SHM team members sitting together on a hilltop rock', 1672, 941),
     ],
   },
 ].map((event) => ({

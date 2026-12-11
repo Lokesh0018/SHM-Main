@@ -235,7 +235,7 @@ function HeroPhotoDeck({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen: (in
 /* Bento layout: choose tile spans per breakpoint so the grid has no   */
 /* gaps while respecting each photo's natural shape as far as possible */
 /* ------------------------------------------------------------------ */
-type TileSpan = { c: 1 | 2; r: 1 | 2 };
+type TileSpan = { c: 1 | 2 | 3 | 4; r: 1 | 2 };
 
 /** Simulates CSS `grid-auto-flow: row dense` and returns the number of empty cells. */
 const countGridHoles = (spans: TileSpan[], cols: number): number => {
@@ -264,7 +264,12 @@ const countGridHoles = (spans: TileSpan[], cols: number): number => {
 /** Candidate spans per photo with a "shape compromise" cost (0 = natural fit). */
 const tileOptions = (p: GalleryPhoto, index: number, cols: number): Array<{ span: TileSpan; cost: number }> => {
   const ratio = p.width / p.height;
-  if (index === 0) return [{ span: { c: cols >= 2 ? 2 : 1, r: 2 }, cost: 0 }];
+  if (index === 0) {
+    // Feature tile is normally 2×2; a full-width banner is a fallback that small,
+    // same-shaped sets (e.g. four landscape photos on a 3-column grid) need to avoid a gap.
+    if (cols <= 2) return [{ span: { c: cols >= 2 ? 2 : 1, r: 2 }, cost: 0 }];
+    return [{ span: { c: 2, r: 2 }, cost: 0 }, { span: { c: cols as TileSpan['c'], r: 2 }, cost: 6 }];
+  }
   if (ratio < 0.9) return [{ span: { c: 1, r: 2 }, cost: 0 }, { span: { c: 1, r: 1 }, cost: 3 }];
   if (ratio > 1.25) return [{ span: { c: 1, r: 1 }, cost: ratio > 1.6 ? 1 : 0 }, { span: { c: 2, r: 1 }, cost: ratio > 1.6 ? 0 : 2 }];
   return [{ span: { c: 1, r: 1 }, cost: 0 }];
@@ -309,13 +314,13 @@ const computeTileSpans = (eventId: string, photos: GalleryPhoto[], cols: number)
 
 /** Literal class names (so Tailwind generates them) for each breakpoint's spans. */
 const SPAN_CLASSES = {
-  base: { c1: 'col-span-1', c2: 'col-span-2', r1: 'row-span-1', r2: 'row-span-2' },
-  sm: { c1: 'sm:col-span-1', c2: 'sm:col-span-2', r1: 'sm:row-span-1', r2: 'sm:row-span-2' },
-  lg: { c1: 'lg:col-span-1', c2: 'lg:col-span-2', r1: 'lg:row-span-1', r2: 'lg:row-span-2' },
+  base: { c1: 'col-span-1', c2: 'col-span-2', c3: 'col-span-2', c4: 'col-span-2', r1: 'row-span-1', r2: 'row-span-2' },
+  sm: { c1: 'sm:col-span-1', c2: 'sm:col-span-2', c3: 'sm:col-span-3', c4: 'sm:col-span-3', r1: 'sm:row-span-1', r2: 'sm:row-span-2' },
+  lg: { c1: 'lg:col-span-1', c2: 'lg:col-span-2', c3: 'lg:col-span-3', c4: 'lg:col-span-4', r1: 'lg:row-span-1', r2: 'lg:row-span-2' },
 } as const;
 
 const spanClassFor = (bp: keyof typeof SPAN_CLASSES, span: TileSpan) =>
-  `${SPAN_CLASSES[bp][span.c === 2 ? 'c2' : 'c1']} ${SPAN_CLASSES[bp][span.r === 2 ? 'r2' : 'r1']}`;
+  `${SPAN_CLASSES[bp][`c${span.c}` as const]} ${SPAN_CLASSES[bp][span.r === 2 ? 'r2' : 'r1']}`;
 
 export function GalleryPage() {
   const navigate = useNavigate();
