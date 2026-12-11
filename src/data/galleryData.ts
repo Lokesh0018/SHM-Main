@@ -38,6 +38,15 @@ export interface GalleryEvent {
   photos: GalleryPhoto[];
 }
 
+/**
+ * Images are cached for a week under the same filename. When you replace a photo's
+ * files, add or bump its entry here so browsers and the CDN fetch the new version.
+ */
+const PHOTO_VERSIONS: Record<string, number> = {
+  'araku-team-cloud-view': 2,
+  'bits-ai-workshop-speaker-felicitation': 2,
+};
+
 const photo = (
   event: string,
   name: string,
@@ -45,15 +54,18 @@ const photo = (
   alt: string,
   width: number,
   height: number
-): GalleryPhoto => ({
-  id: name,
-  image: `/images/gallery/${event}/${name}.webp`,
-  thumb: `/images/gallery/${event}/${name}-thumb.webp`,
-  caption,
-  alt,
-  width,
-  height,
-});
+): GalleryPhoto => {
+  const v = PHOTO_VERSIONS[name] ? `?v=${PHOTO_VERSIONS[name]}` : '';
+  return {
+    id: name,
+    image: `/images/gallery/${event}/${name}.webp${v}`,
+    thumb: `/images/gallery/${event}/${name}-thumb.webp${v}`,
+    caption,
+    alt,
+    width,
+    height,
+  };
+};
 
 export const GALLERY_EVENTS: GalleryEvent[] = [
   {
