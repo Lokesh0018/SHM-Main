@@ -120,7 +120,7 @@ export const GALLERY_EVENTS: GalleryEvent[] = [
     cover: 'bits-ai-workshop-speaker-felicitation',
     coverPosition: '50% 45%',
     photos: [
-      photo('bits', 'bits-ai-workshop-speaker-felicitation', 'Speaker felicitation at the AI workshop', 'SHM Technologies speaker being felicitated with a shawl by BITS Vizag faculty in front of the "Exploring Artificial Intelligence with IBM SkillsBuild" workshop banner', 2400, 1800),
+      photo('bits', 'bits-ai-workshop-speaker-felicitation', 'Speaker felicitation at the AI workshop', 'SHM Technologies speaker being felicitated with a shawl by BITS Vizag faculty in front of the "Exploring Artificial Intelligence with IBM SkillsBuild" workshop banner', 1152, 864),
     ],
   },
   {
