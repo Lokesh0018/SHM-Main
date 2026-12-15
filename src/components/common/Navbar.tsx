@@ -10,6 +10,7 @@ const prefetchRoutes = {
   products: () => import('../../pages/ProductsPage'),
   clients: () => import('../../pages/ClientsPage'),
   gallery: () => import('../../pages/GalleryPage'),
+  internships: () => import('../../pages/InternshipsPage'),
   contact: () => import('../../pages/ContactPage'),
 };
 
@@ -27,7 +28,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: 'Products', to: '/products', prefetch: prefetchRoutes.products, isActive: (p) => p.startsWith('/products') },
   { label: 'Clients', to: '/clients', prefetch: prefetchRoutes.clients, isActive: (p) => p === '/clients' || p === '/our-clients' },
   { label: 'Gallery', to: '/gallery', prefetch: prefetchRoutes.gallery, isActive: (p) => p === '/gallery' || p === '/our-gallery' },
-  { label: 'Contact', to: '/contact', prefetch: prefetchRoutes.contact, isActive: (p) => p === '/contact' },
+  { label: 'Internships', to: '/internships', prefetch: prefetchRoutes.internships, isActive: (p) => p === '/internships' },
 ];
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
@@ -119,7 +120,7 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isDarkHeroPage = path.startsWith('/products/') || path === '/contact' || path === '/services';
+  const isDarkHeroPage = path.startsWith('/products/') || path === '/contact' || path === '/services' || path === '/internships';
   // Light text over a dark hero until the frosted bar appears
   const onDark = isDarkHeroPage && !isScrolled;
 

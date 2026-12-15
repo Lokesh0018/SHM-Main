@@ -12,6 +12,7 @@ const ProductsPage = lazy(() => import('../pages/ProductsPage').then(m => ({ def
 const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
 const ClientsPage = lazy(() => import('../pages/ClientsPage').then(m => ({ default: m.ClientsPage })));
 const GalleryPage = lazy(() => import('../pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
+const InternshipsPage = lazy(() => import('../pages/InternshipsPage').then(m => ({ default: m.InternshipsPage })));
 const ContactPage = lazy(() => import('../pages/ContactPage').then(m => ({ default: m.ContactPage })));
 
 // Route chunks are prefetched on navbar hover/focus (see Navbar.tsx) instead of eagerly on idle.
@@ -57,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: 'our-gallery',
         element: <GalleryPage />,
+      },
+      {
+        path: 'internships',
+        element: <InternshipsPage />,
       },
       {
         path: 'contact',

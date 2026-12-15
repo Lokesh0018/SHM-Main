@@ -40,6 +40,11 @@ export const ROUTE_META: Record<string, PageMeta> = {
     description:
       'Moments from SHM Technologies campus drives, workshops, technology sessions and team celebrations.',
   },
+  '/internships': {
+    title: 'Internships | SHM Technologies',
+    description:
+      'Software, AI and cybersecurity internships at SHM Technologies, listed on the AICTE National Internship Portal. See current openings and apply via AICTE.',
+  },
   '/contact': {
     title: 'Contact Us | SHM Technologies',
     description:
