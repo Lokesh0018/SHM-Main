@@ -580,7 +580,7 @@ export function Footer() {
             <div className="absolute inset-[-6%] rounded-full border border-dashed border-[#5FD0FF]/20 animate-[footerRingSpin_90s_linear_infinite]" />
             <div className="absolute inset-[-14%] rounded-full border border-white/[0.06]" />
             <img
-              src="/logo-384.webp"
+              src="/logo-384.webp?v=2"
               width={384}
               height={370}
               alt=""
@@ -678,7 +678,7 @@ export function Footer() {
                   />
                   <span className="relative block h-full w-full overflow-hidden rounded-full bg-white">
                     <img
-                      src="/logo-384.webp"
+                      src="/logo-384.webp?v=2"
                       alt=""
                       width={64}
                       height={64}

@@ -169,7 +169,7 @@ export function Navbar() {
                 }`}
               >
                 <img
-                  src="/logo-384.webp"
+                  src="/logo-384.webp?v=2"
                   width={384}
                   height={370}
                   alt=""
@@ -320,7 +320,7 @@ export function Navbar() {
                 <Link to="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                   <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/20">
                     <img
-                      src="/logo-384.webp"
+                      src="/logo-384.webp?v=2"
                       width={384}
                       height={370}
                       alt=""

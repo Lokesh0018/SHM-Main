@@ -320,7 +320,7 @@ export function Loader({ onComplete }: LoaderProps) {
           {/* White Circular SHM Logo Image */}
           <img
             className="loader-logo-img"
-            src="/logo-384.webp" width={384} height={370}
+            src="/logo-384.webp?v=2" width={384} height={370}
             alt="SHM Technologies"
           />
 

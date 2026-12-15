@@ -456,7 +456,7 @@ function StaticGlobe() {
       <div className="absolute inset-[6%] rounded-full border border-accent-cyan/20" />
       <div className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-[0_12px_40px_-12px_rgba(11,37,69,0.45)] ring-4 ring-white">
         <img
-          src="/logo-384.webp"
+          src="/logo-384.webp?v=2"
           alt=""
           width={384}
           height={370}

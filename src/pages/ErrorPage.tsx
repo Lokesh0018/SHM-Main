@@ -104,7 +104,7 @@ export function ErrorPage() {
 
       <header className="relative z-10 px-4 sm:px-8 pt-6">
         <a href="/" className="inline-flex items-center gap-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan">
-          <img src="/logo-384.webp" width={384} height={370} alt="SHM Technologies home" className="h-9 w-auto" />
+          <img src="/logo-384.webp?v=2" width={384} height={370} alt="SHM Technologies home" className="h-9 w-auto" />
         </a>
       </header>
 

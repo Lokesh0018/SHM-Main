@@ -224,7 +224,7 @@ export function ParticleGlobe() {
     const loader = new THREE.TextureLoader();
     let loaded: THREE.Texture | null = null;
     loader.load(
-      '/logo-512.webp',
+      '/logo-512.webp?v=2',
       (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
         // Crop to the badge: square UV window centred on it (flipY: v runs bottom → top)
