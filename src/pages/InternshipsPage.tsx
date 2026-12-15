@@ -153,7 +153,7 @@ export function InternshipsPage() {
       {/* 1. HERO (extends behind the transparent navbar) */}
       <section
         aria-labelledby="internships-heading"
-        className="relative isolate w-full overflow-hidden bg-[#051428] px-4 sm:px-6 pt-36 pb-24 sm:pt-40 lg:pt-44 lg:pb-32"
+        className="relative isolate flex min-h-[100svh] w-full items-center overflow-hidden bg-[#051428] px-4 pt-28 pb-20 sm:px-6 sm:pt-32 lg:h-[100svh] lg:min-h-[600px] lg:pt-24 lg:pb-12"
       >
         <m.div
           initial={{ scale: 1.06 }}
@@ -172,7 +172,7 @@ export function InternshipsPage() {
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7 text-left">
             <m.span
               initial={{ opacity: 0, y: 8 }}
