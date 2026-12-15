@@ -71,17 +71,6 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     highlights: ['Cybersecurity', 'Threat Analysis', 'Technical Team Leadership']
   },
   {
-    id: 'sumithra',
-    name: 'SUMITHRA VADISALA',
-    role: 'CYBERSECURITY TRAINER',
-    subtitle: 'SHM Technologies Team',
-    image: '/images/team/sumithra.webp',
-    fallbackImage: '/images/team/sumithra.webp',
-    bio: 'Cybersecurity trainer and technical mentor specializing in network defense architectures, vulnerability assessment, ethical hacking concepts, and student training programs.',
-    linkedin: 'https://www.linkedin.com/in/sumithra-vadisala-b11baa3ba/',
-    highlights: ['Cybersecurity Training', 'Network Defense', 'Threat Assessment']
-  },
-  {
     id: 'meghana',
     name: 'SEERAM MEGHANA',
     role: 'DATA ANALYST TRAINER',
@@ -93,17 +82,6 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     highlights: ['Data Analytics', 'Business Intelligence', 'Data Modeling']
   },
   {
-    id: 'jahnavi',
-    name: 'BALIVADA JAHNAVI',
-    role: 'ACCOUNTANT',
-    subtitle: 'SHM Technologies Team',
-    image: '/images/team/jahnavi.webp',
-    fallbackImage: '/images/team/jahnavi.webp',
-    bio: 'Financial accountant overseeing corporate finance, financial audits, operational budgeting, tax compliance, and general ledger management at SHM Technologies.',
-    linkedin: 'https://linkedin.com',
-    highlights: ['Financial Accounting', 'Corporate Budgeting', 'Tax & Compliance']
-  },
-  {
     id: 'lokesh',
     name: 'LOKESH MUNAKALA',
     role: 'FULL STACK DEVELOPER',
@@ -113,28 +91,6 @@ export const LEADERSHIP_TEAM: LeaderMember[] = [
     bio: 'Full Stack Developer specializing in responsive frontend architectures, scalable backend services, RESTful APIs, and modern web application development.',
     linkedin: 'https://www.linkedin.com/in/lokesh-munakala-417241311/',
     highlights: ['Full Stack Development', 'Frontend Architecture', 'API Engineering']
-  },
-  {
-    id: 'hariprasad',
-    name: 'LAVETI HARIPRASAD',
-    role: 'AI ENGINEER',
-    subtitle: 'SHM Technologies Team',
-    image: '/images/team/hariprasad.webp',
-    fallbackImage: '/images/team/hariprasad.webp',
-    bio: 'AI Engineer specializing in artificial intelligence models, machine learning algorithms, deep learning pipelines, and predictive enterprise intelligence systems.',
-    linkedin: 'https://www.linkedin.com/in/l-hariprasad-25765a414',
-    highlights: ['Artificial Intelligence', 'Machine Learning', 'Deep Learning Pipelines']
-  },
-  {
-    id: 'siva-sundar',
-    name: 'SIVA SUNDAR SRISAILAPU',
-    role: 'GRAPHIC DESIGNER & VIDEO EDITOR',
-    subtitle: 'SHM Technologies Team',
-    image: '/images/team/siva-sundar.webp',
-    fallbackImage: '/images/team/siva-sundar.webp',
-    bio: 'Creative visual designer and video editor specializing in brand identity systems, digital UI assets, motion graphics, and corporate promotional media production.',
-    linkedin: 'https://www.linkedin.com/in/sivasundarsrisailapu',
-    highlights: ['Graphic Design', 'Video Editing', 'Motion Graphics']
   }
 ];
 
@@ -267,7 +223,8 @@ export function Leadership() {
           onMouseDown={handleMouseDown}
           className="team-marquee-track items-stretch gap-6 sm:gap-7 py-3 cursor-grab"
         >
-          {[...LEADERSHIP_TEAM, ...LEADERSHIP_TEAM].map((member, index) => (
+          {/* 4 copies: the loop scrolls by half the track, and each half must be wider than the widest screen */}
+          {[...LEADERSHIP_TEAM, ...LEADERSHIP_TEAM, ...LEADERSHIP_TEAM, ...LEADERSHIP_TEAM].map((member, index) => (
             <div
               key={`${member.id}-${index}`}
               onClick={() => { if (!dragState.current.wasDragged) setSelectedLeader(member); }}
