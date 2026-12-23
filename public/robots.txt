@@ -2,4 +2,16 @@ User-agent: *
 Allow: /
 Disallow: /backend/
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /backend/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /backend/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /backend/
+
 Sitemap: https://shmtechnologies.com/sitemap.xml
