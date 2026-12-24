@@ -1,305 +1,739 @@
 import { useRef, useEffect, useState, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 const NAVY = '#0B2545';
-const CYAN = '#00A8E8';
-const MESH_RADIUS = 84;
-const LAT_STEP_DEG = 9; // globe dots sit on latitude rows this far apart
-const DOT_SPACING = 6.4; // arc distance between neighbouring dots on a row (world units)
-const ACCENT_EVERY = 23; // every Nth dot becomes a cyan accent dot
-// Where the round badge sits in the original 1278×1230 logo (measured): centre + radius in px.
-// Scaled at runtime to the texture's real size (we load the 512px /logo-512.webp).
-// The texture is cropped to a square around it so the badge maps onto the circle undistorted,
-// without the image's dark corners. Radius is kept just inside the badge edge.
+
+// ---- Lighting: the key light slowly circles the scene, like day and night ----
+// The planets and the globe-dot shader share its direction, so both are always lit from the same side.
+const KEY_LIGHT_DISTANCE = 300;
+const DAYLIGHT_START = 2.3; // starting angle: upper left, in front of the globe
+const DAYLIGHT_SPEED = 0.11; // radians per second (one day lasts just under a minute)
+/** Key-light direction at an angle: it circles the globe but leans toward the viewer, so night faces front only briefly. */
+const daylightDir = (angle: number, out: THREE.Vector3) =>
+  out.set(Math.cos(angle), 0.42 + 0.12 * Math.sin(angle * 0.5), Math.sin(angle) * 0.75 + 0.4).normalize();
+const KEY_LIGHT_START = daylightDir(DAYLIGHT_START, new THREE.Vector3()).multiplyScalar(KEY_LIGHT_DISTANCE).toArray();
+
+// ---- Globe: small blue dots spread evenly over a sphere ----
+const GLOBE_RADIUS = 84;
+// Phones and tablets (coarse pointer) get fewer, slightly larger dots
+const COARSE_POINTER = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+const DOT_COUNT = COARSE_POINTER ? 1000 : 1500;
+const DOT_SIZE = COARSE_POINTER ? 2.4 : 2.1;
+const DOT_LIT = '#5CC8FF'; // side facing the light
+const DOT_SHADOW = '#0B3FA8'; // side away from it
+const DOT_SPARK = '#CFF3FF'; // the few twinkling dots
+const DOT_GLOW = '#1A9BFF'; // dots lit up by the cursor or the signal ripple (and the logo pulse)
+const GLOW_COLOR = new THREE.Color(DOT_GLOW);
+// The globe is laid out for this canvas aspect (width / height); narrower canvases (phones) shrink the scene to fit
+const DESIGN_ASPECT = 0.87;
+
+// ---- Cursor field: dots near the pointer brighten and lift off the globe, then settle back ----
+const CURSOR_RADIUS = 32; // world units
+const CURSOR_LIFT = 14;
+
+// ---- Signal ripple: every few seconds a ring of brighter dots travels out from the logo over the globe ----
+const RIPPLE_FIRST = 3.4; // seconds after mount, once the intro has settled
+const RIPPLE_PERIOD = 5.5;
+const RIPPLE_DURATION = 2.8;
+const RIPPLE_REACH = 1.75; // radians from the point facing the viewer (just past the globe's visible edge)
+const RIPPLE_WIDTH = 0.13; // radians
+
+// ---- Scroll: as the hero scrolls away the globe tilts back and dims, and the planets drift out and fade ----
+const SCROLL_RANGE = 0.85; // share of the viewport height over which the hand-off plays
+const SCROLL_DRIFT = 0.12; // how much the orbits widen
+
+// ---- Logo at the centre ----
+const LOGO_RADIUS = 48;
+// Where the round badge sits in the original 1278x1230 logo (measured): centre + radius in px.
+// Scaled at runtime to the texture's real size (we load the 512px /logo-512.webp) and used to crop
+// the texture to a square around the badge so it maps onto the circle undistorted.
 const LOGO_BADGE = { cx: 636, cy: 602, r: 553 };
-const LOGO_SOURCE_WIDTH = 1278; // width the LOGO_BADGE values were measured at
+const LOGO_SOURCE_WIDTH = 1278;
+const SWEEP_ARC = 1.1; // radians of the light gleam that travels around the logo's rim
+const SWEEP_SPEED = 0.7; // radians per second
+// Logo pulse: each time the signal ripple leaves the logo, its rim lights up and a soft halo breathes out
+const PULSE_HALO = 11; // halo width beyond the logo's white rim, world units
+const PULSE_STRENGTH = 0.6;
+const NAVY_COLOR = new THREE.Color(NAVY);
 
-// ---- Orbits: dotted rings around the logo with planets travelling along them ----
-interface OrbitSpec {
-  radius: number;
-  tiltX: number; // radians; ~PI/2 = seen edge-on
-  tiltZ: number;
-  speed: number; // radians per second (sign = direction)
-  dots: number;
-  planets: { size: number; color: string; offset: number; ring?: boolean }[];
+// ---- Planets: small detailed worlds on tilted, slightly elliptical, invisible orbits ----
+type PlanetKind = 'ocean' | 'giant' | 'ice' | 'iceGiant' | 'steel' | 'cobalt';
+interface RingSpec {
+  inner: number; // radii in planet sizes
+  outer: number;
+  tilt: number;
+  colors: [string, string]; // inner edge, outer edge
 }
-const ORBITS: OrbitSpec[] = [
-  { radius: 100, tiltX: 1.22, tiltZ: 0.32, speed: 0.42, dots: 150, planets: [{ size: 5.2, color: CYAN, offset: 0 }, { size: 3, color: '#7FD6F7', offset: Math.PI }] },
-  { radius: 112, tiltX: 1.36, tiltZ: -0.42, speed: -0.3, dots: 170, planets: [{ size: 6.6, color: NAVY, offset: 1.4, ring: true }] },
-  { radius: 92, tiltX: 1.05, tiltZ: -1.15, speed: 0.55, dots: 136, planets: [{ size: 3.8, color: '#3FA9DD', offset: 2.6 }] },
+interface MoonSpec {
+  distance: number; // in planet sizes
+  size: number; // in planet sizes
+  speed: number; // radians per second
+  tilt: number;
+  offset: number;
+}
+interface PlanetSpec {
+  kind: PlanetKind;
+  shell: number; // which orbit shell (ORBIT_SHELLS) the planet travels on
+  offset: number; // starting angle on that shell
+  size: number;
+  spin: number; // self-rotation, radians per second
+  axialTilt: number;
+  atmosphere: string; // rim-glow colour
+  clouds?: boolean; // separate cloud layer drifting over the surface
+  ring?: RingSpec;
+  moons?: MoonSpec[];
+  seed: number;
+}
+// ---- Orbits: three shells around the logo, each carrying two planets on roughly opposite sides ----
+// Each shell is a circle tilted toward the viewer (tilt: 0 = edge-on, PI/2 = face-on) and then turned in the screen
+// (roll). The tilts are chosen so no planet ever crosses the logo: on the near side a planet swings below it, larger
+// and in front of the dots; on the far side it passes above it, smaller, behind the dots and slightly hazed.
+// Two planets per shell keep the composition balanced at every moment. Inner shells are a little more face-on.
+const ORBIT_SHELLS = [
+  { a: 66, tilt: 1.24, roll: -0.32 }, // small rocky worlds, close to the logo
+  { a: 77, tilt: 1.16, roll: 0.4 }, // the ringed giant and the cobalt world
+  { a: 88, tilt: 0.94, roll: -0.08 } // the ocean world and the ice giant, with the deepest swing
 ];
-const TRAIL_LENGTH = 1.5; // radians of orbit lit up behind each planet
+const PLANETS: PlanetSpec[] = [
+  { kind: 'steel', shell: 0, offset: 0.2, size: 2.5, spin: 0.55, axialTilt: 0.1, atmosphere: '#DCE5F0', seed: 88 },
+  { kind: 'ice', shell: 0, offset: 0.2 + Math.PI + 0.35, size: 3.0, spin: 0.3, axialTilt: 0.2, atmosphere: '#C4ECFF', seed: 42 },
+  {
+    kind: 'giant', shell: 1, offset: 1.9, size: 5.0, spin: 0.7, axialTilt: -0.4, atmosphere: '#8FBDEB',
+    ring: { inner: 1.45, outer: 2.1, tilt: 1.22, colors: ['#7FA9D1', '#E4F1FB'] },
+    moons: [{ distance: 2.45, size: 0.2, speed: 1.3, tilt: 0.35, offset: 0 }],
+    seed: 21
+  },
+  {
+    kind: 'cobalt', shell: 1, offset: 1.9 + Math.PI - 0.3, size: 3.4, spin: 0.6, axialTilt: -0.25, atmosphere: '#7DB4FF', clouds: true,
+    moons: [{ distance: 2.1, size: 0.24, speed: -1.7, tilt: -0.5, offset: 2 }],
+    seed: 105
+  },
+  { kind: 'ocean', shell: 2, offset: 3.6, size: 4.5, spin: 0.45, axialTilt: 0.35, atmosphere: '#6FD6FF', clouds: true, seed: 7 },
+  {
+    kind: 'iceGiant', shell: 2, offset: 3.6 + Math.PI + 0.25, size: 3.5, spin: 0.5, axialTilt: 1.35, atmosphere: '#9CD4FF',
+    ring: { inner: 1.6, outer: 1.85, tilt: 0, colors: ['#9EC6EA', '#EAF4FC'] },
+    seed: 63
+  }
+];
+const orbitSize = (pl: PlanetSpec) => ORBIT_SHELLS[pl.shell].a;
+const OUTER_LAP = 60; // seconds per lap on the outer shell; inner shells are faster (Kepler's third law)
+const OUTER_A = Math.max(...ORBIT_SHELLS.map((sh) => sh.a));
+/** Angular speed (radians per second) on a shell of this size: every planet travels the same way round. */
+const meanMotion = (a: number) => ((2 * Math.PI) / OUTER_LAP) * (OUTER_A / a) ** 1.5;
+// Depth haze: on the far side of their orbits the planets blend a little toward the page background
+const HAZE_COLOR = new THREE.Color('#DCE8F4');
+const HAZE_AMOUNT = 0.24;
 
-/** Soft round sprite so dots render as circles instead of GPU squares. */
-function createDotTexture(): THREE.Texture {
-  const size = 64;
+// ---- Intro timeline (seconds) ----
+const LOGO_IN = 0.8; // logo pops in
+const DOTS_START = 0.15;
+const DOTS_DURATION = 1.7; // dots spiral in from scattered positions
+const PLANETS_START = 1.2;
+const PLANET_STAGGER = 0.16; // planets glide out onto their orbits one after another
+const PLANETS_DURATION = 1.1;
+
+// ---- Hover: a planet under the pointer grows a little, glows and slows down ----
+const HOVER_SCALE = 0.25;
+const HOVER_SLOWDOWN = 0.75;
+
+// ---- Drag to spin ----
+const DRAG_SPEED = 0.008; // radians per dragged pixel
+const SPIN_DAMPING = 2.2; // how fast a flick slows down (per second)
+const TILT_RETURN = 1.6; // how fast a dragged tilt eases back (per second)
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+const easeOutBack = (t: number) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+
+/**
+ * Shader for the globe dots: lit from the key light (lighter cyan facing it, deeper blue in shadow),
+ * bigger and brighter on the near side, faint on the far side, a few twinkling, and an intro in which
+ * every dot spirals in from a scattered start position to its place on the sphere.
+ * Dots near the cursor lift off the surface and light up, and so do the dots under the passing signal ripple.
+ */
+function createGlobeDotMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+      uIntro: { value: 0 },
+      uSize: { value: DOT_SIZE },
+      uScale: { value: 360 },
+      uFade: { value: 1 },
+      uLightDir: { value: daylightDir(DAYLIGHT_START, new THREE.Vector3()) },
+      uLit: { value: new THREE.Color(DOT_LIT) },
+      uShadow: { value: new THREE.Color(DOT_SHADOW) },
+      uSpark: { value: new THREE.Color(DOT_SPARK) },
+      uGlow: { value: new THREE.Color(DOT_GLOW) },
+      uCursor: { value: new THREE.Vector3() },
+      uCursorStrength: { value: 0 },
+      uRipple: { value: new THREE.Vector2() }
+    },
+    vertexShader: /* glsl */ `
+      attribute float aSeed;
+      attribute vec3 aScatter;
+      uniform float uTime;
+      uniform float uIntro;
+      uniform float uSize;
+      uniform float uScale;
+      uniform float uFade;
+      uniform vec3 uLightDir;
+      uniform vec3 uLit;
+      uniform vec3 uShadow;
+      uniform vec3 uSpark;
+      uniform vec3 uGlow;
+      uniform vec3 uCursor;
+      uniform float uCursorStrength;
+      uniform vec2 uRipple; // x: how far the ring has travelled from the point facing the viewer (radians), y: its strength
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        // Intro: each dot starts at its own moment and swirls in around the vertical axis
+        float t = clamp((uIntro - aSeed * 0.45) / 0.55, 0.0, 1.0);
+        float e = 1.0 - pow(1.0 - t, 3.0);
+        float ang = (1.0 - e) * 2.4;
+        vec3 s = aScatter;
+        s.xz = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * s.xz;
+        vec3 p = mix(s, position, e);
+
+        vec3 n = normalize(mat3(modelMatrix) * position);
+        vec4 world = modelMatrix * vec4(p, 1.0);
+
+        // Cursor field: dots close to the pointer lift off the surface
+        float dc = distance(world.xyz, uCursor) / ${CURSOR_RADIUS.toFixed(1)};
+        float pull = uCursorStrength * exp(-dc * dc) * e;
+        world.xyz += n * pull * ${CURSOR_LIFT.toFixed(1)};
+
+        // Signal ripple: a ring centred on the point of the globe that faces the viewer
+        float fromFront = acos(clamp(dot(n, normalize(cameraPosition)), -1.0, 1.0));
+        float dr = (fromFront - uRipple.x) / ${RIPPLE_WIDTH.toFixed(2)};
+        float ring = uRipple.y * exp(-dr * dr) * e;
+        float glow = max(pull, ring);
+
+        vec4 mv = viewMatrix * world;
+        gl_Position = projectionMatrix * mv;
+
+        float facing = dot(n, normalize(cameraPosition - world.xyz)); // 1 near side, -1 far side
+        float light = dot(n, uLightDir) * 0.5 + 0.5;
+        vec3 col = mix(uShadow, uLit, smoothstep(0.2, 0.95, light));
+
+        float twinkle = step(0.93, aSeed) * (0.5 + 0.5 * sin(uTime * 2.2 + aSeed * 60.0));
+        col = mix(col, uSpark, twinkle * 0.8);
+        vColor = mix(col, uGlow, glow * 0.9);
+
+        float depthScale = mix(0.55, 1.25, facing * 0.5 + 0.5);
+        gl_PointSize = uSize * depthScale * (1.0 + twinkle * 0.6 + max(pull * 1.6, ring * 1.3)) * uScale / -mv.z;
+        float alpha = mix(0.12, 1.0, smoothstep(-0.7, 0.5, facing)) * smoothstep(0.0, 0.35, t);
+        vAlpha = min(alpha + glow * 0.45, 1.0) * uFade;
+      }`,
+    fragmentShader: /* glsl */ `
+      varying vec3 vColor;
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - 0.5);
+        float a = 1.0 - smoothstep(0.32, 0.5, d);
+        if (a * vAlpha < 0.02) discard;
+        gl_FragColor = vec4(vColor, a * vAlpha);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true,
+    depthWrite: false
+  });
+}
+
+// ---- Procedural planet surfaces (painted once into small equirectangular canvases) ----
+type RGB = [number, number, number];
+const rgb = (h: string): RGB => {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
+const smoothstep = (a: number, b: number, t: number) => {
+  const x = clamp01((t - a) / (b - a));
+  return x * x * (3 - 2 * x);
+};
+function ramp(stops: [number, RGB][], t: number): RGB {
+  t = clamp01(t);
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i][0]) return mix(stops[i - 1][1], stops[i][1], (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
+  }
+  return stops[stops.length - 1][1];
+}
+
+/** Deterministic PRNG so every visit paints the same planets. */
+function mulberry32(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Fractal value noise for an equirectangular map; seamless around the planet (u wraps). */
+function makeFbm(seed: number, octaves = 4) {
+  const rnd = mulberry32(seed);
+  const layers = Array.from({ length: octaves }, (_, o) => {
+    const gw = 6 << o;
+    const gh = 3 << o;
+    return { gw, gh, grid: Float32Array.from({ length: gw * (gh + 1) }, () => rnd()) };
+  });
+  const s = (t: number) => t * t * (3 - 2 * t);
+  return (u: number, v: number) => {
+    let sum = 0, amp = 0.5, norm = 0;
+    for (const { gw, gh, grid } of layers) {
+      const x = u * gw, y = v * gh;
+      const x0 = Math.floor(x), y0 = Math.min(Math.floor(y), gh - 1);
+      const fx = s(x - x0), fy = s(y - y0);
+      const xa = ((x0 % gw) + gw) % gw, xb = (xa + 1) % gw;
+      const top = grid[y0 * gw + xa] + (grid[y0 * gw + xb] - grid[y0 * gw + xa]) * fx;
+      const bot = grid[(y0 + 1) * gw + xa] + (grid[(y0 + 1) * gw + xb] - grid[(y0 + 1) * gw + xa]) * fx;
+      sum += (top + (bot - top) * fy) * amp;
+      norm += amp;
+      amp *= 0.5;
+    }
+    return sum / norm;
+  };
+}
+
+function paintTexture(w: number, h: number, shade: (u: number, v: number) => RGB, alpha?: (u: number, v: number) => number): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
+  canvas.width = w;
+  canvas.height = h;
   const ctx = canvas.getContext('2d')!;
-  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  // crisp core with a soft halo
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(0.42, 'rgba(255,255,255,1)');
-  g.addColorStop(0.55, 'rgba(255,255,255,0.45)');
-  g.addColorStop(0.75, 'rgba(255,255,255,0.12)');
-  g.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, size, size);
+  const img = ctx.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const u = x / w, v = h > 1 ? y / (h - 1) : 0.5;
+      const [r, g, b] = shade(u, v);
+      const i = (y * w + x) * 4;
+      img.data[i] = r;
+      img.data[i + 1] = g;
+      img.data[i + 2] = b;
+      img.data[i + 3] = alpha ? alpha(u, v) * 255 : 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
   return tex;
 }
 
-// ---- Ripple shader for the dot sphere ------------------------------------
-// A wave front travels across the sphere surface from an origin point, with a
-// fainter echo behind it. Dots it passes lift outward, grow and turn cyan.
-// The far hemisphere fades via scene fog.
-const RIPPLE_SPEED = 0.85; // radians of arc per second
-const RIPPLE_CYCLE = 4.6; // radians: the front crosses the sphere (PI) then rests briefly
-const INTRO_SECONDS = 1.8; // dots assemble into the sphere, then ripples begin
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-const POINTER_RIPPLE_COOLDOWN = 2.2; // seconds between pointer-triggered ripples
-const HIT_SPHERE = new THREE.Sphere(new THREE.Vector3(0, 0, 0), MESH_RADIUS);
+/** Ocean world: deep and shallow blues, pale islands, white cloud bands and small ice caps. */
+function oceanTexture(seed: number) {
+  const land = makeFbm(seed, 5);
+  const clouds = makeFbm(seed + 99, 4);
+  const deep = rgb('#0757A8'), shallow = rgb('#22A4E8'), coast = rgb('#7FD8F2'), high = rgb('#CDF1FB'), white = rgb('#FFFFFF');
+  return paintTexture(256, 128, (u, v) => {
+    const e = land(u, v);
+    let c = e < 0.54 ? mix(deep, shallow, smoothstep(0.25, 0.54, e)) : mix(coast, high, smoothstep(0.54, 0.75, e));
+    const lat = Math.abs(v - 0.5) * 2;
+    c = mix(c, white, smoothstep(0.82, 0.95, lat)); // polar caps
+    const cl = smoothstep(0.56, 0.72, clouds(u * 1.0, v * 0.9 + 0.05 * Math.sin(u * Math.PI * 6)));
+    return mix(c, white, cl * 0.8);
+  });
+}
 
+/** Gas giant: warped navy-to-ice bands with one pale storm. */
+function giantTexture(seed: number) {
+  const n = makeFbm(seed, 3);
+  const stops: [number, RGB][] = [
+    [0, rgb('#0B2545')],
+    [0.35, rgb('#173F70')],
+    [0.6, rgb('#2F6DAA')],
+    [0.82, rgb('#8EBAE2')],
+    [1, rgb('#DCEBF8')]
+  ];
+  const storm = rgb('#EAF5FF');
+  return paintTexture(256, 128, (u, v) => {
+    const t = v + (n(u, v) - 0.5) * 0.09;
+    const b = 0.5 + 0.3 * Math.sin(t * Math.PI * 13 + 1.3) + 0.14 * Math.sin(t * Math.PI * 29) + 0.06 * Math.sin(t * Math.PI * 61 + 2);
+    let c = ramp(stops, b);
+    let du = Math.abs(u - 0.3);
+    du = Math.min(du, 1 - du);
+    const d = Math.sqrt((du / 0.075) ** 2 + ((v - 0.62) / 0.04) ** 2);
+    if (d < 1.25) c = mix(c, d < 1 ? storm : rgb('#1D4A80'), d < 1 ? (1 - d * d) * 0.85 : (1.25 - d) * 2);
+    return c;
+  });
+}
 
-/** Window event the hero badges fire to ripple the sphere from their side (detail: screen-space x/y/z). */
-const HERO_RIPPLE_EVENT = 'hero-sphere-ripple';
-const RIPPLE_ORIGINS = [
-  new THREE.Vector3(0.35, 0.55, 0.76),
-  new THREE.Vector3(-0.6, 0.2, 0.77),
-  new THREE.Vector3(0.1, -0.65, 0.75),
-  new THREE.Vector3(0.7, -0.1, 0.7)
-].map((v) => v.normalize());
+/** Small ice world: mottled pale blues with craters (also used, tinted, for the moon). */
+function iceTexture(seed: number) {
+  const n = makeFbm(seed, 5);
+  const rnd = mulberry32(seed + 5);
+  const craters = Array.from({ length: 16 }, () => ({ u: rnd(), v: 0.15 + rnd() * 0.7, r: 0.025 + rnd() * 0.06 }));
+  const stops: [number, RGB][] = [
+    [0, rgb('#5E9CC8')],
+    [0.45, rgb('#9FD2F0')],
+    [0.7, rgb('#D2EEFB')],
+    [1, rgb('#F4FBFF')]
+  ];
+  return paintTexture(256, 128, (u, v) => {
+    let c = ramp(stops, n(u, v) * 1.15 - 0.05);
+    const stretch = Math.max(Math.sin(Math.PI * v), 0.2); // equirectangular maps widen toward the poles
+    for (const cr of craters) {
+      let du = Math.abs(u - cr.u);
+      du = Math.min(du, 1 - du) * stretch * 2;
+      const d = Math.sqrt(du * du + (v - cr.v) ** 2) / cr.r;
+      if (d < 1) c = mix(c, rgb('#4F86B0'), (1 - d * d) * 0.35);
+      else if (d < 1.2) c = mix(c, rgb('#FFFFFF'), (1.2 - d) * 2.5 * 0.5);
+    }
+    return c;
+  });
+}
 
-const DOT_COLOR = '#06152B'; // deeper than NAVY so the dots read dark
+/** Ice giant: soft sky-blue bands with a hazy pole. */
+function iceGiantTexture(seed: number) {
+  const n = makeFbm(seed, 3);
+  const stops: [number, RGB][] = [
+    [0, rgb('#3E9FD6')],
+    [0.5, rgb('#8CCBF0')],
+    [1, rgb('#E1F3FD')]
+  ];
+  const haze = rgb('#F3FAFF');
+  return paintTexture(256, 128, (u, v) => {
+    const t = v + (n(u, v) - 0.5) * 0.05;
+    const c = ramp(stops, 0.55 + 0.18 * Math.sin(t * Math.PI * 7) + 0.08 * Math.sin(t * Math.PI * 19 + 1));
+    return mix(c, haze, smoothstep(0.75, 0.98, Math.abs(v - 0.5) * 2) * 0.7);
+  });
+}
 
-/**
- * Standard PointsMaterial (so sizing, round sprite and fog behave exactly as three intends)
- * with the ripple injected into its built-in shader.
- */
-function createRippleDotMaterial(map: THREE.Texture, uniforms: Record<string, THREE.IUniform>) {
-  const material = new THREE.PointsMaterial({
-    color: DOT_COLOR,
-    map,
-    size: 2.6,
-    sizeAttenuation: true,
+/** Steel world: brushed silver-grey plains streaked by wind, with bright frost at the poles (the scene's silver accent). */
+function steelTexture(seed: number) {
+  const n = makeFbm(seed, 5);
+  const streaks = makeFbm(seed + 3, 3);
+  const stops: [number, RGB][] = [
+    [0, rgb('#4A5A70')],
+    [0.35, rgb('#7D8CA2')],
+    [0.65, rgb('#B5C1D1')],
+    [1, rgb('#EAEFF5')]
+  ];
+  const frost = rgb('#F8FAFC');
+  return paintTexture(256, 128, (u, v) => {
+    const streak = 0.5 + 0.5 * Math.sin((u * 10 + streaks(u, v) * 2.5 + v * 3) * Math.PI * 2);
+    const c = ramp(stops, n(u, v) * 0.9 + streak * 0.14 - 0.04);
+    return mix(c, frost, smoothstep(0.86, 0.97, Math.abs(v - 0.5) * 2));
+  });
+}
+
+/** Cobalt cloud world: turbulent royal-blue bands. */
+function cobaltTexture(seed: number) {
+  const n = makeFbm(seed, 4);
+  const stops: [number, RGB][] = [
+    [0, rgb('#0B2A5B')],
+    [0.4, rgb('#1D4ED8')],
+    [0.7, rgb('#4F8DF5')],
+    [1, rgb('#C7DCFF')]
+  ];
+  return paintTexture(256, 128, (u, v) => {
+    const t = v + (n(u, v) - 0.5) * 0.22;
+    return ramp(stops, 0.5 + 0.32 * Math.sin(t * Math.PI * 10 + 0.7) + 0.12 * Math.sin(t * Math.PI * 27 + u * Math.PI * 4));
+  });
+}
+
+/** Cloud layer: white wisps on a transparent map, stretched along the latitudes. */
+function cloudTexture(seed: number) {
+  const n = makeFbm(seed, 5);
+  return paintTexture(
+    256,
+    128,
+    () => [255, 255, 255],
+    (u, v) => smoothstep(0.52, 0.74, n(u, v * 0.8 + 0.06 * Math.sin(u * Math.PI * 8))) * 0.85
+  );
+}
+
+const SURFACES: Record<PlanetKind, (seed: number) => THREE.CanvasTexture> = {
+  ocean: oceanTexture,
+  giant: giantTexture,
+  ice: iceTexture,
+  iceGiant: iceGiantTexture,
+  steel: steelTexture,
+  cobalt: cobaltTexture
+};
+
+/** Ring bands: a 1D strip, mapped radially across the ring. */
+function ringTexture(seed: number, colors: [string, string]) {
+  const rnd = mulberry32(seed);
+  const bands = Array.from({ length: 2 }, () => rnd() * Math.PI * 2);
+  const inner = rgb(colors[0]), outer = rgb(colors[1]);
+  const density = (u: number) =>
+    0.35 + 0.35 * (0.5 + 0.5 * Math.sin(u * 47 + bands[0])) + 0.2 * (0.5 + 0.5 * Math.sin(u * 113 + bands[1]));
+  return paintTexture(
+    512,
+    1,
+    (u) => mix(inner, outer, u),
+    (u) => {
+      const gap = 1 - 0.85 * (1 - smoothstep(0, 0.035, Math.abs(u - 0.64))); // one clear division
+      const edge = smoothstep(0, 0.06, u) * (1 - smoothstep(0.9, 1, u));
+      return clamp01(density(u) * gap * edge * 0.9);
+    }
+  );
+}
+
+/** RingGeometry with UVs running from the inner edge (u=0) to the outer edge (u=1). */
+function createRingGeometry(inner: number, outer: number) {
+  const geo = new THREE.RingGeometry(inner, outer, 128, 1);
+  const pos = geo.getAttribute('position');
+  const uv = geo.getAttribute('uv');
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    uv.setXY(i, (v.length() - inner) / (outer - inner), 0.5);
+  }
+  return geo;
+}
+
+/** Partial ring whose UVs run along the arc (u=0 at the start, u=1 at the end), for the logo's rim gleam. */
+function createArcGeometry(inner: number, outer: number, arc: number) {
+  const geo = new THREE.RingGeometry(inner, outer, 64, 1, 0, arc);
+  const pos = geo.getAttribute('position');
+  const uv = geo.getAttribute('uv');
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    let ang = Math.atan2(v.y, v.x);
+    if (ang < 0) ang += Math.PI * 2;
+    if (ang > Math.PI * 2 - 1e-4) ang = 0;
+    uv.setXY(i, ang / arc, 0.5);
+  }
+  return geo;
+}
+
+/** Fresnel rim glow: clear in the middle, coloured toward the silhouette; uStrength brightens it on hover. */
+function createAtmosphereMaterial(color: string) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(color) }, uStrength: { value: 0.85 } },
+    vertexShader: /* glsl */ `
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vView = normalize(-mv.xyz);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uColor;
+      uniform float uStrength;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        float rim = pow(1.0 - max(dot(normalize(vNormal), normalize(vView)), 0.0), 2.6);
+        gl_FragColor = vec4(uColor, min(rim * uStrength, 1.0));
+        #include <colorspace_fragment>
+      }`,
     transparent: true,
-    alphaTest: 0.05,
-    opacity: 1,
     depthWrite: false
   });
-  material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.vertexShader = shader.vertexShader
-      .replace(
-        'void main() {',
-        /* glsl */ `uniform float uPhase;
-        uniform float uIntro;
-        uniform float uTime;
-        varying float vIntro;
-        varying float vRim;
-        varying float vTwinkle;
-        uniform vec3 uOrigin;
-        varying float vWave;
-        float rippleBand(float d) { return exp(-d * d * 12.0); }
-        void main() {`
-      )
-      .replace(
-        '#include <begin_vertex>',
-        /* glsl */ `#include <begin_vertex>
-        vec3 rippleDir = normalize(position);
-        // Intro: each dot glides in from 35% further out, sweeping top to bottom with a little jitter
-        float introJitter = fract(sin(dot(position.xy, vec2(12.9898, 78.233))) * 43758.5453);
-        float introDelay = (0.5 - rippleDir.y * 0.5) * 0.5 + introJitter * 0.12;
-        float introT = clamp((uIntro - introDelay) / 0.4, 0.0, 1.0);
-        vIntro = 1.0 - pow(1.0 - introT, 3.0);
-        // Shimmer: each dot breathes on its own phase
-        vTwinkle = 0.82 + 0.28 * sin(uTime * 1.3 + introJitter * 6.2831);
-        // Organic size variety: a second hash gives each dot a fixed scale in 0.7–1.35
-        float sizeHash = fract(sin(dot(position.yz, vec2(39.3468, 11.135))) * 24634.6345);
-        vTwinkle *= 0.7 + sizeHash * 0.65;
-        transformed = mix(transformed * 1.35, transformed, vIntro);
-        float rippleAng = acos(clamp(dot(rippleDir, uOrigin), -1.0, 1.0));
-        float rippleWave = rippleBand(rippleAng - uPhase) + 0.45 * rippleBand(rippleAng - (uPhase - 0.7));
-        rippleWave *= 1.0 - smoothstep(2.4, 3.14, uPhase); // dissolve at the far pole
-        vWave = clamp(rippleWave, 0.0, 1.0);
-        transformed += rippleDir * vWave * 7.0;
-        // Rim factor: 0 facing the camera, 1 at the silhouette
-        vRim = 1.0 - abs(normalize(normalMatrix * rippleDir).z);`
-      )
-      .replace(
-        '#include <logdepthbuf_vertex>',
-        /* glsl */ `gl_PointSize *= (1.0 + vWave * 1.8) * vIntro * vTwinkle;
-        #include <logdepthbuf_vertex>`
-      );
-    shader.fragmentShader = shader.fragmentShader
-      .replace('void main() {', /* glsl */ `uniform vec3 uWaveColor;
-        varying float vWave;
-        varying float vIntro;
-        varying float vRim;
-        void main() {`)
-      .replace(
-        'vec4 diffuseColor = vec4( diffuse, opacity );',
-        'vec4 diffuseColor = vec4( mix( mix( diffuse, uWaveColor, pow( vRim, 3.0 ) * 0.45 ), uWaveColor, vWave ), opacity * vIntro );'
-      );
-  };
-  return material;
 }
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+
 /**
- * Hero visual: a sphere of evenly spaced dots around the circular SHM logo.
- * The sphere turns slowly and leans toward the pointer, ripples of light travel across it,
- * and its far side fades with depth.
- * The logo and its rings always draw on top, so the mesh never covers the logo text.
+ * Minimal hero visual: the round SHM logo inside a slowly turning, lit globe of small blue dots,
+ * with six small, detailed planets in the brand's blues on three nested orbit shells that frame the logo without
+ * ever crossing it (two planets per shell, inner shells faster).
+ * The logo is a disc at the globe's centre, so near-side dots and planets cross over it and far-side
+ * ones pass behind it. The light slowly circles the scene (day and night), a faint signal ripple travels
+ * out from the logo every few seconds (the logo's rim pulses as it leaves), and dots near the pointer lift and light up. Visitors can drag the
+ * globe to spin it (a flick keeps it turning), and a planet under the pointer grows a little, glows and
+ * slows down. As the hero scrolls away, the globe tilts back and dims and the planets drift out and fade.
  */
 export function ParticleGlobe() {
+  const gl = useThree((s) => s.gl);
   const rootRef = useRef<THREE.Group>(null);
-  const meshRef = useRef<THREE.Group>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
-  const ringRef2 = useRef<THREE.Mesh>(null);
-  const accentMatRef = useRef<THREE.PointsMaterial>(null);
-  const orbitGroupRef = useRef<THREE.Group>(null);
+  const globeRef = useRef<THREE.Group>(null);
   const logoRef = useRef<THREE.Group>(null);
-  // Ripple timeline: start time + origin; auto-advances, or restarts where the pointer touches the sphere
-  const ripple = useRef({ start: INTRO_SECONDS, autoIndex: 0, lastPointer: new THREE.Vector2(9, 9), lastTrigger: -Infinity });
-  const scratch = useMemo(() => ({ hit: new THREE.Vector3() }), []);
-  const pendingRipple = useRef<THREE.Vector3 | null>(null);
-
-  // Badges (or anything else) can request a ripple from a given side of the sphere
-  useEffect(() => {
-    const onRipple = (e: Event) => {
-      const { x, y, z } = (e as CustomEvent<{ x: number; y: number; z: number }>).detail;
-      pendingRipple.current = new THREE.Vector3(x, y, z).normalize();
-    };
-    window.addEventListener(HERO_RIPPLE_EVENT, onRipple);
-    return () => window.removeEventListener(HERO_RIPPLE_EVENT, onRipple);
-  }, []);
-  const arcRef = useRef<THREE.Mesh>(null);
-  const arcRef2 = useRef<THREE.Mesh>(null);
+  const sweepRef = useRef<THREE.Mesh>(null);
+  const keyLightRef = useRef<THREE.DirectionalLight>(null);
+  const haloRef = useRef<THREE.Mesh>(null);
+  const rimRef = useRef<THREE.Mesh>(null);
+  const systemRef = useRef<THREE.Group>(null);
+  const planetPhase = useRef(0); // eased drag + pointer offset along the orbits
+  const planetRefs = useRef<(THREE.Group | null)[]>([]);
+  const bodyRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const cloudRefs = useRef<(THREE.Mesh | null)[]>([]);
+  const moonRefs = useRef<(THREE.Group | null)[][]>(PLANETS.map(() => []));
   const [logoTexture, setLogoTexture] = useState<THREE.Texture | null>(null);
   const reduceMotion = useMemo(prefersReducedMotion, []);
+  const dotMaterial = useMemo(() => createGlobeDotMaterial(), []);
 
-  const dotTexture = useMemo(() => createDotTexture(), []);
-
-  const rippleUniforms = useMemo(
-    () => ({
-      uPhase: { value: RIPPLE_CYCLE }, // past the far pole = no visible wave
-      uIntro: { value: reduceMotion ? 1 : 0 },
-      uTime: { value: 0 },
-      uOrigin: { value: RIPPLE_ORIGINS[0].clone() },
-      uWaveColor: { value: new THREE.Color(CYAN) }
-    }),
-    [reduceMotion]
-  );
-  const dotMaterial = useMemo(() => createRippleDotMaterial(dotTexture, rippleUniforms), [dotTexture, rippleUniforms]);
-
-
-  // Dotted globe: dots on evenly spaced latitude rows, each row filled at a constant spacing,
-  // so the sphere reads like a classic dotted globe (plus a dot at each pole)
-  const { vertexGeometry, accentGeometry } = useMemo(() => {
-    const pts: number[] = [0, MESH_RADIUS, 0, 0, -MESH_RADIUS, 0];
-    for (let lat = -90 + LAT_STEP_DEG; lat < 90; lat += LAT_STEP_DEG) {
-      const phi = THREE.MathUtils.degToRad(lat);
-      const ringR = Math.cos(phi) * MESH_RADIUS;
-      const y = Math.sin(phi) * MESH_RADIUS;
-      const count = Math.max(6, Math.round((2 * Math.PI * ringR) / DOT_SPACING));
-      const phase = (lat / LAT_STEP_DEG) % 2 ? Math.PI / count : 0; // stagger alternate rows
-      for (let i = 0; i < count; i++) {
-        const th = phase + (i / count) * Math.PI * 2;
-        pts.push(Math.cos(th) * ringR, y, Math.sin(th) * ringR);
-      }
+  // Dotted globe: a Fibonacci spiral spreads the dots evenly (no rows or seams).
+  // Each dot also gets a random seed (intro timing, twinkle) and a scattered start position for the intro.
+  const globeGeometry = useMemo(() => {
+    const rnd = mulberry32(1234);
+    const pos = new Float32Array(DOT_COUNT * 3);
+    const scatter = new Float32Array(DOT_COUNT * 3);
+    const seed = new Float32Array(DOT_COUNT);
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const dir = new THREE.Vector3();
+    for (let i = 0; i < DOT_COUNT; i++) {
+      const y = 1 - ((i + 0.5) / DOT_COUNT) * 2;
+      const r = Math.sqrt(1 - y * y);
+      const th = i * golden;
+      pos.set([Math.cos(th) * r * GLOBE_RADIUS, y * GLOBE_RADIUS, Math.sin(th) * r * GLOBE_RADIUS], i * 3);
+      dir.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize().multiplyScalar(GLOBE_RADIUS * (1.4 + rnd()));
+      scatter.set([dir.x, dir.y, dir.z], i * 3);
+      seed[i] = rnd();
     }
-    const merged = new THREE.BufferGeometry();
-    merged.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-
-    const accents: number[] = [];
-    for (let i = 0; i < pts.length / 3; i += ACCENT_EVERY) {
-      accents.push(pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2]);
-    }
-    const accent = new THREE.BufferGeometry();
-    accent.setAttribute('position', new THREE.Float32BufferAttribute(accents, 3));
-
-    return { vertexGeometry: merged, accentGeometry: accent };
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('aScatter', new THREE.BufferAttribute(scatter, 3));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+    return geo;
   }, []);
 
-  // Orbit rings: dots on a circle, with a colour attribute the frame loop lights up behind each planet
-  const orbitData = useMemo(
+  // Planet surfaces, clouds, rings and atmospheres (built once)
+  const planetAssets = useMemo(
     () =>
-      ORBITS.map((o) => {
-        const pos = new Float32Array(o.dots * 3);
-        const col = new Float32Array(o.dots * 3);
-        for (let i = 0; i < o.dots; i++) {
-          const th = (i / o.dots) * Math.PI * 2;
-          pos[i * 3] = Math.cos(th) * o.radius;
-          pos[i * 3 + 1] = 0;
-          pos[i * 3 + 2] = Math.sin(th) * o.radius;
-        }
-        const geo = new THREE.BufferGeometry();
-        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-        return { spec: o, geo };
-      }),
+      PLANETS.map((pl) => ({
+        surface: SURFACES[pl.kind](pl.seed),
+        clouds: pl.clouds ? cloudTexture(pl.seed + 500) : null,
+        atmosphere: createAtmosphereMaterial(pl.atmosphere),
+        orbitQuat: new THREE.Quaternion().setFromEuler(new THREE.Euler(ORBIT_SHELLS[pl.shell].tilt, 0, ORBIT_SHELLS[pl.shell].roll, 'ZYX')), // tilt, then roll in the screen
+        ring: pl.ring
+          ? { geometry: createRingGeometry(pl.size * pl.ring.inner, pl.size * pl.ring.outer), texture: ringTexture(pl.seed, pl.ring.colors) }
+          : null
+      })),
     []
   );
-  const orbitColors = useMemo(() => ({ base: new THREE.Color('#5B7A9C'), lit: new THREE.Color(CYAN), tmp: new THREE.Color() }), []);
-  const planetRefs = useRef<(THREE.Group | null)[]>([]);
-  const planetWorld = useMemo(() => new THREE.Vector3(), []);
+  const moonTexture = useMemo(() => iceTexture(77), []);
+  const sweep = useMemo(
+    () => ({
+      geometry: createArcGeometry(LOGO_RADIUS - 0.4, LOGO_RADIUS + 0.6, SWEEP_ARC),
+      texture: paintTexture(128, 1, () => [255, 255, 255], (u) => Math.pow(Math.sin(Math.PI * u), 3))
+    }),
+    []
+  );
+  const halo = useMemo(
+    () => ({
+      geometry: createRingGeometry(LOGO_RADIUS + 3.2, LOGO_RADIUS + 3.2 + PULSE_HALO),
+      texture: paintTexture(64, 1, () => [255, 255, 255], (u) => Math.pow(1 - u, 2.2))
+    }),
+    []
+  );
+  const anomalies = useRef(PLANETS.map((pl) => pl.offset)); // current angle of each planet on its orbit
+  const hovered = useRef(-1);
+  const hoverAmount = useRef(PLANETS.map(() => 0));
 
-  /** Place planets on their orbits and light the orbit dots trailing behind them. */
-  const updateOrbits = (time: number) => {
-    let p = 0;
-    orbitData.forEach(({ spec, geo }) => {
-      const colAttr = geo.getAttribute('color') as THREE.BufferAttribute;
-      const angles = spec.planets.map((pl) => pl.offset + time * spec.speed);
-      for (let i = 0; i < spec.dots; i++) {
-        const th = (i / spec.dots) * Math.PI * 2;
-        let glow = 0;
-        for (const a of angles) {
-          // distance behind the planet along its direction of travel
-          let d = (a - th) * Math.sign(spec.speed);
-          d = ((d % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-          if (d < TRAIL_LENGTH) glow = Math.max(glow, 1 - d / TRAIL_LENGTH);
-        }
-        orbitColors.tmp.copy(orbitColors.base).lerp(orbitColors.lit, glow * glow);
-        colAttr.setXYZ(i, orbitColors.tmp.r, orbitColors.tmp.g, orbitColors.tmp.b);
+  /** Position on a planet's orbit (world space), with the orbit size scaled for the intro glide. */
+  const orbitPoint = (i: number, theta: number, scale: number, out: THREE.Vector3) => {
+    const r = orbitSize(PLANETS[i]) * scale;
+    return out.set(Math.cos(theta) * r, 0, Math.sin(theta) * r).applyQuaternion(planetAssets[i].orbitQuat);
+  };
+
+  /**
+   * Advance the planets (inner shells faster), turn them, their clouds
+   * and moons, and haze them slightly on the far side. `phase` turns the whole system along the orbits (drag + lean).
+   */
+  const updatePlanets = (time: number, dt: number, introAt: (i: number) => number, away = 0, phase = 0) => {
+    const fade = 1 - smoothstep(0, 0.75, away); // planets shrink away as the hero scrolls out
+    PLANETS.forEach((pl, i) => {
+      const intro = introAt(i);
+      const ease = 1 - Math.exp(-dt * 8);
+      const h = (hoverAmount.current[i] += ((hovered.current === i ? 1 : 0) - hoverAmount.current[i]) * ease);
+      const theta = anomalies.current[i];
+      const g = planetRefs.current[i];
+      let haze = 0;
+      if (g) {
+        orbitPoint(i, theta + phase, (0.55 + 0.45 * intro) * (1 + SCROLL_DRIFT * away), g.position);
+        g.scale.setScalar(Math.max(intro * fade, 0.001) * (1 + HOVER_SCALE * h));
+        haze = HAZE_AMOUNT * (1 - smoothstep(-0.9, 0.35, g.position.z / orbitSize(pl)));
       }
-      colAttr.needsUpdate = true;
-
-      spec.planets.forEach((_, k) => {
-        const g = planetRefs.current[p++];
-        if (!g) return;
-        g.position.set(Math.cos(angles[k]) * spec.radius, 0, Math.sin(angles[k]) * spec.radius);
-        // Near side passes over the logo; far side tucks behind it
-        g.getWorldPosition(planetWorld);
-        const front = planetWorld.z > 0;
-        g.traverse((o) => {
-          if (o instanceof THREE.Mesh || o instanceof THREE.Sprite) {
-            o.renderOrder = front ? 12 : 1;
-            (o.material as THREE.Material).depthTest = !front;
-          }
-        });
+      const body = bodyRefs.current[i];
+      if (body) {
+        body.rotation.y = time * pl.spin;
+        const mat = body.material as THREE.MeshStandardMaterial;
+        mat.color.setScalar(1 - haze);
+        mat.emissive.copy(HAZE_COLOR).multiplyScalar(haze);
+      }
+      const clouds = cloudRefs.current[i];
+      if (clouds) {
+        clouds.rotation.y = time * pl.spin * 1.35 + 0.5; // clouds drift a little faster than the ground
+        (clouds.material as THREE.MeshStandardMaterial).color.setScalar(1 - haze * 0.5);
+      }
+      moonRefs.current[i].forEach((m, k) => {
+        if (m && pl.moons) m.rotation.y = pl.moons[k].offset + time * pl.moons[k].speed;
       });
+      planetAssets[i].atmosphere.uniforms.uStrength.value = (0.85 + 0.8 * h) * (1 - haze);
+
+      anomalies.current[i] = theta + dt * meanMotion(orbitSize(pl)) * (1 - HOVER_SLOWDOWN * h);
     });
   };
 
-  // Asynchronously load the logo texture to avoid Suspense rendering halts
+  // Drag to spin: horizontal drags turn the globe, vertical drags tilt it; a flick keeps spinning
+  const drag = useRef({ active: false, x: 0, y: 0, t: 0, offY: 0, offX: 0, vel: 0 });
+  const cursor = useRef({ inside: false, strength: 0, point: new THREE.Vector3() });
+  const scroll = useRef(0);
+  const scratch = useMemo(
+    () => ({ light: new THREE.Vector3(), ray: new THREE.Ray(), hit: new THREE.Vector3(), sphere: new THREE.Sphere(new THREE.Vector3(), GLOBE_RADIUS) }),
+    []
+  );
   useEffect(() => {
-    const loader = new THREE.TextureLoader();
+    if (reduceMotion) return;
+    const el = gl.domElement;
+    const d = drag.current;
+    el.style.touchAction = 'pan-y'; // vertical swipes still scroll the page
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      d.active = true;
+      d.x = e.clientX;
+      d.y = e.clientY;
+      d.t = e.timeStamp;
+      d.vel = 0;
+      el.setPointerCapture(e.pointerId);
+    };
+    const onMove = (e: PointerEvent) => {
+      cursor.current.inside = e.pointerType !== 'touch'; // the cursor field is for mice and pens, not fingers
+      if (!d.active) return;
+      const dx = e.clientX - d.x;
+      const dy = e.clientY - d.y;
+      const dtSec = Math.max((e.timeStamp - d.t) / 1000, 1 / 240);
+      d.x = e.clientX;
+      d.y = e.clientY;
+      d.t = e.timeStamp;
+      d.offY += dx * DRAG_SPEED;
+      d.offX = clamp(d.offX + dy * DRAG_SPEED * 0.6, -0.6, 0.6);
+      d.vel = clamp(d.vel * 0.7 + ((dx * DRAG_SPEED) / dtSec) * 0.3, -6, 6);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!d.active) return;
+      d.active = false;
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+    };
+    const onLeave = () => {
+      cursor.current.inside = false;
+    };
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
+    el.addEventListener('pointerleave', onLeave);
+    return () => {
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointermove', onMove);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('pointerleave', onLeave);
+    };
+  }, [gl, reduceMotion]);
+
+  // Load the logo texture without Suspense, cropped to the round badge
+  useEffect(() => {
     let loaded: THREE.Texture | null = null;
-    loader.load(
+    new THREE.TextureLoader().load(
       '/logo-512.webp?v=2',
       (texture) => {
         texture.colorSpace = THREE.SRGBColorSpace;
-        // Crop to the badge: square UV window centred on it (flipY: v runs bottom → top)
         const img = texture.image as { width: number; height: number };
-        const k = img.width / LOGO_SOURCE_WIDTH; // texture may be a downscaled copy of the original
+        const k = img.width / LOGO_SOURCE_WIDTH;
         const cx = LOGO_BADGE.cx * k, cy = LOGO_BADGE.cy * k, r = LOGO_BADGE.r * k;
         texture.repeat.set((2 * r) / img.width, (2 * r) / img.height);
-        texture.offset.set((cx - r) / img.width, 1 - (cy + r) / img.height);
+        texture.offset.set((cx - r) / img.width, 1 - (cy + r) / img.height); // flipY: v runs bottom to top
         texture.anisotropy = 8;
         texture.needsUpdate = true;
         loaded = texture;
@@ -313,15 +747,24 @@ export function ParticleGlobe() {
     };
   }, []);
 
-  // Explicit WebGL resource disposal on component destruction
+  // Free GPU resources on unmount
   useEffect(() => {
     const root = rootRef.current;
     return () => {
-      dotTexture.dispose();
       dotMaterial.dispose();
-      vertexGeometry.dispose();
-      accentGeometry.dispose();
-      orbitData.forEach(({ geo }) => geo.dispose());
+      globeGeometry.dispose();
+      moonTexture.dispose();
+      sweep.geometry.dispose();
+      sweep.texture.dispose();
+      halo.geometry.dispose();
+      halo.texture.dispose();
+      planetAssets.forEach((p) => {
+        p.surface.dispose();
+        p.clouds?.dispose();
+        p.atmosphere.dispose();
+        p.ring?.geometry.dispose();
+        p.ring?.texture.dispose();
+      });
       root?.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry?.dispose();
@@ -330,208 +773,203 @@ export function ParticleGlobe() {
         }
       });
     };
-  }, [dotTexture, dotMaterial, vertexGeometry, accentGeometry, orbitData]);
+  }, [dotMaterial, globeGeometry, moonTexture, planetAssets, sweep, halo]);
 
   const placedStatic = useRef(false);
-  useFrame((state) => {
+  useFrame((state, delta) => {
+    // Point sizes follow the canvas height, as three's own size attenuation does
+    dotMaterial.uniforms.uScale.value = (state.size.height * state.viewport.dpr) / 2;
+    // Narrow canvases (phones) shrink the whole scene so the outer planets stay inside the frame
+    const fit = Math.min(1, state.size.width / state.size.height / DESIGN_ASPECT);
+    rootRef.current?.scale.setScalar(fit);
+
     if (reduceMotion) {
       if (!placedStatic.current) {
-        updateOrbits(0);
+        dotMaterial.uniforms.uIntro.value = 1;
+        updatePlanets(0, 0, () => 1);
         placedStatic.current = true;
       }
       return;
     }
     const time = state.clock.getElapsedTime();
-    updateOrbits(time);
+    const dt = Math.min(delta, 0.05);
+    const uniforms = dotMaterial.uniforms;
 
-    rippleUniforms.uTime.value = time;
+    // Scroll hand-off: 0 at the top of the page, 1 once the hero has mostly scrolled away
+    const scrollTarget = clamp(window.scrollY / (window.innerHeight * SCROLL_RANGE), 0, 1);
+    scroll.current += (scrollTarget - scroll.current) * (1 - Math.exp(-dt * 6));
+    const away = scroll.current;
+    const globeScale = 1 - 0.1 * away;
+    uniforms.uFade.value = 1 - 0.55 * away;
 
+    // Intro: logo pops in, dots spiral into the globe, then planets glide out onto their orbits one by one
+    if (logoRef.current) logoRef.current.scale.setScalar((0.7 + 0.3 * easeOutBack(clamp(time / LOGO_IN, 0, 1))) * (1 - 0.06 * away));
+    uniforms.uIntro.value = clamp((time - DOTS_START) / DOTS_DURATION, 0, 1);
+    uniforms.uTime.value = time;
 
-    // Intro progress (0 → 1 over INTRO_SECONDS)
-    const intro = Math.min(time / INTRO_SECONDS, 1);
-    rippleUniforms.uIntro.value = intro;
-    const introEase = easeOutCubic(Math.min(time / 1.2, 1));
+    // Day and night: the key light slowly circles the scene
+    const lightDir = daylightDir(DAYLIGHT_START + time * DAYLIGHT_SPEED, scratch.light);
+    (uniforms.uLightDir.value as THREE.Vector3).copy(lightDir);
+    keyLightRef.current?.position.copy(lightDir).multiplyScalar(KEY_LIGHT_DISTANCE);
 
-    // Logo settles in from 88%
-    if (logoRef.current) {
-      logoRef.current.scale.setScalar(0.88 + 0.12 * introEase);
+    // Signal ripple: a ring of brighter dots travels out from the logo to the globe's edge, then rests
+    const sinceFirst = time - RIPPLE_FIRST;
+    const phase = sinceFirst >= 0 ? (sinceFirst % RIPPLE_PERIOD) / RIPPLE_DURATION : 2;
+    const ripple = uniforms.uRipple.value as THREE.Vector2;
+    if (phase < 1) {
+      ripple.set(0.05 + RIPPLE_REACH * (1 - Math.pow(1 - phase, 1.6)), smoothstep(0, 0.08, phase) * Math.pow(1 - phase, 1.3) * (1 - away));
+    } else ripple.set(0, 0);
+
+    // Logo pulse: as the ripple leaves the logo, the rim lights up, a soft halo breathes out and the logo swells a touch
+    const pulse = phase < 1 ? smoothstep(0, 0.16, phase) * (1 - smoothstep(0.16, 0.6, phase)) * (1 - away) : 0;
+    if (haloRef.current) (haloRef.current.material as THREE.MeshBasicMaterial).opacity = PULSE_STRENGTH * pulse;
+    if (rimRef.current) (rimRef.current.material as THREE.MeshBasicMaterial).color.copy(NAVY_COLOR).lerp(GLOW_COLOR, 0.65 * pulse);
+    logoRef.current?.scale.multiplyScalar(1 + 0.012 * pulse);
+
+    // A soft gleam travels around the logo's rim
+    if (sweepRef.current) {
+      sweepRef.current.rotation.z = -time * SWEEP_SPEED;
+      (sweepRef.current.material as THREE.MeshBasicMaterial).opacity = 0.8 * clamp((time - LOGO_IN) / 0.6, 0, 1);
     }
 
-    // Ripple: starts once the dots have assembled
-    const rp = ripple.current;
-    if (time >= INTRO_SECONDS) {
-      // A badge asked for a ripple from its side of the sphere
-      if (pendingRipple.current && meshRef.current) {
-        scratch.hit.copy(pendingRipple.current).multiplyScalar(MESH_RADIUS);
-        meshRef.current.worldToLocal(scratch.hit);
-        rippleUniforms.uOrigin.value.copy(scratch.hit).normalize();
-        rp.start = time;
-        rp.lastTrigger = time;
-        pendingRipple.current = null;
-      }
-      // Pointer moved over the sphere? Start a ripple from the touched point (with cooldown)
-      const moved = rp.lastPointer.distanceToSquared(state.pointer) > 1e-6;
-      rp.lastPointer.copy(state.pointer);
-      if (moved && time - rp.lastTrigger > POINTER_RIPPLE_COOLDOWN && meshRef.current) {
-        state.raycaster.setFromCamera(state.pointer, state.camera);
-        if (state.raycaster.ray.intersectSphere(HIT_SPHERE, scratch.hit)) {
-          meshRef.current.worldToLocal(scratch.hit);
-          rippleUniforms.uOrigin.value.copy(scratch.hit).normalize();
-          rp.start = time;
-          rp.lastTrigger = time;
-        }
-      }
-      // Otherwise auto-advance to the next preset origin when the current ripple finishes
-      if ((time - rp.start) * RIPPLE_SPEED > RIPPLE_CYCLE) {
-        rp.autoIndex = (rp.autoIndex + 1) % RIPPLE_ORIGINS.length;
-        rippleUniforms.uOrigin.value.copy(RIPPLE_ORIGINS[rp.autoIndex]);
-        rp.start = time;
-      }
-      rippleUniforms.uPhase.value = (time - rp.start) * RIPPLE_SPEED;
+    // Cursor field: where the pointer meets the globe, nearby dots lift and light up
+    const c = cursor.current;
+    const { ray, hit, sphere } = scratch;
+    ray.origin.setFromMatrixPosition(state.camera.matrixWorld);
+    ray.direction.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera).sub(ray.origin).normalize();
+    sphere.radius = GLOBE_RADIUS * globeScale * fit;
+    const onGlobe = c.inside && ray.intersectSphere(sphere, hit) !== null;
+    if (onGlobe) {
+      if (c.strength < 0.02) c.point.copy(hit);
+      else c.point.lerp(hit, 1 - Math.exp(-dt * 14));
+    }
+    c.strength += ((onGlobe ? 1 : 0) - c.strength) * (1 - Math.exp(-dt * (onGlobe ? 7 : 3)));
+    (uniforms.uCursor.value as THREE.Vector3).copy(c.point);
+    uniforms.uCursorStrength.value = c.strength * (1 - away);
+    // Globe: slow automatic turn + drag offset with inertia + a gentle lean toward the pointer;
+    // scrolling away tilts it back and turns it a little further
+    const d = drag.current;
+    if (!d.active) {
+      d.offY += d.vel * dt;
+      d.vel *= Math.exp(-dt * SPIN_DAMPING);
+      d.offX *= Math.exp(-dt * TILT_RETURN);
+    }
+    if (globeRef.current) {
+      const g = globeRef.current;
+      const targetY = time * 0.1 + d.offY + state.pointer.x * 0.12 + away * 0.9;
+      const targetX = 0.2 + d.offX - state.pointer.y * 0.08 - away * 0.5;
+      const follow = 1 - Math.exp(-dt * (d.active ? 14 : 4));
+      g.rotation.y += (targetY - g.rotation.y) * follow;
+      g.rotation.x += (targetX - g.rotation.x) * follow;
+      g.scale.setScalar(globeScale);
     }
 
-    // Slow turn + gentle pointer lean, eased
-    if (meshRef.current) {
-      const targetY = time * 0.08 + state.pointer.x * 0.3;
-      const targetX = 0.18 + Math.sin(time * 0.15) * 0.05 - state.pointer.y * 0.2;
-      meshRef.current.rotation.y += (targetY - meshRef.current.rotation.y) * 0.05;
-      meshRef.current.rotation.x += (targetX - meshRef.current.rotation.x) * 0.05;
+    // Planets: dragging the globe also carries the planets along their orbits and tilts their plane with it
+    const follow = 1 - Math.exp(-dt * (d.active ? 14 : 4));
+    planetPhase.current += (d.offY + state.pointer.x * 0.1 - planetPhase.current) * follow;
+    if (systemRef.current) {
+      const tiltTarget = d.offX * 0.35 - state.pointer.y * 0.03 - away * 0.3; // kept small so the planets stay clear of the logo
+      systemRef.current.rotation.x += (tiltTarget - systemRef.current.rotation.x) * follow;
     }
-
-    // Orbits fade in once the globe has assembled
-    if (orbitGroupRef.current) {
-      const k = Math.min(Math.max((time - 0.9) / 1.0, 0), 1);
-      orbitGroupRef.current.scale.setScalar(0.9 + 0.1 * easeOutCubic(k));
-      orbitGroupRef.current.visible = k > 0;
-    }
-
-    // Accent dots breathe
-    if (accentMatRef.current) {
-      accentMatRef.current.opacity = (0.55 + Math.sin(time * 1.6) * 0.35) * Math.min(Math.max((time - 1.0) / 0.8, 0), 1);
-    }
-
-    // Pulse the glow rings around the logo
-    if (ringRef.current) {
-      const scale = 1.0 + Math.sin(time * 1.2) * 0.025;
-      ringRef.current.scale.set(scale, scale, 1);
-    }
-    if (ringRef2.current) {
-      const scale = 1.0 + Math.sin(time * 1.2 + 1.2) * 0.04;
-      ringRef2.current.scale.set(scale, scale, 1);
-    }
-
-    // Orbiting arcs around the logo, counter-rotating
-    if (arcRef.current) arcRef.current.rotation.z = -time * 0.45;
-    if (arcRef2.current) arcRef2.current.rotation.z = Math.PI + time * 0.3;
+    updatePlanets(
+      time,
+      dt,
+      (i) => easeOutCubic(clamp((time - PLANETS_START - i * PLANET_STAGGER) / PLANETS_DURATION, 0, 1)),
+      away,
+      planetPhase.current
+    );
   });
 
   return (
     <group ref={rootRef}>
-      {/* ---------- 3D DOT SPHERE ---------- */}
-      <group ref={meshRef} rotation={[0.18, 0, 0]}>
-        {/* Vertex dots with ripple */}
-        <points geometry={vertexGeometry}>
-          <primitive object={dotMaterial} attach="material" />
-        </points>
+      {/* Lights: only the planets are lit materials; the dot shader follows the same (moving) key-light direction */}
+      <ambientLight intensity={0.55} />
+      <directionalLight ref={keyLightRef} position={KEY_LIGHT_START} intensity={2.6} color="#FFFFFF" />
+      <directionalLight position={[140, -60, -160]} intensity={1.1} color="#5FC3F5" />
 
-        {/* Cyan accent dots */}
-        <points geometry={accentGeometry}>
-          <pointsMaterial
-            ref={accentMatRef}
-            color={CYAN}
-            map={dotTexture}
-            size={3.8}
-            sizeAttenuation
-            transparent
-            alphaTest={0.05}
-            opacity={0.85}
-            depthWrite={false}
-          />
-        </points>
+      {/* Dotted globe (depth-tested against the logo disc: near dots cross over it, far dots pass behind) */}
+      <group ref={globeRef} rotation={[0.2, 0, 0]}>
+        <points geometry={globeGeometry} material={dotMaterial} />
       </group>
 
-
-      {/* ---------- ORBITS + PLANETS ---------- */}
-      <group ref={orbitGroupRef} visible={reduceMotion}>
-        {(() => {
-          let p = 0;
-          return orbitData.map(({ spec, geo }, oi) => (
-            <group key={oi} rotation={[spec.tiltX, 0, spec.tiltZ]}>
-              <points geometry={geo}>
-                <pointsMaterial
-                  vertexColors
-                  map={dotTexture}
-                  size={2.6}
-                  sizeAttenuation
-                  transparent
-                  alphaTest={0.05}
-                  opacity={0.9}
-                  depthWrite={false}
-                />
-              </points>
-              {spec.planets.map((pl, k) => {
-                const idx = p++;
-                return (
-                  <group key={k} ref={(g) => { planetRefs.current[idx] = g; }}>
-                    {/* soft halo */}
-                    <sprite scale={[pl.size * 4.6, pl.size * 4.6, 1]}>
-                      <spriteMaterial map={dotTexture} color={pl.color} transparent opacity={0.35} depthWrite={false} fog={false} toneMapped={false} />
-                    </sprite>
-                    <mesh>
-                      <sphereGeometry args={[pl.size, 24, 24]} />
-                      <meshStandardMaterial color={pl.color} emissive={pl.color} emissiveIntensity={0.35} roughness={0.45} metalness={0.1} fog={false} />
-                    </mesh>
-                    {pl.ring && (
-                      <mesh rotation={[Math.PI / 2 - 0.35, 0, 0]}>
-                        <ringGeometry args={[pl.size * 1.45, pl.size * 1.85, 48]} />
-                        <meshBasicMaterial color={CYAN} transparent opacity={0.75} side={THREE.DoubleSide} depthWrite={false} fog={false} toneMapped={false} />
+      {/* Planets: three nested shells around the logo */}
+      <group ref={systemRef}>
+        {PLANETS.map((pl, i) => {
+          const assets = planetAssets[i];
+          return (
+            <group key={i} ref={(g) => { planetRefs.current[i] = g; }} scale={reduceMotion ? 1 : 0.001}>
+              <group rotation={[0, 0, pl.axialTilt]}>
+                <mesh ref={(m) => { bodyRefs.current[i] = m; }}>
+                  <sphereGeometry args={[pl.size, 48, 32]} />
+                  <meshStandardMaterial map={assets.surface} roughness={pl.kind === 'ocean' ? 0.55 : 0.85} metalness={0} fog={false} />
+                </mesh>
+                {assets.clouds && (
+                  <mesh ref={(m) => { cloudRefs.current[i] = m; }} scale={1.035}>
+                    <sphereGeometry args={[pl.size, 48, 32]} />
+                    <meshStandardMaterial map={assets.clouds} transparent depthWrite={false} roughness={1} metalness={0} fog={false} />
+                  </mesh>
+                )}
+                {/* atmosphere rim */}
+                <mesh scale={1.14}>
+                  <sphereGeometry args={[pl.size, 32, 24]} />
+                  <primitive object={assets.atmosphere} attach="material" />
+                </mesh>
+                {assets.ring && pl.ring && (
+                  <mesh geometry={assets.ring.geometry} rotation={[pl.ring.tilt, 0, 0]}>
+                    <meshStandardMaterial map={assets.ring.texture} transparent side={THREE.DoubleSide} depthWrite={false} roughness={1} metalness={0} fog={false} />
+                  </mesh>
+                )}
+                {pl.moons?.map((moon, k) => (
+                  <group key={k} rotation={[moon.tilt, 0, 0]}>
+                    <group ref={(m) => { moonRefs.current[i][k] = m; }}>
+                      <mesh position={[pl.size * moon.distance, 0, 0]}>
+                        <sphereGeometry args={[pl.size * moon.size, 24, 16]} />
+                        <meshStandardMaterial map={moonTexture} color="#E2E8EE" roughness={0.95} metalness={0} fog={false} />
                       </mesh>
-                    )}
+                    </group>
                   </group>
-                );
-              })}
+                ))}
+                {/* invisible, slightly larger hit area so small planets are easy to hover */}
+                <mesh
+                  scale={2.6}
+                  onPointerOver={(e) => { if (e.nativeEvent.pointerType !== 'touch') hovered.current = i; }}
+                  onPointerOut={() => { if (hovered.current === i) hovered.current = -1; }}
+                >
+                  <sphereGeometry args={[pl.size, 12, 8]} />
+                  <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
+                </mesh>
+              </group>
             </group>
-          ));
-        })()}
+          );
+        })}
       </group>
 
-      {/* ---------- LOGO CORE (always drawn on top of the mesh) ---------- */}
-      <group ref={logoRef} renderOrder={10} scale={reduceMotion ? 1 : 0.88}>
-        {/* Orbiting arc segments */}
-        <mesh ref={arcRef} renderOrder={10}>
-          <ringGeometry args={[66, 67.2, 96, 1, 0, Math.PI * 0.55]} />
-          <meshBasicMaterial color={CYAN} transparent opacity={0.85} side={THREE.DoubleSide} depthTest={false} fog={false} toneMapped={false} />
+      {/* Logo: an opaque disc at the centre that writes depth, so the globe and planets pass in front of and behind it */}
+      <group ref={logoRef} scale={reduceMotion ? 1 : 0.7}>
+        <mesh>
+          <ringGeometry args={[LOGO_RADIUS, LOGO_RADIUS + 3.2, 128]} />
+          <meshBasicMaterial color="#FFFFFF" side={THREE.DoubleSide} fog={false} toneMapped={false} />
         </mesh>
-        <mesh ref={arcRef2} renderOrder={10}>
-          <ringGeometry args={[69.5, 70.1, 96, 1, 0, Math.PI * 0.35]} />
-          <meshBasicMaterial color={NAVY} transparent opacity={0.45} side={THREE.DoubleSide} depthTest={false} fog={false} toneMapped={false} />
+        {/* soft halo that breathes out from the rim with each signal pulse */}
+        <mesh ref={haloRef} geometry={halo.geometry} position={[0, 0, 0.02]}>
+          <meshBasicMaterial map={halo.texture} color={DOT_GLOW} transparent opacity={0} depthWrite={false} side={THREE.DoubleSide} fog={false} toneMapped={false} />
         </mesh>
-
-        {/* Sharp Dark Navy Border Circle Ring */}
-        <mesh renderOrder={10}>
-          <ringGeometry args={[55.5, 57, 160]} />
-          <meshBasicMaterial color={NAVY} transparent opacity={0.95} side={THREE.DoubleSide} depthTest={false} fog={false} toneMapped={false} />
+        <mesh ref={rimRef} position={[0, 0, 0.05]}>
+          <ringGeometry args={[LOGO_RADIUS - 0.4, LOGO_RADIUS + 0.6, 128]} />
+          <meshBasicMaterial color={NAVY} side={THREE.DoubleSide} fog={false} toneMapped={false} />
         </mesh>
-
-        {/* Glow Ring 1 */}
-        <mesh ref={ringRef} renderOrder={10}>
-          <ringGeometry args={[57.5, 59, 160]} />
-          <meshBasicMaterial color={CYAN} transparent opacity={0.6} side={THREE.DoubleSide} depthTest={false} fog={false} toneMapped={false} />
+        {/* gleam travelling around the navy rim */}
+        <mesh ref={sweepRef} geometry={sweep.geometry} position={[0, 0, 0.1]}>
+          <meshBasicMaterial map={sweep.texture} color="#DFF6FF" transparent opacity={reduceMotion ? 0.8 : 0} depthWrite={false} fog={false} toneMapped={false} />
         </mesh>
-
-        {/* Glow Ring 2 */}
-        <mesh ref={ringRef2} renderOrder={10}>
-          <ringGeometry args={[61, 63, 160]} />
-          <meshBasicMaterial color={NAVY} transparent opacity={0.3} side={THREE.DoubleSide} depthTest={false} fog={false} toneMapped={false} />
+        <mesh>
+          <circleGeometry args={[LOGO_RADIUS, 128]} />
+          {logoTexture ? (
+            <meshBasicMaterial key="logo" map={logoTexture} side={THREE.DoubleSide} fog={false} toneMapped={false} />
+          ) : (
+            <meshBasicMaterial key="blank" color="#FFFFFF" side={THREE.DoubleSide} fog={false} toneMapped={false} />
+          )}
         </mesh>
-
-        {/* 100% Round Circular Logo Mesh */}
-        {logoTexture && (
-          <mesh renderOrder={11}>
-            <circleGeometry args={[56, 160]} />
-            <meshBasicMaterial map={logoTexture} transparent depthTest={false} depthWrite={false} side={THREE.DoubleSide} fog={false} toneMapped={false} />
-          </mesh>
-        )}
       </group>
     </group>
   );

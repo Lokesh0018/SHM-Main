@@ -17,7 +17,8 @@ export function ProductsPage() {
       productGroups
         .map((g) => ({ ...g, products: productsData.filter((p) => p.group === g.id && matchesCatalog(query, [
           g.label, p.name, p.slug, p.tagline, p.fullDescription, ...p.targetAudience,
-          ...p.techHighlights, ...p.keyCapabilities.map(c => c.title),
+          ...p.techHighlights, ...p.keyCapabilities.map(c => c.title), ...p.howItWorks.map(step => step.description),
+          ...(['ai-vision', 'analytics', 'safety', 'vehicles'].includes(g.id) ? ['CCTV'] : []),
         ])) }))
         .filter((g) => g.products.length > 0),
     [query]

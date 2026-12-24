@@ -176,12 +176,12 @@ for (const [i, id] of ['ai-agents', 'voice-bots', 'translator', 'soc-monitoring'
     title: solution.name, desc: solution.summary,
     icon: security ? <ShieldAlert size={20} /> : software ? <Code2 size={20} /> : <BrainCircuit size={20} />,
     eyebrow: 'CUSTOM IMPLEMENTATION', themeColor: '#00a8e8',
-    tags: solution.audience,
+    tags: solution.capabilities,
     gif: security ? serviceVisuals.cyber_security : software ? serviceVisuals.enterprise_software : serviceVisuals.ai_solutions,
     modalDetails: {
-      description: solution.summary + ' Contact us to assess compatibility, scope and availability.',
+      description: solution.summary + ' Discuss installation, integration and availability for ' + solution.audience.join(' or ').toLowerCase() + '.',
       whatWeBuild: solution.steps,
-      keyCapabilities: solution.audience.concat(solution.name)
+      keyCapabilities: solution.capabilities
     }
   };
 }

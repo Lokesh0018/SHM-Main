@@ -9,6 +9,7 @@ import { ParticleGlobe } from './ParticleGlobe';
 export function EarthCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isInView, setIsInView] = useState(true);
+  const [coarsePointer] = useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -44,22 +45,11 @@ export function EarthCanvas() {
         <Canvas
           frameloop={isInView ? "always" : "never"}
           camera={{ position: [0, 0, 300], fov: 45 }}
-          dpr={[1, 1.25]} // Performance: limit to 1.25x for rock-solid 60 FPS
+          dpr={coarsePointer ? [1, 2] : [1, 1.25]} // phones: up to 2x so the logo stays sharp on dense screens; desktop: 1.25x for a steady 60 FPS
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           performance={{ min: 0.5 }}
         >
-          {/* Ambient illumination for crisp dark globe visibility */}
-          <ambientLight intensity={1.5} />
-          
-          {/* Lights to illuminate dark globe structure */}
-          <pointLight position={[150, 100, 100]} intensity={2.5} color="#0B2545" />
-          <pointLight position={[-150, -100, -100]} intensity={2.0} color="#00A8E8" />
-          <directionalLight position={[0, 100, 50]} intensity={1.8} color="#0B2545" />
-
-          {/* Depth cue: the mesh's back hemisphere fades into the page background (#F8FAFC, home is always light) */}
-          <fog attach="fog" args={['#F8FAFC', 260, 420]} />
-
-          {/* The interactive globe */}
+          {/* The interactive globe (it brings its own lights; the dot shader fades the far side itself) */}
           <ParticleGlobe />
         </Canvas>
       </Suspense>

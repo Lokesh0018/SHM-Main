@@ -1,9 +1,9 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
 import { scrollToLazyAnchor } from '../common/LazySection';
-import { m, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '../ui/Button';
 import { Magnet } from '../ui/Magnet';
-import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock, Activity, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Globe, GraduationCap, Sparkles, Cpu, Lock } from 'lucide-react';
 
 const CAPABILITIES = [
   { icon: Cpu, label: 'Digital Solutions' },
@@ -14,11 +14,6 @@ const CAPABILITIES = [
 
 /** Calm ease-out used for every entrance so the hero moves as one system. */
 const EASE_OUT_QUINT = [0.22, 1, 0.36, 1] as const;
-
-// Tiny event bridge to the lazily loaded globe (keeps three.js out of the main bundle)
-const HERO_RIPPLE_EVENT = 'hero-sphere-ripple';
-const rippleFrom = (x: number, y: number) => () =>
-  window.dispatchEvent(new CustomEvent(HERO_RIPPLE_EVENT, { detail: { x, y, z: 0.55 } }));
 
 const EarthCanvas = lazy(() => import('../3d/EarthCanvas').then(mod => ({ default: mod.EarthCanvas })));
 
@@ -418,26 +413,11 @@ function SynchronizedHeroNarrative({
   );
 }
 
-/** Counts up to the target once, shortly after the badge appears. */
-function CountUp({ to, from, delay, decimals = 2, suffix = '' }: { to: number; from: number; delay: number; decimals?: number; suffix?: string }) {
-  const reduce = useReducedMotion();
-  const value = useMotionValue(reduce ? to : from);
-  const text = useTransform(value, (v) => `${v.toFixed(decimals)}${suffix}`);
-  useEffect(() => {
-    if (reduce) {
-      value.set(to);
-      return;
-    }
-    const controls = animate(value, to, { duration: 1.6, delay, ease: EASE_OUT_QUINT });
-    return () => controls.stop();
-  }, [reduce, to, delay, value]);
-  return <m.span className="tabular-nums">{text}</m.span>;
-}
-
 /**
- * Decides whether to mount the WebGL globe: only on capable devices (fine pointer, 4+ cores,
- * no reduced-motion, no data-saver), and only once the browser is idle so it never competes
- * with the first paint. Everyone else gets the lightweight StaticGlobe.
+ * Decides whether to mount the WebGL globe: only on capable devices (4+ cores, no reduced-motion,
+ * no data-saver; phones and tablets also need 3 GB+ memory where the browser reports it), and only
+ * once the browser is idle so it never competes with the first paint. Everyone else gets the
+ * lightweight StaticGlobe.
  */
 function useGlobeEnabled() {
   const [enabled, setEnabled] = useState(false);
@@ -445,7 +425,9 @@ function useGlobeEnabled() {
     const mq = (q: string) => window.matchMedia(q).matches;
     const cores = navigator.hardwareConcurrency ?? 4;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (mq('(prefers-reduced-motion: reduce)') || !mq('(pointer: fine)') || cores < 4 || saveData) return;
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const lowMemoryTouch = !mq('(pointer: fine)') && memory !== undefined && memory < 3;
+    if (mq('(prefers-reduced-motion: reduce)') || cores < 4 || saveData || lowMemoryTouch) return;
 
     const w = window as Window & {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
@@ -461,14 +443,17 @@ function useGlobeEnabled() {
   return enabled;
 }
 
-/** Orbits for the lightweight globe: [width %, height %, tilt deg, seconds per lap, planet px, colour]. */
-const STATIC_ORBITS: [number, number, number, number, number, string][] = [
-  [128, 34, -16, 11, 12, '#00A8E8'],
-  [142, 30, 22, 16, 15, '#0B2545'],
-  [116, 40, 58, 9, 9, '#3FA9DD'],
+/** Planets for the lightweight globe: orbit width %, orbit height %, tilt deg, seconds per lap, size px, surface, ring. */
+const STATIC_PLANETS: { w: number; h: number; tilt: number; secs: number; size: number; surface: string; ring?: boolean }[] = [
+  { w: 124, h: 32, tilt: -16, secs: 12, size: 11, surface: 'radial-gradient(circle at 30% 30%, #CDF1FB 0%, #22A4E8 38%, #0757A8 75%, #04305E 100%)' },
+  {
+    w: 138, h: 28, tilt: 22, secs: 17, size: 14, ring: true,
+    surface: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.55) 0%, transparent 45%), repeating-linear-gradient(170deg, #0B2545 0 2px, #2F6DAA 2px 4px, #8EBAE2 4px 5px)'
+  },
+  { w: 112, h: 38, tilt: 58, secs: 10, size: 8, surface: 'radial-gradient(circle at 30% 30%, #F4FBFF 0%, #9FD2F0 45%, #5E9CC8 100%)' },
 ];
 
-/** Lightweight stand-in for the 3D globe: dotted CSS sphere with the SHM badge at its core and planets orbiting it. */
+/** Lightweight stand-in for the 3D globe: the SHM logo on a drifting blue-dotted sphere with small planets orbiting it. */
 function StaticGlobe() {
   return (
     <div aria-hidden="true" className="relative h-[60%] max-h-[420px] aspect-square [container-type:size]">
@@ -476,52 +461,42 @@ function StaticGlobe() {
         @keyframes shm-orbit-x { from { transform: translateX(var(--a)); } to { transform: translateX(calc(var(--a) * -1)); } }
         @keyframes shm-orbit-y { from { transform: translateY(calc(var(--b) * -1)); } to { transform: translateY(var(--b)); } }
         @keyframes shm-orbit-z { 0%, 49.9% { z-index: 30; } 50%, 100% { z-index: 5; } }
+        @keyframes shm-dots-drift { from { background-position: 0 0; } to { background-position: 120px 0; } }
         .shm-orbit-x { animation: shm-orbit-x calc(var(--t) / 2) ease-in-out infinite alternate; }
         .shm-orbit-y { animation: shm-orbit-y calc(var(--t) / 2) ease-in-out calc(var(--t) / -4) infinite alternate; }
         .shm-orbit-z { animation: shm-orbit-z var(--t) linear infinite; }
+        .shm-dots-drift { animation: shm-dots-drift 14s linear infinite; }
         @media (prefers-reduced-motion: reduce) {
-          .shm-orbit-x, .shm-orbit-y, .shm-orbit-z { animation: none; }
+          .shm-orbit-x, .shm-orbit-y, .shm-orbit-z, .shm-dots-drift { animation: none; }
         }
       `}</style>
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(0,168,232,0.16),rgba(11,37,69,0.06)_55%,transparent_72%)]" />
-      <div className="absolute inset-0 rounded-full opacity-70 [background-image:radial-gradient(rgba(0,168,232,0.45)_1.2px,transparent_1.4px)] [background-size:14px_14px] [mask-image:radial-gradient(circle,black_58%,transparent_70%)]" />
-      <div className="absolute inset-[6%] rounded-full border border-accent-cyan/20" />
+      {/* Dotted sphere, drifting sideways like a slow turn */}
+      <div className="shm-dots-drift absolute inset-0 rounded-full [background-image:radial-gradient(rgba(17,88,208,0.55)_1px,transparent_1.4px)] [background-size:12px_12px] [mask-image:radial-gradient(circle,black_48%,transparent_70%)]" />
 
-      {/* Dotted orbit paths (always behind the badge) */}
-      {STATIC_ORBITS.map(([w, h, tilt], i) => (
+      {/* Planets: in front of the logo on the near half of each orbit, behind it on the far half */}
+      {STATIC_PLANETS.map((p, i) => (
         <div
-          key={`path-${i}`}
-          className="absolute left-1/2 top-1/2 z-[1] rounded-[50%] border-[1.5px] border-dotted border-[#5B7A9C]/55"
-          style={{ width: `${w}%`, height: `${h}%`, transform: `translate(-50%, -50%) rotate(${tilt}deg)` }}
-        />
-      ))}
-
-      {/* Planets: travel the same ellipses, in front of the badge on the near half and behind it on the far half */}
-      {STATIC_ORBITS.map(([w, h, tilt, secs, size, color], i) => (
-        <div
-          key={`planet-${i}`}
+          key={i}
           className="shm-orbit-z absolute left-1/2 top-1/2 h-0 w-0"
-          style={{ ['--t' as string]: `${secs}s`, transform: `rotate(${tilt}deg)` }}
+          style={{ ['--t' as string]: `${p.secs}s`, transform: `rotate(${p.tilt}deg)` }}
         >
-          <div className="shm-orbit-x" style={{ ['--a' as string]: `calc(${w / 2}cqw)`, ['--t' as string]: `${secs}s` }}>
-            <div className="shm-orbit-y" style={{ ['--b' as string]: `calc(${h / 2}cqw)`, ['--t' as string]: `${secs}s` }}>
-              <span
-                className="block rounded-full"
-                style={{
-                  width: size,
-                  height: size,
-                  marginLeft: -size / 2,
-                  marginTop: -size / 2,
-                  background: `radial-gradient(circle at 35% 30%, #ffffff 0%, ${color} 45%, ${color} 100%)`,
-                  boxShadow: `0 0 ${size}px ${color}66`,
-                }}
-              />
+          <div className="shm-orbit-x" style={{ ['--a' as string]: `calc(${p.w / 2}cqw)`, ['--t' as string]: `${p.secs}s` }}>
+            <div className="shm-orbit-y" style={{ ['--b' as string]: `calc(${p.h / 2}cqw)`, ['--t' as string]: `${p.secs}s` }}>
+              <span className="relative block" style={{ width: p.size, height: p.size, marginLeft: -p.size / 2, marginTop: -p.size / 2 }}>
+                <span
+                  className="absolute inset-0 rounded-full"
+                  style={{ background: p.surface, boxShadow: 'inset -2px -2px 4px rgba(4,20,45,0.45), 0 0 6px rgba(111,214,255,0.45)' }}
+                />
+                {p.ring && (
+                  <span className="absolute left-1/2 top-1/2 h-[38%] w-[230%] -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-[50%] border-2 border-[#9CC4E6]/80" />
+                )}
+              </span>
             </div>
           </div>
         </div>
       ))}
 
-      <div className="absolute left-1/2 top-1/2 z-10 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-[0_12px_40px_-12px_rgba(11,37,69,0.45)] ring-4 ring-white">
+      <div className="absolute left-1/2 top-1/2 z-10 h-[40%] w-[40%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white ring-4 ring-white">
         <img
           src="/logo-384.webp?v=2"
           alt=""
@@ -531,13 +506,14 @@ function StaticGlobe() {
           className="h-full w-full scale-[1.12] object-cover"
           style={{ clipPath: 'circle(44.5% at 50% 49%)' }}
         />
+        {/* A few dots drifting across the logo, as the near side of the sphere would */}
+        <div className="shm-dots-drift absolute inset-0 opacity-70 [background-image:radial-gradient(rgba(17,88,208,0.6)_1px,transparent_1.4px)] [background-size:26px_26px]" />
       </div>
     </div>
   );
 }
 
 function TechnologyCoreVisual() {
-  const reduce = useReducedMotion();
   const globeEnabled = useGlobeEnabled();
   return (
     <div
@@ -548,17 +524,7 @@ function TechnologyCoreVisual() {
         willChange: 'transform'
       }}
     >
-      {/* Ambient Breathing Cyan Aura */}
-      <div className="absolute w-[360px] h-[360px] bg-accent-cyan/12 rounded-full blur-[90px] pointer-events-none" aria-hidden="true" />
-
-      {/* Soft contact shadow so the sphere reads as floating above the page */}
-      <div
-        className="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[58%] h-[7%] rounded-[50%] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(11,37,69,0.18)_0%,rgba(11,37,69,0.06)_45%,transparent_72%)] blur-md"
-        aria-hidden="true"
-      />
-
-      {/* Embedded 3D Earth Globe beneath HUD */}
-      <div className="absolute inset-0 z-0 flex items-center justify-center opacity-85">
+      <div className="absolute inset-0 flex items-center justify-center">
         {globeEnabled ? (
           <GlobeBoundary fallback={<StaticGlobe />}>
             <Suspense fallback={<StaticGlobe />}>
@@ -569,64 +535,6 @@ function TechnologyCoreVisual() {
           <StaticGlobe />
         )}
       </div>
-
-      {/* Layer: Floating telemetry badges */}
-      <m.div
-        initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.1, ease: EASE_OUT_QUINT }}
-        whileHover={{ y: -2 }}
-        onMouseEnter={rippleFrom(0.65, 0.65)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[9%] right-0 lg:-right-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
-      >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
-          <Activity size={11} className="text-accent-cyan" />
-        </span>
-        <span aria-label="Core SLA 99.99%">CORE SLA: <CountUp from={95} to={99.99} delay={1.2} suffix="%" /></span>
-      </m.div>
-
-      <m.div
-        initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.25, ease: EASE_OUT_QUINT }}
-        whileHover={{ y: -2 }}
-        onMouseEnter={rippleFrom(-0.6, -0.7)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[9%] left-0 lg:left-2 z-20 hidden sm:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
-      >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/12" aria-hidden="true">
-          <Zap size={11} className="text-emerald-600" />
-        </span>
-        <span>ZERO-LATENCY MESH</span>
-      </m.div>
-
-      {/* Two more badges on the opposite corners (desktop only, to keep smaller screens uncluttered) */}
-      <m.div
-        initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.4, ease: EASE_OUT_QUINT }}
-        whileHover={{ y: -2 }}
-        onMouseEnter={rippleFrom(-0.75, 0.45)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute top-[22%] left-0 lg:-left-2 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
-      >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/[0.08]" aria-hidden="true">
-          <ShieldCheck size={11} className="text-primary" />
-        </span>
-        <span>SECURE BY DESIGN</span>
-      </m.div>
-
-      <m.div
-        initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 1.55, ease: EASE_OUT_QUINT }}
-        whileHover={{ y: -2 }}
-        onMouseEnter={rippleFrom(0.8, -0.35)}
-        className="cursor-default transition-colors duration-200 hover:border-accent-cyan/50 absolute bottom-[24%] right-0 lg:-right-4 z-20 hidden lg:flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-white ring-1 ring-primary/[0.07] shadow-card text-[10px] font-space-grotesk font-semibold tracking-[0.14em] text-text-primary"
-      >
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-cyan/12" aria-hidden="true">
-          <Sparkles size={11} className="text-accent-cyan" />
-        </span>
-        <span>AI-DRIVEN SYSTEMS</span>
-      </m.div>
     </div>
   );
 }
