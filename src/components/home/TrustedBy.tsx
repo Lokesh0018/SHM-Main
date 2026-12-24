@@ -1,16 +1,7 @@
 import { useState, useRef, useCallback } from 'react';
 import { m, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { CLIENT_LOGOS, type ClientLogo } from '../../data/clientsData';
-
-const getLogoSize = (name: string): string => {
-  const n = name.toLowerCase().trim();
-  if (n === 'vasanth chemicals') return 'max-h-[42px] sm:max-h-[48px] mix-blend-multiply dark:mix-blend-normal';
-  if (['iifl finance', 'reliance fresh'].includes(n)) return 'max-h-[38px] sm:max-h-[44px] mix-blend-multiply dark:mix-blend-normal';
-  if (['ss infotech', 'ss infotech co', 'anr shopping mall'].includes(n)) return 'max-h-[36px] sm:max-h-[42px] mix-blend-multiply dark:mix-blend-normal';
-  if (["animo's kitchen", 'srv associates'].includes(n)) return 'max-h-[46px] sm:max-h-[54px]';
-  if (['gef', 'pilkington', 'vijaya bank', 'adani wilmar', 'ahuja radios'].includes(n)) return 'max-h-[34px] sm:max-h-[40px]';
-  return 'max-h-[28px] sm:max-h-[34px] md:max-h-[38px]';
-};
+import { logoSrc, logoStyle, logoBlend } from '../../data/clientLogoMeta';
 
 function TiltLogo({ client, onError, hasError }: {
   client: ClientLogo;
@@ -43,7 +34,7 @@ function TiltLogo({ client, onError, hasError }: {
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
       style={{ rotateX, rotateY, transformPerspective: 600 }}
-      className="tilt-logo group shrink-0 w-[130px] sm:w-[155px] md:w-[180px] h-[70px] sm:h-[80px] md:h-[88px] rounded-2xl flex items-center justify-center px-4 sm:px-5 select-none cursor-pointer relative overflow-hidden"
+      className="tilt-logo group shrink-0 w-[130px] sm:w-[155px] md:w-[180px] h-[70px] sm:h-[80px] md:h-[88px] rounded-2xl flex items-center justify-center px-4 sm:px-5 [--logo-unit:42px] sm:[--logo-unit:48px] md:[--logo-unit:54px] select-none cursor-pointer relative overflow-hidden"
       title={client.name}
     >
 
@@ -55,11 +46,12 @@ function TiltLogo({ client, onError, hasError }: {
 
       {!hasError ? (
         <img
-          src={client.src}
+          src={logoSrc(client.src)}
           alt={client.name}
           loading="lazy"
           onError={() => onError(client.name)}
-          className={`tilt-logo-img w-auto object-contain transition-all duration-300 ${getLogoSize(client.name)}`}
+          style={logoStyle(client.src)}
+          className={`tilt-logo-img object-contain transition-all duration-300 ${logoBlend(client.src)}`}
         />
       ) : (
         <span className="font-semibold text-[10px] sm:text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-widest truncate">

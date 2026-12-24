@@ -21,7 +21,7 @@ export type CollaborationCategory = (typeof collaborationCategories)[number];
 
 export const collaborationClientsData: CollaborationClient[] = [
   // =========================================================================
-  // 1. HOTELS & HOSPITALITY (10 Clients)
+  // 1. HOTELS & HOSPITALITY (9 Clients)
   // =========================================================================
   {
     id: 'four-points-sheraton',
@@ -88,13 +88,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     description: 'Fine dining culinary and hospitality chain with multi-location footprints.',
   },
   {
-    id: 'amalapuram-heights',
-    name: 'Amalapuram Heights',
-    category: 'Hotels',
-    source: 'SST Collaboration Network',
-    description: 'Regional premium boutique hotel and banqueting facility.',
-  },
-  {
     id: 'animos-kitchen',
     name: "Animo's Kitchen",
     category: 'Hotels',
@@ -103,7 +96,7 @@ export const collaborationClientsData: CollaborationClient[] = [
   },
 
   // =========================================================================
-  // 2. INDUSTRIES & MANUFACTURING (20 Clients)
+  // 2. INDUSTRIES & MANUFACTURING (14 Clients)
   // =========================================================================
   {
     id: 'andhra-paper-mill',
@@ -122,13 +115,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     description: 'Leading producer of edible oils and fast-moving consumer agricultural goods.',
   },
   {
-    id: 'vizag-foods',
-    name: 'Vizag Foods Pvt Ltd',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Large-scale food processing, packaging, and commercial logistics firm.',
-  },
-  {
     id: 'sail',
     name: 'SAIL',
     category: 'Industries',
@@ -145,20 +131,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     description: 'Major agricultural FMCG and food processing conglomerate (Fortune Brand).',
   },
   {
-    id: 'victory-ferro-alloys',
-    name: 'Victory Ferro Alloys',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Heavy industrial ferro-alloy manufacturing and metallurgical plant.',
-  },
-  {
-    id: 'sri-venkateswara-ferro-alloys',
-    name: 'Sri Venkateswara Ferro Alloys',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Specialized industrial metal casting and ferro-alloy smelters.',
-  },
-  {
     id: 'vasanth-chemicals',
     name: 'Vasanth Chemicals',
     category: 'Industries',
@@ -173,13 +145,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/greentech.webp',
     source: 'SST Collaboration Network',
     description: 'Pharmaceutical active ingredients (API) and biopharma formulation laboratories.',
-  },
-  {
-    id: 'sneha-pharma',
-    name: 'Sneha Pharma',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Pharmaceutical formulation and healthcare medicine processing enterprise.',
   },
   {
     id: 'gmfc-labs',
@@ -206,26 +171,12 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/hobel-bellows.webp',
   },
   {
-    id: 'net-matrix-seeds',
-    name: 'Net Matrix Seeds',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Agricultural biotechnology and certified hybrid seed processing plants.',
-  },
-  {
     id: 'mandeo-motors',
     name: 'Mandeo Motors',
     category: 'Industries',
     logo: '/assets/clients/ford-mondeo.webp',
     source: 'SST Collaboration Network',
     description: 'Automotive assembly, commercial fleet, and engine service operations.',
-  },
-  {
-    id: 'laxmi-samanvi-fuels',
-    name: 'Laxmi Samanvi Fuels',
-    category: 'Industries',
-    source: 'SST Collaboration Network',
-    description: 'Petroleum fuel stations, fleet fueling logistics, and distribution depot.',
   },
   {
     id: 'rs-associates',
@@ -312,7 +263,7 @@ export const collaborationClientsData: CollaborationClient[] = [
   },
 
   // =========================================================================
-  // 4. E-COMMERCE & SOFTWARE (9 Clients)
+  // 4. E-COMMERCE & SOFTWARE (6 Clients)
   // =========================================================================
   {
     id: 'mahathi-software',
@@ -321,20 +272,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     source: 'SST Collaboration Network',
     description: 'Enterprise IT consulting, custom application development, and software solutions.',
     logo: '/assets/clients/mahathi-software.webp',
-  },
-  {
-    id: 'securius-global',
-    name: 'Securius Global',
-    category: 'E-commerce & Software',
-    source: 'SST Collaboration Network',
-    description: 'Cybersecurity defense, penetration testing, and IT audit consulting services.',
-  },
-  {
-    id: 'se-techie',
-    name: 'SE Techie',
-    category: 'E-commerce & Software',
-    source: 'SST Collaboration Network',
-    description: 'Digital engineering, cloud infrastructure, and technical integration agency.',
   },
   {
     id: 'ss-infotech',
@@ -367,13 +304,6 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/swiggy.webp',
     source: 'SST Collaboration Network',
     description: 'Leading on-demand convenience, food delivery, and quick commerce platform.',
-  },
-  {
-    id: 'v4u-computer-inc',
-    name: 'V4U Computer Inc',
-    category: 'E-commerce & Software',
-    source: 'SST Collaboration Network',
-    description: 'Computer systems integration, networking hardware, and technology support.',
   },
   {
     id: 'delivery',

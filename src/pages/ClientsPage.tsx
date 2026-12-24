@@ -24,6 +24,7 @@ import {
 } from '../data/collaborationClientsData';
 import clientsHeroBg from '../assets/clients/clients-hero-background.webp';
 import shmLogo from '../assets/logo1.webp';
+import { logoSrc, logoStyle, logoBlend } from '../data/clientLogoMeta';
 
 // Helper for Category Icons
 const getCategoryIcon = (category: string) => {
@@ -37,48 +38,6 @@ const getCategoryIcon = (category: string) => {
   return <Building2 size={13} className="shrink-0 text-brand" />;
 };
 
-// Fine-tuned individual logo sizing for visual balance inside normalized cards
-const getLogoClass = (name: string): string => {
-  const normalized = name.toLowerCase().trim();
-
-  // 1. IIFL Finance — Sized to match IndusInd Bank with clean transparent containment
-  if (normalized === 'iifl finance') {
-    return 'max-h-[44px] sm:max-h-[50px] max-w-[88%] scale-[1.15] sm:scale-[1.20] mix-blend-multiply dark:mix-blend-normal';
-  }
-
-  // 2. Reliance Fresh — Increase ~25–35%
-  if (normalized === 'reliance fresh') {
-    return 'max-h-[42px] sm:max-h-[48px] max-w-[90%] scale-[1.16] sm:scale-[1.22]';
-  }
-
-  // 3. SS INFOTECH — Increase ~25–35%
-  if (normalized === 'ss infotech' || normalized === 'ss infotech co') {
-    return 'max-h-[40px] sm:max-h-[46px] max-w-[88%] scale-[1.14] sm:scale-[1.18] mix-blend-multiply dark:mix-blend-normal';
-  }
-
-  // 4. Vasanth Chemicals — Increased +35% for balanced optical presence matching larger logos
-  if (normalized === 'vasanth chemicals') {
-    return 'max-h-[46px] sm:max-h-[52px] max-w-[92%] scale-[1.32] sm:scale-[1.40]';
-  }
-
-  // 5. ANR Shopping Mall — Increase ~25–35%
-  if (normalized === 'anr shopping mall') {
-    return 'max-h-[40px] sm:max-h-[46px] max-w-[88%] scale-[1.14] sm:scale-[1.18] mix-blend-multiply dark:mix-blend-normal';
-  }
-
-  // Compact badge-style logos need extra height to read at card size
-  if (["animo's kitchen", 'srv associates'].includes(normalized)) {
-    return 'max-h-[54px] sm:max-h-[62px] max-w-[85%]';
-  }
-
-  // Previously adjusted logos for optical balance
-  if (['gef', 'pilkington', 'vijaya bank', 'adani wilmar', 'ahuja radios'].includes(normalized)) {
-    return 'max-h-[36px] sm:max-h-[42px] max-w-[90%] scale-[1.10] sm:scale-[1.14]';
-  }
-
-  // Default for all other logos
-  return 'max-h-[32px] sm:max-h-[38px] max-w-[85%] scale-100';
-};
 
 interface ClientsHeroProps {
   onSelectClient: (client: CollaborationClient) => void;
@@ -126,15 +85,16 @@ function MarqueeRow({ clients, direction, durationSec, onSelectClient }: Marquee
                   onClick={() => onSelectClient(client)}
                   title={`${client.name} · ${client.category}`}
                   aria-label={hidden ? undefined : `${client.name}, ${client.category}. View details`}
-                  className="group relative flex h-[72px] w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 shadow-[0_6px_18px_-8px_rgba(11,37,69,0.18)] transition-[border-color,box-shadow] duration-200 hover:border-brand/60 hover:shadow-[0_14px_30px_-10px_rgba(0,168,232,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-ink-600 sm:h-[84px] sm:w-[176px]"
+                  className="group relative flex h-[72px] w-[150px] cursor-pointer items-center justify-center overflow-hidden rounded-2xl border border-slate-200/90 bg-white px-4 shadow-[0_6px_18px_-8px_rgba(11,37,69,0.18)] transition-[border-color,box-shadow] duration-200 hover:border-brand/60 hover:shadow-[0_14px_30px_-10px_rgba(0,168,232,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:border-white/10 dark:bg-ink-600 sm:h-[84px] sm:w-[176px] [--logo-unit:42px] sm:[--logo-unit:50px]"
                 >
                   <img
-                    src={client.logo}
+                    src={logoSrc(client.logo!)}
                     alt=""
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className={`block w-auto object-contain transition-[filter,opacity] duration-300 grayscale-[35%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 ${getLogoClass(client.name)}`}
+                    style={logoStyle(client.logo!)}
+                    className={`block object-contain transition-[filter,opacity] duration-300 grayscale-[35%] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 ${logoBlend(client.logo!)}`}
                   />
                   {/* Category strip revealed on hover/focus */}
                   <span className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-full bg-navy py-1 text-center text-[9.5px] font-bold uppercase tracking-wider text-[#7DD8FF] transition-transform duration-200 group-hover:translate-y-0 group-focus-visible:translate-y-0">
@@ -447,7 +407,6 @@ export function ClientsPage() {
               const patternIndex = (Math.floor(idx / cols) + (idx % cols)) % 3;
               const isNavy = patternIndex === 1;
               const isIceBlue = patternIndex === 2;
-              const logoStyle = getLogoClass(client.name);
 
               return (
                 <m.div
@@ -482,16 +441,17 @@ export function ClientsPage() {
                   </div>
 
                   {/* Center Logo Showcase Area */}
-                  <div className="w-full h-20 sm:h-24 flex items-center justify-center py-2">
+                  <div className="w-full h-20 sm:h-24 flex items-center justify-center py-2 [--logo-unit:46px] sm:[--logo-unit:54px]">
                     {client.logo ? (
                       <div className={`w-full h-full flex items-center justify-center rounded-xl transition-all duration-300 ${isNavy ? 'bg-white/95 px-3 py-1.5 shadow-xs' : 'px-1'
                         }`}>
                         <img
-                          src={client.logo}
+                          src={logoSrc(client.logo)}
                           alt={client.name}
                           loading="lazy"
                           decoding="async"
-                          className={`w-auto object-contain block bg-transparent transition-transform duration-300 ${logoStyle}`}
+                          style={logoStyle(client.logo)}
+                          className={`object-contain block bg-transparent transition-transform duration-300 ${logoBlend(client.logo)}`}
                         />
                       </div>
                     ) : (
@@ -574,9 +534,9 @@ export function ClientsPage() {
               {selectedClient.logo && (
                 <div className="w-full h-28 bg-slate-50 dark:bg-white/5 rounded-2xl border border-slate-100 dark:border-white/10 flex items-center justify-center p-4 mb-5">
                   <img
-                    src={selectedClient.logo}
+                    src={logoSrc(selectedClient.logo)}
                     alt={selectedClient.name}
-                    className="max-h-16 max-w-[80%] object-contain block bg-transparent"
+                    className={`max-h-16 max-w-[80%] object-contain block bg-transparent ${logoBlend(selectedClient.logo)}`}
                   />
                 </div>
               )}
