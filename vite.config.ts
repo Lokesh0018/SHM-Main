@@ -1,4 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -30,9 +32,80 @@ function preloadLatinFonts(): Plugin {
   };
 }
 
+const SITE_URL = 'https://shmtechnologies.com';
+
+const escapeAttr = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Fixed-route titles and descriptions, read from ROUTE_META in usePageMeta.ts. */
+function readRouteMeta(): { route: string; title: string; description: string }[] {
+  const src = fs.readFileSync(path.resolve(__dirname, 'src/hooks/usePageMeta.ts'), 'utf8');
+  const out: { route: string; title: string; description: string }[] = [];
+  const re = /'(\/[^']*)':\s*\{\s*title:\s*'([^']+)',\s*description:\s*'([^']+)'/g;
+  for (let m = re.exec(src); m; m = re.exec(src)) out.push({ route: m[1], title: m[2], description: m[3] });
+  return out;
+}
+
+/** Product slug/name/tagline, read from the data file (it imports media, so it can't be imported here). */
+function readProducts(): { slug: string; name: string; tagline: string }[] {
+  const src = fs.readFileSync(path.resolve(__dirname, 'src/data/productsData.ts'), 'utf8');
+  const out: { slug: string; name: string; tagline: string }[] = [];
+  const re = /slug: '([^']+)',[\s\S]*?name: '([^']+)',\s*tagline: '([^']+)'/g;
+  for (let m = re.exec(src); m; m = re.exec(src)) out.push({ slug: m[1], name: m[2], tagline: m[3] });
+  return out;
+}
+
+/**
+ * The site is a client-rendered SPA, so every URL used to return the homepage's title and description
+ * until JavaScript ran. This writes a copy of index.html per route into dist/_pages/ with that page's
+ * own title, description, social tags and canonical URL; .htaccess serves it for the clean URL.
+ */
+function routeHtml(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'route-html',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    writeBundle() {
+      const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
+      const pages: { route: string; title: string; description: string }[] = [
+        ...readRouteMeta(),
+        ...readProducts().map((p) => ({
+          route: `/products/${p.slug}`,
+          title: `${p.name} | SHM Technologies`,
+          description: p.tagline,
+        })),
+      ];
+      for (const page of pages) {
+        const url = `${SITE_URL}${page.route}`;
+        const title = escapeAttr(page.title);
+        const desc = escapeAttr(page.description);
+        const html = template
+          .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+          .replace(/(<meta name="description" content=")[^"]*"/, `$1${desc}"`)
+          .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
+          .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${desc}"`)
+          .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${url}"`)
+          .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${title}"`)
+          .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${desc}"`)
+          .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url === SITE_URL + '/' ? SITE_URL + '/' : url}" />`);
+        if (page.route === '/') {
+          fs.writeFileSync(path.join(outDir, 'index.html'), html);
+          continue;
+        }
+        const file = path.join(outDir, '_pages', `${page.route.slice(1)}.html`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, html);
+      }
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), preloadLatinFonts()],
+  plugins: [react(), tailwindcss(), preloadLatinFonts(), routeHtml()],
   server: {
     proxy: {
       '/backend': {

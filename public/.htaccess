@@ -33,6 +33,12 @@
     # Pass all /backend/* requests directly to backend - do NOT rewrite them
     RewriteRule ^backend/ - [L]
 
+    # Pre-built page with its own title/description (dist/_pages/, written at build time)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
+    RewriteRule ^(.+?)/?$ /_pages/$1.html [L]
+
     # If the target file or directory is not physical on disk, route to index.html
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
