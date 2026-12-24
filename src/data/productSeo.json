@@ -1,0 +1,42 @@
+{
+  "ai-cctv-attendance": {
+    "title": "AI CCTV Face Recognition Attendance System | SHM Technologies",
+    "description": "Face recognition attendance system that works on your existing CCTV cameras. No fingerprint scanner or register. For offices, factories, schools and colleges across India, from SHM Technologies, Visakhapatnam."
+  },
+  "hrms": {
+    "title": "HRMS Software – HR, Payroll & Attendance | SHM HRMS",
+    "description": "SHM HRMS: HR and payroll software with face recognition and geo-fenced attendance, leave, shifts, payslips, appraisals and onboarding. Built in Visakhapatnam for businesses across India."
+  },
+  "billing-software": {
+    "title": "GST Billing Software with Inventory | SHM Technologies",
+    "description": "Custom GST billing and invoicing software with inventory, barcode billing, customer credit, reports and WhatsApp bills, for shops, distributors and service businesses. From SHM Technologies, Visakhapatnam."
+  },
+  "school-management": {
+    "title": "School Management Software & ERP | SHM Technologies",
+    "description": "School management software for admissions, attendance, fees, timetables, exams, report cards and parent communication, on web and mobile. From SHM Technologies, Visakhapatnam."
+  },
+  "hospital-management": {
+    "title": "Hospital Management Software (HMS) | SHM Technologies",
+    "description": "Hospital management software for patient registration, appointments, OPD/IPD, billing, pharmacy, lab and medical records. For clinics and hospitals, from SHM Technologies, Visakhapatnam."
+  },
+  "restaurant-management": {
+    "title": "Restaurant POS & Billing Software | SHM Technologies",
+    "description": "Restaurant management and POS software for table orders, kitchen display, GST billing, inventory and reports, for restaurants, cafés and cloud kitchens. From SHM Technologies, Visakhapatnam."
+  },
+  "maintenance-app": {
+    "title": "Maintenance Management Software (CMMS App) | SHM Technologies",
+    "description": "Maintenance management app to track assets, raise service requests, assign technicians and schedule preventive maintenance with checklists and reports. From SHM Technologies, Visakhapatnam."
+  },
+  "mobile-applications": {
+    "title": "Mobile App Development Company in Visakhapatnam | SHM",
+    "description": "Custom Android and iOS app development, from design and backend to Play Store and App Store launch, with ongoing support. SHM Technologies, Visakhapatnam."
+  },
+  "business-websites": {
+    "title": "Website Design Company in Visakhapatnam | SHM Technologies",
+    "description": "Custom, fast, mobile-friendly business websites with SEO, enquiry and WhatsApp forms, Google Maps and analytics, plus hosting and maintenance. SHM Technologies, Visakhapatnam."
+  },
+  "doc-scanner": {
+    "title": "Doc Scanner App – Scan to Searchable PDF | SHM Technologies",
+    "description": "A document scanner app that turns paper into clean, searchable PDFs, built by SHM Technologies, Visakhapatnam."
+  }
+}

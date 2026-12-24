@@ -70,19 +70,23 @@ function routeHtml(): Plugin {
     },
     writeBundle() {
       const template = fs.readFileSync(path.join(outDir, 'index.html'), 'utf8');
-      const pages: { route: string; title: string; description: string }[] = [
+      const productSeo: Record<string, { title: string; description: string }> = JSON.parse(
+        fs.readFileSync(path.resolve(__dirname, 'src/data/productSeo.json'), 'utf8')
+      );
+      const pages: { route: string; title: string; description: string; product?: string }[] = [
         ...readRouteMeta(),
         ...readProducts().map((p) => ({
           route: `/products/${p.slug}`,
-          title: `${p.name} | SHM Technologies`,
-          description: p.tagline,
+          title: productSeo[p.slug]?.title ?? `${p.name} | SHM Technologies`,
+          description: productSeo[p.slug]?.description ?? p.tagline,
+          product: p.name,
         })),
       ];
       for (const page of pages) {
         const url = `${SITE_URL}${page.route}`;
         const title = escapeAttr(page.title);
         const desc = escapeAttr(page.description);
-        const html = template
+        let html = template
           .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
           .replace(/(<meta name="description" content=")[^"]*"/, `$1${desc}"`)
           .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${title}"`)
@@ -91,6 +95,19 @@ function routeHtml(): Plugin {
           .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${title}"`)
           .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${desc}"`)
           .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${url === SITE_URL + '/' ? SITE_URL + '/' : url}" />`);
+        if (page.product) {
+          const app = {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            name: page.product,
+            description: page.description,
+            url,
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'Web, Android, iOS',
+            provider: { '@id': `${SITE_URL}/#business` },
+          };
+          html = html.replace('</head>', `    <script type="application/ld+json">${JSON.stringify(app)}</script>\n  </head>`);
+        }
         if (page.route === '/') {
           fs.writeFileSync(path.join(outDir, 'index.html'), html);
           continue;

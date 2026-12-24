@@ -11,9 +11,9 @@ export interface PageMeta {
 /** Titles and descriptions for the fixed routes (product pages set their own). */
 export const ROUTE_META: Record<string, PageMeta> = {
   '/': {
-    title: 'SHM Technologies | Innovating the Future',
+    title: 'SHM Technologies | Software Company in Visakhapatnam',
     description:
-      'SHM Technologies builds enterprise software, AI systems, mobile apps, cybersecurity and cloud solutions, and smart CCTV networks for growing businesses.',
+      'Software company in Visakhapatnam: HRMS, GST billing, school, hospital and restaurant software, AI CCTV attendance, websites, mobile apps, cybersecurity and CCTV installation.',
   },
   '/about': {
     title: 'About Us | SHM Technologies',
@@ -26,7 +26,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
       'Software & web engineering, AI and automation, security and surveillance, cloud and networks, and turnkey delivery — 24 specialist services across 6 practice areas.',
   },
   '/products': {
-    title: 'Products | SHM Technologies',
+    title: 'Business Software Products – HRMS, Billing, School & Hospital | SHM',
     description:
       'Digital products for real operations: AI CCTV video analytics and attendance, HRMS, school, hospital and restaurant management, billing and maintenance software, mobile apps, doc scanner, business, portfolio and 3D websites from SHM Technologies.',
   },

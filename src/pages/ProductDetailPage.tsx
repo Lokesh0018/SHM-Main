@@ -1,5 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
+import productSeo from '../data/productSeo.json';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -84,7 +85,8 @@ export function ProductDetailPage() {
 
   // Page title/description from the product (must run before the early returns below)
   usePageMeta(
-    { title: `${product.name} | SHM Technologies`, description: product.tagline },
+    (productSeo as Record<string, { title: string; description: string }>)[product.slug] ??
+      { title: `${product.name} | SHM Technologies`, description: product.tagline },
     `/products/${product.slug}`
   );
 
