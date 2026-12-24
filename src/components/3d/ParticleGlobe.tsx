@@ -42,6 +42,7 @@ const RIPPLE_WIDTH = 0.13; // radians
 // ---- Scroll: as the hero scrolls away the globe tilts back and dims, and the planets drift out and fade ----
 const SCROLL_RANGE = 0.85; // share of the viewport height over which the hand-off plays
 const SCROLL_DRIFT = 0.12; // how much the orbits widen
+const STACKED_BELOW = 1024; // below this width (Tailwind lg) the hero stacks the globe under the copy
 
 // ---- Logo at the centre ----
 const LOGO_RADIUS = 48;
@@ -795,8 +796,17 @@ export function ParticleGlobe() {
     const dt = Math.min(delta, 0.05);
     const uniforms = dotMaterial.uniforms;
 
-    // Scroll hand-off: 0 at the top of the page, 1 once the hero has mostly scrolled away
-    const scrollTarget = clamp(window.scrollY / (window.innerHeight * SCROLL_RANGE), 0, 1);
+    // Scroll hand-off: 0 while the globe is in view, 1 once it has mostly scrolled away.
+    // Desktop (globe beside the copy): measured from the top of the page.
+    // Phones/tablets (globe stacked below the copy): measured from the canvas itself, so the planets are
+    // still there when the reader scrolls down to it.
+    let scrollTarget: number;
+    if (window.innerWidth >= STACKED_BELOW) {
+      scrollTarget = clamp(window.scrollY / (window.innerHeight * SCROLL_RANGE), 0, 1);
+    } else {
+      const rect = state.gl.domElement.getBoundingClientRect();
+      scrollTarget = clamp(-rect.top / (rect.height * SCROLL_RANGE), 0, 1);
+    }
     scroll.current += (scrollTarget - scroll.current) * (1 - Math.exp(-dt * 6));
     const away = scroll.current;
     const globeScale = 1 - 0.1 * away;

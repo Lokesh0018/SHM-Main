@@ -513,6 +513,18 @@ function StaticGlobe() {
   );
 }
 
+/** True below Tailwind's lg breakpoint, where the hero stacks the globe under the copy. */
+function useStackedLayout() {
+  const [stacked, setStacked] = useState(() => typeof window !== 'undefined' && !window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const update = () => setStacked(!mq.matches);
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return stacked;
+}
+
 function TechnologyCoreVisual() {
   const globeEnabled = useGlobeEnabled();
   return (
@@ -554,8 +566,15 @@ export function Hero() {
   // Function form on purpose: the range form gets offloaded to a native ViewTimeline,
   // which never advances here because body (overflow-x: hidden) becomes the scroller.
   const copyOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(Math.max(v / 0.65, 0), 1));
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const visualOpacity = useTransform(scrollYProgress, (v) => 1 - Math.min(Math.max((v - 0.2) / 0.7, 0), 1));
+  // Desktop: the globe sits beside the copy and leaves with the hero. Phones/tablets: it is stacked
+  // below the copy, so it follows its own position instead (otherwise it has already faded by the
+  // time the reader scrolls down to it).
+  const visualRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: visualProgress } = useScroll({ target: visualRef, offset: ['start start', 'end start'] });
+  const stacked = useStackedLayout();
+  const visualSource = stacked ? visualProgress : scrollYProgress;
+  const visualY = useTransform(visualSource, [0, 1], [0, 70]);
+  const visualOpacity = useTransform(visualSource, (v) => 1 - Math.min(Math.max((v - 0.2) / 0.7, 0), 1));
   const rafRef = useRef<number | null>(null);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLElement>) => {
@@ -673,6 +692,7 @@ export function Hero() {
           transition={{ duration: 1.2, ease: EASE_OUT_QUINT, delay: 0.3 }}
         >
           <m.div
+            ref={visualRef}
             className="w-full"
             style={reduce ? undefined : { y: visualY, opacity: visualOpacity }}
           >
