@@ -467,7 +467,7 @@ export function HrmsProductView({ product }: HrmsProductViewProps) {
                       src={product.heroImage}
                 width={product.heroImageWidth}
                 height={product.heroImageHeight}
-                      alt="SHM HRMS Official Product Poster"
+                      alt="Illustration of an HR dashboard with employee records and attendance charts"
                       className="w-full h-auto max-h-[570px] object-contain rounded-xl group-hover:scale-[1.02] transition-transform duration-500 ease-out"
                     />
                   </div>

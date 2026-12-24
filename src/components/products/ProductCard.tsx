@@ -2,7 +2,6 @@ import { m } from 'framer-motion';
 import {
   ArrowRight,
   Check,
-  ScanFace,
   UserCheck,
 } from 'lucide-react';
 import type { ProductData } from '../../data/productsData';
@@ -65,9 +64,6 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
                 <span className="text-[8px] font-extrabold uppercase tracking-wide text-emerald-200">Face Verified</span>
                 <span className="text-[8px] text-slate-200">09:12 AM</span>
               </div>
-              <div className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border-2 border-[#27B7F1]/80">
-                <ScanFace size={22} className="text-[#72D7FF]" />
-              </div>
             </>
           )}
 
@@ -109,6 +105,12 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
                 <div>✓ Billing</div>
               </div>
             </>
+          )}
+          {product.cardTag && (
+            <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1.5 rounded-lg border border-[#D9EAF5] bg-white/95 px-2.5 py-1.5 shadow-md backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              <span className="text-[9px] font-bold text-[#082B55]">{product.cardTag}</span>
+            </div>
           )}
         </div>
       </div>

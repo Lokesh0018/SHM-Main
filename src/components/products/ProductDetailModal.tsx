@@ -192,9 +192,11 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
                       <h4 className="text-[12px] font-bold text-[#082B55] sm:text-[13px]">
                         {cap.title}
                       </h4>
-                      <p className="mt-1 text-[11px] leading-relaxed text-[#55728F]">
-                        {cap.description}
-                      </p>
+                      {cap.description && (
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#55728F]">
+                          {cap.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}

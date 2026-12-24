@@ -12,7 +12,17 @@ import {
   ShieldCheck,
   Check,
   Cpu,
-  Building2
+  Building2,
+  Globe,
+  Briefcase,
+  Box,
+  Smartphone,
+  Receipt,
+  UtensilsCrossed,
+  Wrench,
+  ScanLine,
+  ScanEye,
+  Info
 } from 'lucide-react';
 import { productsData, type ProductData } from '../data/productsData';
 import { ControlledServiceGif } from '../components/ui/ControlledServiceGif';
@@ -28,6 +38,24 @@ function getProductIcon(iconName: ProductData['iconName']) {
       return <GraduationCap size={24} className="text-[#8b5cf6]" />;
     case 'hospital':
       return <HeartPulse size={24} className="text-[#10B981]" />;
+    case 'web':
+      return <Globe size={24} className="text-brand" />;
+    case 'portfolio':
+      return <Briefcase size={24} className="text-brand" />;
+    case '3d':
+      return <Box size={24} className="text-brand" />;
+    case 'mobile':
+      return <Smartphone size={24} className="text-brand" />;
+    case 'billing':
+      return <Receipt size={24} className="text-brand" />;
+    case 'restaurant':
+      return <UtensilsCrossed size={24} className="text-[#10B981]" />;
+    case 'maintenance':
+      return <Wrench size={24} className="text-brand" />;
+    case 'scanner':
+      return <ScanLine size={24} className="text-brand" />;
+    case 'detection':
+      return <ScanEye size={24} className="text-brand" />;
     default:
       return <Cpu size={24} className="text-brand" />;
   }
@@ -236,13 +264,25 @@ export function ProductDetailPage() {
                   <h3 className="text-base sm:text-lg font-bold font-montserrat text-navy dark:text-white mb-1.5">
                     {cap.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                    {cap.description}
-                  </p>
+                  {cap.description && (
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+                      {cap.description}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
           </div>
+
+          {product.note && (
+            <div className="mt-8 flex items-start gap-3 rounded-2xl border border-brand/25 bg-brand/5 p-5 text-left">
+              <Info size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <span className="font-bold text-navy dark:text-white">Responsible use: </span>
+                {product.note}
+              </p>
+            </div>
+          )}
 
         </div>
       </section>

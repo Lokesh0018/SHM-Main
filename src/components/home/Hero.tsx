@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, useCallback, type ReactNode } from 'react';
 import { scrollToLazyAnchor } from '../common/LazySection';
 import { m, useReducedMotion, useScroll, useTransform, useMotionValue, animate } from 'framer-motion';
 import { Button } from '../ui/Button';
@@ -21,6 +21,20 @@ const rippleFrom = (x: number, y: number) => () =>
   window.dispatchEvent(new CustomEvent(HERO_RIPPLE_EVENT, { detail: { x, y, z: 0.55 } }));
 
 const EarthCanvas = lazy(() => import('../3d/EarthCanvas').then(mod => ({ default: mod.EarthCanvas })));
+
+/**
+ * Keeps a WebGL failure (no GPU, blocked context, crawler renderer) inside the globe:
+ * it shows the static globe instead of taking the whole page to the route error screen.
+ */
+class GlobeBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
 
 const HERO_STATES = [
   {
@@ -493,9 +507,11 @@ function TechnologyCoreVisual() {
       {/* Embedded 3D Earth Globe beneath HUD */}
       <div className="absolute inset-0 z-0 flex items-center justify-center opacity-85">
         {globeEnabled ? (
-          <Suspense fallback={<StaticGlobe />}>
-            <EarthCanvas />
-          </Suspense>
+          <GlobeBoundary fallback={<StaticGlobe />}>
+            <Suspense fallback={<StaticGlobe />}>
+              <EarthCanvas />
+            </Suspense>
+          </GlobeBoundary>
         ) : (
           <StaticGlobe />
         )}

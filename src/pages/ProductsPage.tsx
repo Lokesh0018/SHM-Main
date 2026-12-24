@@ -3,21 +3,22 @@ import { ProductHero } from '../components/products/ProductHero';
 import { ProductCard } from '../components/products/ProductCard';
 import { ProductDetailModal } from '../components/products/ProductDetailModal';
 import { ProductCTA } from '../components/products/ProductCTA';
-import { productsData, type ProductData } from '../data/productsData';
+import { productsData, productGroups, type ProductData, type ProductGroupId } from '../data/productsData';
 
 export function ProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState<ProductData | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [selectedGroup, setSelectedGroup] = useState<ProductGroupId | 'ALL'>('ALL');
 
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(productsData.map((p) => p.badge)));
-    return ['ALL', ...unique];
-  }, []);
+  /** Groups with their products, in catalogue order (empty groups dropped). */
+  const groups = useMemo(
+    () =>
+      productGroups
+        .map((g) => ({ ...g, products: productsData.filter((p) => p.group === g.id) }))
+        .filter((g) => g.products.length > 0),
+    []
+  );
 
-  const filteredProducts = useMemo(() => {
-    if (selectedCategory === 'ALL') return productsData;
-    return productsData.filter((p) => p.badge === selectedCategory);
-  }, [selectedCategory]);
+  const visibleGroups = selectedGroup === 'ALL' ? groups : groups.filter((g) => g.id === selectedGroup);
 
   return (
     <main className="w-full overflow-hidden bg-white text-left text-[#0B2340]">
@@ -43,37 +44,59 @@ export function ProductsPage() {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-          {/* Keep filtering functional, but visually compact like the reference. */}
-          <div className="mb-5 flex justify-end">
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              {categories.map((cat) => {
-                const active = selectedCategory === cat;
+          {/* Group filter */}
+          <div className="mb-8 flex justify-center sm:justify-end">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end" role="group" aria-label="Filter products by category">
+              {[{ id: 'ALL' as const, label: 'All Products', count: productsData.length }, ...groups.map((g) => ({ id: g.id, label: g.label, count: g.products.length }))].map((opt) => {
+                const active = selectedGroup === opt.id;
                 return (
                   <button
-                    key={cat}
+                    key={opt.id}
                     type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.07em] transition-all duration-200 ${
+                    aria-pressed={active}
+                    onClick={() => setSelectedGroup(opt.id)}
+                    className={`inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.07em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#008FE5]/50 ${
                       active
                         ? 'border-[#008FE5] bg-[#008FE5] text-white shadow-[0_5px_14px_rgba(0,143,229,0.18)]'
                         : 'border-[#D9EAF5] bg-white text-[#526B85] hover:border-[#9DD7F4] hover:bg-[#F4FBFF] hover:text-[#008FE5]'
                     }`}
                   >
-                    {cat}
+                    {opt.label}
+                    <span className={`rounded-full px-1.5 py-px text-[9px] ${active ? 'bg-white/20 text-white' : 'bg-[#EAF7FE] text-[#007DDD]'}`}>{opt.count}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-[18px]">
-            {filteredProducts.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onOpenDetail={setSelectedProduct}
-                index={index}
-              />
+          <div className="space-y-14 sm:space-y-16">
+            {visibleGroups.map((group) => (
+              <section key={group.id} aria-labelledby={`group-${group.id}`}>
+                <div className="mb-6 flex flex-col gap-2 border-b border-[#D9EAF5] pb-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#008FE5]">
+                      {group.products.length} {group.products.length === 1 ? 'Product' : 'Products'}
+                    </span>
+                    <h2 id={`group-${group.id}`} className="font-montserrat text-[22px] font-extrabold tracking-[-0.02em] text-[#082B55] sm:text-[26px]">
+                      {group.label}
+                    </h2>
+                  </div>
+                  <p className="max-w-[520px] text-[13px] font-medium leading-relaxed text-[#4A6F97] sm:text-right">
+                    {group.description}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-[18px]">
+                  {group.products.map((product, index) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onOpenDetail={setSelectedProduct}
+                      index={index % 4}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </div>

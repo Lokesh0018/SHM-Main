@@ -79,6 +79,16 @@ export function ErrorPage() {
     window.location.reload();
   };
 
+  // Error screens must never be indexed as a page's content
+  useEffect(() => {
+    document.title = `${title} | SHM Technologies`;
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+    return () => robots.remove();
+  }, [title]);
+
   const Icon = chunkError ? WifiOff : AlertTriangle;
 
   return (

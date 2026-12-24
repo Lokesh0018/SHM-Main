@@ -28,7 +28,7 @@ export const ROUTE_META: Record<string, PageMeta> = {
   '/products': {
     title: 'Products | SHM Technologies',
     description:
-      'Digital products for real operations: AI Vision attendance, Workforce OS (HRMS), Edutech Suite and Healthcare OS from SHM Technologies.',
+      'Digital products for real operations: AI CCTV video analytics and attendance, HRMS, school, hospital and restaurant management, billing and maintenance software, mobile apps, doc scanner, business, portfolio and 3D websites from SHM Technologies.',
   },
   '/clients': {
     title: 'Our Clients | SHM Technologies',
