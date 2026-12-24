@@ -21,7 +21,7 @@ export type CollaborationCategory = (typeof collaborationCategories)[number];
 
 export const collaborationClientsData: CollaborationClient[] = [
   // =========================================================================
-  // 1. HOTELS & HOSPITALITY (9 Clients)
+  // 1. HOTELS & HOSPITALITY (10 Clients)
   // =========================================================================
   {
     id: 'four-points-sheraton',
@@ -94,9 +94,16 @@ export const collaborationClientsData: CollaborationClient[] = [
     source: 'SST Collaboration Network',
     description: 'Regional premium boutique hotel and banqueting facility.',
   },
+  {
+    id: 'animos-kitchen',
+    name: "Animo's Kitchen",
+    category: 'Hotels',
+    logo: '/assets/clients/animos-kitchen.webp',
+    description: 'Cloud kitchen in Visakhapatnam serving fresh meals and chocolate desserts.',
+  },
 
   // =========================================================================
-  // 2. INDUSTRIES & MANUFACTURING (19 Clients)
+  // 2. INDUSTRIES & MANUFACTURING (20 Clients)
   // =========================================================================
   {
     id: 'andhra-paper-mill',
@@ -243,6 +250,13 @@ export const collaborationClientsData: CollaborationClient[] = [
     logo: '/assets/clients/sabsn.webp',
     source: 'SST Collaboration Network',
     description: 'Plant nursery, saplings, and horticulture supply.',
+  },
+  {
+    id: 'srv-associates',
+    name: 'SRV Associates',
+    category: 'Industries',
+    logo: '/assets/clients/srv-associates.webp',
+    description: 'Structural engineers and builders in Visakhapatnam for house design and construction.',
   },
 
   // =========================================================================

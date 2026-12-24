@@ -22,12 +22,13 @@ export function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [userMsg, setUserMsg] = useState('');
   
-  const phone = "918985756795"; // User specified WhatsApp number
+  const phone = "918985756795"; // primary WhatsApp number
+  const secondaryPhone = "917989264965"; // secondary WhatsApp number
   const defaultText = "Hello SHM Technologies! I am interested in consulting for software development services.";
 
-  const handleSend = () => {
+  const handleSend = (to: string = phone) => {
     const textToSend = userMsg.trim() || defaultText;
-    const url = `https://wa.me/${phone}?text=${encodeURIComponent(textToSend)}`;
+    const url = `https://wa.me/${to}?text=${encodeURIComponent(textToSend)}`;
     window.open(url, '_blank');
     setIsOpen(false);
   };
@@ -79,7 +80,7 @@ export function WhatsAppWidget() {
               </div>
 
               <div className="text-[10px] font-orbitron font-bold text-slate-400 uppercase tracking-widest text-center my-1">
-                Direct WhatsApp Helpline: +91 8985756795
+                WhatsApp Helpline: +91 8985756795 · +91 7989264965
               </div>
             </div>
 
@@ -94,10 +95,17 @@ export function WhatsAppWidget() {
               />
 
               <button
-                onClick={handleSend}
+                onClick={() => handleSend()}
                 className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <WhatsAppIcon size={16} /> Start WhatsApp Chat
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSend(secondaryPhone)}
+                className="w-full text-center text-[11px] font-semibold text-slate-500 hover:text-emerald-600 transition-colors cursor-pointer"
+              >
+                Or chat on our secondary number: +91 7989264965
               </button>
             </div>
           </m.div>

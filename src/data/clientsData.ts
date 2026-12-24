@@ -339,5 +339,15 @@ export const CLIENT_LOGOS: ClientLogo[] = [
     "name": "Vijaya Bank",
     "src": "/assets/clients/vijaya-bank.webp",
     "isSvg": false
+  },
+  {
+    "name": "Animo's Kitchen",
+    "src": "/assets/clients/animos-kitchen.webp",
+    "isSvg": false
+  },
+  {
+    "name": "SRV Associates",
+    "src": "/assets/clients/srv-associates.webp",
+    "isSvg": false
   }
 ];

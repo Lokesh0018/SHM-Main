@@ -7,6 +7,7 @@ const getLogoSize = (name: string): string => {
   if (n === 'vasanth chemicals') return 'max-h-[42px] sm:max-h-[48px] mix-blend-multiply dark:mix-blend-normal';
   if (['iifl finance', 'reliance fresh'].includes(n)) return 'max-h-[38px] sm:max-h-[44px] mix-blend-multiply dark:mix-blend-normal';
   if (['ss infotech', 'ss infotech co', 'anr shopping mall'].includes(n)) return 'max-h-[36px] sm:max-h-[42px] mix-blend-multiply dark:mix-blend-normal';
+  if (["animo's kitchen", 'srv associates'].includes(n)) return 'max-h-[46px] sm:max-h-[54px]';
   if (['gef', 'pilkington', 'vijaya bank', 'adani wilmar', 'ahuja radios'].includes(n)) return 'max-h-[34px] sm:max-h-[40px]';
   return 'max-h-[28px] sm:max-h-[34px] md:max-h-[38px]';
 };

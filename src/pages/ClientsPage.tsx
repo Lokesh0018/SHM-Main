@@ -66,6 +66,11 @@ const getLogoClass = (name: string): string => {
     return 'max-h-[40px] sm:max-h-[46px] max-w-[88%] scale-[1.14] sm:scale-[1.18] mix-blend-multiply dark:mix-blend-normal';
   }
 
+  // Compact badge-style logos need extra height to read at card size
+  if (["animo's kitchen", 'srv associates'].includes(normalized)) {
+    return 'max-h-[54px] sm:max-h-[62px] max-w-[85%]';
+  }
+
   // Previously adjusted logos for optical balance
   if (['gef', 'pilkington', 'vijaya bank', 'adani wilmar', 'ahuja radios'].includes(normalized)) {
     return 'max-h-[36px] sm:max-h-[42px] max-w-[90%] scale-[1.10] sm:scale-[1.14]';

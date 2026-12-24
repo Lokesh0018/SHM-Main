@@ -19,6 +19,7 @@ export const contactHeroContent = {
     address: "R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, Andhra Pradesh 530048",
     mapsDestination: "SHM Technologies, R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, Andhra Pradesh 530048",
     whatsappPhone: "918985756795",
+    whatsappSecondaryPhone: "917989264965",
     whatsappMessage: "Hello SHM Technologies! I would like to connect with your team."
   },
   actions: [
@@ -41,6 +42,28 @@ export const contactHeroContent = {
       rel: undefined
     },
     {
+      id: "chat",
+      icon: "chat",
+      title: "WhatsApp",
+      description: "+91 8985756795",
+      href: `https://wa.me/918985756795?text=${encodeURIComponent(
+        "Hello SHM Technologies! I would like to connect with your team."
+      )}`,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    },
+    {
+      id: "chat-secondary",
+      icon: "chat",
+      title: "WhatsApp (Secondary)",
+      description: "+91 7989264965",
+      href: `https://wa.me/917989264965?text=${encodeURIComponent(
+        "Hello SHM Technologies! I would like to connect with your team."
+      )}`,
+      target: "_blank",
+      rel: "noopener noreferrer"
+    },
+    {
       id: "location",
       icon: "location",
       title: "Visit Us",
@@ -49,18 +72,8 @@ export const contactHeroContent = {
         "SHM Technologies, R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, Andhra Pradesh 530048"
       )}`,
       target: "_blank",
-      rel: "noopener noreferrer"
-    },
-    {
-      id: "chat",
-      icon: "chat",
-      title: "Chat With Us",
-      description: "Message us on WhatsApp",
-      href: `https://wa.me/918985756795?text=${encodeURIComponent(
-        "Hello SHM Technologies! I would like to connect with your team."
-      )}`,
-      target: "_blank",
-      rel: "noopener noreferrer"
+      rel: "noopener noreferrer",
+      wide: true
     }
   ]
 };
@@ -165,7 +178,7 @@ export function ContactPage() {
             {/* Contact channels */}
             <ul className="mt-10 grid w-full grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Ways to reach us">
               {contactHeroContent.actions.map((action) => (
-                <li key={action.id}>
+                <li key={action.id} className={'wide' in action && action.wide ? 'sm:col-span-2' : undefined}>
                   <a
                     href={action.href}
                     target={action.target}

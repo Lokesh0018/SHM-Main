@@ -23,6 +23,8 @@ const INQUIRY_OPTIONS: { id: InquiryType; label: string; icon: typeof FileText; 
 const EMAIL = 'info@shmtechnologies.com';
 const PHONE = '+91 8985756795';
 const WHATSAPP_NUMBER = '918985756795';
+const PHONE_SECONDARY = '+91 7989264965';
+const WHATSAPP_SECONDARY = '917989264965';
 const ADDRESS = 'R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, AP 530048';
 
 const panelClass =
@@ -200,6 +202,14 @@ export function Contact() {
                   className="block truncate hover:text-emerald-600 transition-colors duration-200"
                 >
                   {PHONE}
+                </a>
+                <a
+                  href={`https://wa.me/${WHATSAPP_SECONDARY}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 block truncate text-sm font-semibold text-slate-500 hover:text-emerald-600 transition-colors duration-200"
+                >
+                  {PHONE_SECONDARY}
                 </a>
               </ContactRow>
 

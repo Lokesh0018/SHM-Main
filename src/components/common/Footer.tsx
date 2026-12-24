@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { m } from 'framer-motion';
 import { Magnet } from '../ui/Magnet';
-import { Mail, Phone, MapPin, ArrowUp, ArrowRight, Sparkles, CircleCheck } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUp, ArrowRight, Sparkles, CircleCheck, MessageCircle } from 'lucide-react';
 
 /**
  * Footer background: soft aurora + masked tech grid (CSS),
@@ -782,6 +782,22 @@ export function Footer() {
                     <span className="text-slate-600 transition-colors duration-200 group-hover:text-navy">
                       <span className="block font-semibold text-navy">+91 8985756795</span>
                       Call or WhatsApp
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/917989264965"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+                  >
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-700">
+                      <MessageCircle size={16} aria-hidden="true" />
+                    </span>
+                    <span className="text-slate-600 transition-colors duration-200 group-hover:text-navy">
+                      <span className="block font-semibold text-navy">+91 7989264965</span>
+                      Secondary WhatsApp
                     </span>
                   </a>
                 </li>
