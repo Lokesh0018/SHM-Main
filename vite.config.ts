@@ -52,6 +52,10 @@ function readProducts(): { slug: string; name: string; tagline: string }[] {
   const out: { slug: string; name: string; tagline: string }[] = [];
   const re = /slug: '([^']+)',[\s\S]*?name: '([^']+)',\s*tagline: '([^']+)'/g;
   for (let m = re.exec(src); m; m = re.exec(src)) out.push({ slug: m[1], name: m[2], tagline: m[3] });
+  // Custom solutions (src/data/solutions.ts) are product pages too
+  const sol = fs.readFileSync(path.resolve(__dirname, 'src/data/solutions.ts'), 'utf8');
+  const solRe = /id: '([^']+)', group: '[^']+',\s*name: '([^']+)',\s*summary: '([^']+)'/g;
+  for (let m = solRe.exec(sol); m; m = solRe.exec(sol)) out.push({ slug: m[1], name: m[2], tagline: m[3] });
   return out;
 }
 

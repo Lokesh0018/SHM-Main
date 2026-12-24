@@ -38,5 +38,101 @@
   "doc-scanner": {
     "title": "Doc Scanner App – Scan to Searchable PDF | SHM Technologies",
     "description": "A document scanner app that turns paper into clean, searchable PDFs, built by SHM Technologies, Visakhapatnam."
+  },
+  "cross-camera": {
+    "title": "Cross-Camera Person Tracking for CCTV | SHM Technologies",
+    "description": "Track a person across multiple CCTV cameras to review incidents faster. Multi-camera playback and incident timelines by SHM Technologies, Visakhapatnam."
+  },
+  "anpr": {
+    "title": "ANPR Camera System – Number Plate Recognition | SHM",
+    "description": "Automatic number plate recognition (ANPR) for gates and parking: plate reading, vehicle allowlists and entry/exit logs. SHM Technologies, Visakhapatnam."
+  },
+  "bike-helmet": {
+    "title": "Bike Helmet Detection Camera System | SHM Technologies",
+    "description": "AI helmet detection for two-wheeler riders at factory gates and campuses, with exception snapshots and reports. SHM Technologies, Visakhapatnam."
+  },
+  "perimeter": {
+    "title": "Perimeter Intrusion Detection System | SHM Technologies",
+    "description": "AI perimeter and intrusion detection on CCTV: virtual fences, after-hours alerts and verified events. SHM Technologies, Visakhapatnam."
+  },
+  "canteen-occupancy": {
+    "title": "Canteen Occupancy & Queue Monitoring | SHM Technologies",
+    "description": "Measure canteen occupancy and queue length with CCTV analytics to plan meal shifts and staffing. SHM Technologies, Visakhapatnam."
+  },
+  "emergency-exit": {
+    "title": "Emergency Exit Monitoring System | SHM Technologies",
+    "description": "Emergency exit monitoring with door activity tracking, open-door timers and exit notifications. SHM Technologies, Visakhapatnam."
+  },
+  "blocked-exit": {
+    "title": "Blocked Exit Detection for Fire Safety | SHM Technologies",
+    "description": "AI detection of blocked fire exits and escape routes with photo alerts for safety teams. SHM Technologies, Visakhapatnam."
+  },
+  "parking": {
+    "title": "Parking Occupancy Monitoring System | SHM Technologies",
+    "description": "Camera-based parking monitoring: bay occupancy, vacancy estimates and peak demand reports. SHM Technologies, Visakhapatnam."
+  },
+  "visitor-management": {
+    "title": "Visitor Management System Software | SHM Technologies",
+    "description": "Visitor management system with guest registration, host approvals and temporary passes for offices and campuses. SHM Technologies, Visakhapatnam."
+  },
+  "access-verification": {
+    "title": "Unauthorized Access Detection System | SHM Technologies",
+    "description": "Detect unauthorized entry into restricted areas with AI cameras matched to access records. SHM Technologies, Visakhapatnam."
+  },
+  "tailgating": {
+    "title": "Tailgating Detection at Access Doors | SHM Technologies",
+    "description": "AI tailgating detection counts passages, correlates badge swipes and flags gate exceptions. SHM Technologies, Visakhapatnam."
+  },
+  "fire-smoke": {
+    "title": "AI Fire & Smoke Detection Camera System | SHM",
+    "description": "Early fire and smoke detection from existing CCTV cameras, with instant alerts to your safety team. SHM Technologies, Visakhapatnam."
+  },
+  "weapon-alert": {
+    "title": "AI Weapon Detection Camera Alerts | SHM Technologies",
+    "description": "AI weapon detection on CCTV with candidate snapshots for security teams to review and respond. SHM Technologies, Visakhapatnam."
+  },
+  "activity-alert": {
+    "title": "Suspicious Activity Detection Alerts | SHM Technologies",
+    "description": "AI alerts for suspicious activity on CCTV so guards review real events, not hours of footage. SHM Technologies, Visakhapatnam."
+  },
+  "industrial-safety": {
+    "title": "Industrial Plant Safety Monitoring with AI | SHM",
+    "description": "AI safety monitoring for factories and plants: hazard zones, proximity warnings and near-miss records from CCTV. SHM Technologies, Visakhapatnam."
+  },
+  "object-detection": {
+    "title": "Custom AI Object Detection Solutions | SHM Technologies",
+    "description": "Custom AI object detection for your own object classes, item counts and visual quality checks on your cameras. SHM Technologies, Visakhapatnam."
+  },
+  "heatmaps": {
+    "title": "Heatmaps & Dwell-Time Analytics for Stores | SHM",
+    "description": "CCTV heatmaps and dwell-time analytics show where people go and stay in stores and venues. SHM Technologies, Visakhapatnam."
+  },
+  "ai-agents": {
+    "title": "Custom AI Agents for Business Automation | SHM Technologies",
+    "description": "Custom AI agents that connect to your tools, route tasks and keep approval steps for business automation. SHM Technologies, Visakhapatnam."
+  },
+  "voice-bots": {
+    "title": "AI Chatbots & Voice Bots for Business | SHM Technologies",
+    "description": "AI chatbots and voice bots for customer support, with voice automation and handoff to a human when needed. SHM Technologies, Visakhapatnam."
+  },
+  "translator": {
+    "title": "AI Language Translator Solutions | SHM Technologies",
+    "description": "AI translator for speech transcription and text translation, with custom terminology for your business. SHM Technologies, Visakhapatnam."
+  },
+  "rfid": {
+    "title": "RFID Systems – Access Control & Asset Tracking | SHM",
+    "description": "RFID systems for contactless entry, employee attendance and asset tracking, installed by SHM Technologies, Visakhapatnam."
+  },
+  "canteen-management": {
+    "title": "Canteen Management System Software | SHM Technologies",
+    "description": "Canteen management software for factories and offices: meal plans, token redemption and subsidy reports. SHM Technologies, Visakhapatnam."
+  },
+  "soc-monitoring": {
+    "title": "SOC Monitoring – Security Operations Center | SHM",
+    "description": "Managed SOC monitoring: log collection, alert triage and incident response for your business. SHM Technologies, Visakhapatnam."
+  },
+  "ecommerce": {
+    "title": "E-Commerce Website Development | SHM Technologies",
+    "description": "E-commerce storefronts with product catalogue, cart, payment gateway and order tracking. Built by SHM Technologies, Visakhapatnam."
   }
 }
