@@ -1,6 +1,7 @@
+import { additionalProducts } from './solutions';
 import digitalTransformationVid from '../assets/services/digital_transformation.webm';
 import enterpriseSoftwareVid from '../assets/services/enterprise_software.webm';
-export type ProductGroupId = 'ai-vision' | 'business-software' | 'web' | 'mobile';
+export type ProductGroupId = 'ai-vision' | 'business-software' | 'web' | 'mobile' | 'workforce' | 'vehicles' | 'analytics' | 'safety' | 'automation' | 'cyber';
 
 export interface ProductData {
   id: string;
@@ -47,7 +48,7 @@ const allProducts: ProductData[] = [
   {
     id: 'ai-cctv-attendance',
     slug: 'ai-cctv-attendance',
-    group: 'ai-vision',
+    group: 'workforce',
     number: '',
     name: 'AI Smart CCTV Attendance System',
     tagline: 'Attendance That Marks Itself — From the Cameras You Already Have',
@@ -63,6 +64,7 @@ const allProducts: ProductData[] = [
     heroImageWidth: 756,
     heroImageHeight: 504,
     keyCapabilities: [
+      { title: 'Review late arrivals and early departures against shift rules' },
       {
         title: 'Touch-Free Face Recognition',
         description: 'Staff simply walk in naturally. The entrance camera recognises the face and identifies them in a fraction of a second.'
@@ -142,7 +144,7 @@ const allProducts: ProductData[] = [
   {
     id: 'desk-tracker',
     slug: 'desk-tracker',
-    group: 'ai-vision',
+    group: 'workforce',
     number: '',
     name: 'Employee Desk Detection',
     tagline: 'Monitor desk occupancy and attendance patterns in suitable office environments.',
@@ -159,6 +161,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Employee monitoring is subject to consent, notice, camera placement and data-retention rules under applicable law and company policy. SHM configures retention periods and access roles per deployment; the client remains responsible for lawful use.',
     keyCapabilities: [
+      { title: 'Desk availability and occupancy duration reports' },
       { title: 'Shows who is at their desk and who is away' },
       { title: 'Records arrival time, breaks and total hours each day' },
       { title: 'Displays live desk occupancy status' },
@@ -204,6 +207,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Zones should cover only areas where monitoring is expected. Captured images are retained for the configured period and access is role-based.',
     keyCapabilities: [
+      { title: 'Zone-specific dwell-time analysis' },
       { title: 'Configurable monitored zones' },
       { title: 'Configurable loitering duration' },
       { title: 'Alert with a captured image' },
@@ -251,6 +255,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Schedules let authorised maintenance windows pass without alerts. Events are logged for audit and retained per policy.',
     keyCapabilities: [
+      { title: 'Sensitive areas, server rooms and hazard zones' },
       { title: 'Configurable restricted zones' },
       { title: 'Event image' },
       { title: 'Immediate event notification' },
@@ -299,6 +304,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Counting does not require identifying individuals. Event images are optional and configurable.',
     keyCapabilities: [
+      { title: 'Directional entry and exit totals' },
       { title: 'Counts people entering and exiting' },
       { title: 'Configurable crossing lines' },
       { title: 'Optional alerts for each crossing' },
@@ -328,7 +334,7 @@ const allProducts: ProductData[] = [
   {
     id: 'fall-alert',
     slug: 'fall-alert',
-    group: 'ai-vision',
+    group: 'safety',
     number: '',
     name: 'Fall Detection',
     tagline: 'Detect a person falling or lying on the floor and raise an alert for review.',
@@ -345,6 +351,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'The system flags a possible fall for human review. It does not diagnose medical conditions and will not detect every fall. Demonstrations are non-graphic.',
     keyCapabilities: [
+      { title: 'Slip and fall alerts for emergency escalation' },
       { title: 'Event notification' },
       { title: 'Before-and-after event images, when available' },
       { title: 'Incident timestamp' },
@@ -484,6 +491,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'A detection indicates an object left its expected position. It does not by itself prove theft; human verification is required.',
     keyCapabilities: [
+      { title: 'Video review for cash and valuable-material areas' },
       { title: 'Configured objects of interest' },
       { title: 'Event image' },
       { title: 'Timestamped alert' },
@@ -513,7 +521,7 @@ const allProducts: ProductData[] = [
   {
     id: 'safety-gear',
     slug: 'safety-gear',
-    group: 'ai-vision',
+    group: 'safety',
     number: '',
     name: 'Safety Gear / PPE Detection',
     tagline: 'Detect configured personal protective equipment requirements such as helmets and safety vests.',
@@ -530,6 +538,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Compliance figures in this demo are simulated. Real deployments report actual counts from configured cameras only.',
     keyCapabilities: [
+      { title: 'Site assessment for gloves, safety shoes and goggles' },
       { title: 'Helmet compliance detection' },
       { title: 'Safety-vest compliance detection' },
       { title: 'Event alerts' },
@@ -559,7 +568,7 @@ const allProducts: ProductData[] = [
   {
     id: 'people-count',
     slug: 'people-count',
-    group: 'ai-vision',
+    group: 'analytics',
     number: '',
     name: 'People Counting / Crowd Detection',
     tagline: 'Count people visible to configured cameras and flag when a crowd threshold is exceeded.',
@@ -576,6 +585,7 @@ const allProducts: ProductData[] = [
     heroImageHeight: 504,
     note: 'Counts are estimates that depend on camera placement, visibility and configuration. No identification of individuals is required.',
     keyCapabilities: [
+      { title: 'Meeting-room occupancy, employee crowds and queue thresholds' },
       { title: 'Camera-wise people counts' },
       { title: 'Real-time dashboard visualisation' },
       { title: 'Configurable crowd threshold' },
@@ -654,7 +664,7 @@ const allProducts: ProductData[] = [
   {
     id: 'hrms',
     slug: 'hrms',
-    group: 'business-software',
+    group: 'workforce',
     number: '',
     name: 'SHM HRMS',
     tagline: 'Manage People. Simplify Work. Build a Stronger Tomorrow.',
@@ -670,6 +680,7 @@ const allProducts: ProductData[] = [
     heroImageWidth: 756,
     heroImageHeight: 504,
     keyCapabilities: [
+      { title: 'Optional RFID and CCTV attendance reconciliation' },
       {
         title: 'Employee Management',
         description: 'Centralized employee profiles, documentation vault, designations, and organizational lifecycle management.'
@@ -1293,9 +1304,15 @@ const allProducts: ProductData[] = [
 export const productGroups: { id: ProductGroupId; label: string; description: string }[] = [
   {
     id: 'ai-vision',
-    label: 'AI Vision & Video Analytics',
-    description: 'Turn the CCTV cameras you already have into an intelligent attendance, security and safety system.',
+    label: 'AI Surveillance',
+    description: 'Review access events, perimeter activity and security incidents.',
   },
+  { id: 'workforce', label: 'HR & Workforce', description: 'Attendance, access and visitor records for the workplace.' },
+  { id: 'vehicles', label: 'Vehicles & Parking', description: 'Review gate traffic, rider safety and bay availability.' },
+  { id: 'safety', label: 'Workplace Safety', description: 'Identify potential hazards for safety teams to review.' },
+  { id: 'analytics', label: 'Video Analytics', description: 'Measure occupancy, movement and object counts.' },
+  { id: 'automation', label: 'AI & Automation', description: 'Connect conversations, translation and business workflows.' },
+  { id: 'cyber', label: 'Cybersecurity', description: 'Investigate security events across your IT systems.' },
   {
     id: 'business-software',
     label: 'Business Management Software',
@@ -1316,7 +1333,7 @@ export const productGroups: { id: ProductGroupId; label: string; description: st
 const groupRank = new Map(productGroups.map((g, i) => [g.id, i]));
 
 /** All products, sorted by group (stable within a group) and numbered 01, 02, … in that order. */
-export const productsData: ProductData[] = allProducts
+export const productsData: ProductData[] = [...allProducts, ...additionalProducts]
   .map((p, i) => ({ p, i }))
   .sort((a, b) => (groupRank.get(a.p.group)! - groupRank.get(b.p.group)!) || a.i - b.i)
   .map(({ p }, i) => ({ ...p, number: String(i + 1).padStart(2, '0') }));

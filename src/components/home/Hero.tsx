@@ -461,14 +461,67 @@ function useGlobeEnabled() {
   return enabled;
 }
 
-/** Lightweight stand-in for the 3D globe: dotted CSS sphere with the SHM badge at its core. */
+/** Orbits for the lightweight globe: [width %, height %, tilt deg, seconds per lap, planet px, colour]. */
+const STATIC_ORBITS: [number, number, number, number, number, string][] = [
+  [128, 34, -16, 11, 12, '#00A8E8'],
+  [142, 30, 22, 16, 15, '#0B2545'],
+  [116, 40, 58, 9, 9, '#3FA9DD'],
+];
+
+/** Lightweight stand-in for the 3D globe: dotted CSS sphere with the SHM badge at its core and planets orbiting it. */
 function StaticGlobe() {
   return (
-    <div aria-hidden="true" className="relative h-[60%] max-h-[420px] aspect-square">
+    <div aria-hidden="true" className="relative h-[60%] max-h-[420px] aspect-square [container-type:size]">
+      <style>{`
+        @keyframes shm-orbit-x { from { transform: translateX(var(--a)); } to { transform: translateX(calc(var(--a) * -1)); } }
+        @keyframes shm-orbit-y { from { transform: translateY(calc(var(--b) * -1)); } to { transform: translateY(var(--b)); } }
+        @keyframes shm-orbit-z { 0%, 49.9% { z-index: 30; } 50%, 100% { z-index: 5; } }
+        .shm-orbit-x { animation: shm-orbit-x calc(var(--t) / 2) ease-in-out infinite alternate; }
+        .shm-orbit-y { animation: shm-orbit-y calc(var(--t) / 2) ease-in-out calc(var(--t) / -4) infinite alternate; }
+        .shm-orbit-z { animation: shm-orbit-z var(--t) linear infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .shm-orbit-x, .shm-orbit-y, .shm-orbit-z { animation: none; }
+        }
+      `}</style>
       <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(0,168,232,0.16),rgba(11,37,69,0.06)_55%,transparent_72%)]" />
       <div className="absolute inset-0 rounded-full opacity-70 [background-image:radial-gradient(rgba(0,168,232,0.45)_1.2px,transparent_1.4px)] [background-size:14px_14px] [mask-image:radial-gradient(circle,black_58%,transparent_70%)]" />
       <div className="absolute inset-[6%] rounded-full border border-accent-cyan/20" />
-      <div className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-[0_12px_40px_-12px_rgba(11,37,69,0.45)] ring-4 ring-white">
+
+      {/* Dotted orbit paths (always behind the badge) */}
+      {STATIC_ORBITS.map(([w, h, tilt], i) => (
+        <div
+          key={`path-${i}`}
+          className="absolute left-1/2 top-1/2 z-[1] rounded-[50%] border-[1.5px] border-dotted border-[#5B7A9C]/55"
+          style={{ width: `${w}%`, height: `${h}%`, transform: `translate(-50%, -50%) rotate(${tilt}deg)` }}
+        />
+      ))}
+
+      {/* Planets: travel the same ellipses, in front of the badge on the near half and behind it on the far half */}
+      {STATIC_ORBITS.map(([w, h, tilt, secs, size, color], i) => (
+        <div
+          key={`planet-${i}`}
+          className="shm-orbit-z absolute left-1/2 top-1/2 h-0 w-0"
+          style={{ ['--t' as string]: `${secs}s`, transform: `rotate(${tilt}deg)` }}
+        >
+          <div className="shm-orbit-x" style={{ ['--a' as string]: `calc(${w / 2}cqw)`, ['--t' as string]: `${secs}s` }}>
+            <div className="shm-orbit-y" style={{ ['--b' as string]: `calc(${h / 2}cqw)`, ['--t' as string]: `${secs}s` }}>
+              <span
+                className="block rounded-full"
+                style={{
+                  width: size,
+                  height: size,
+                  marginLeft: -size / 2,
+                  marginTop: -size / 2,
+                  background: `radial-gradient(circle at 35% 30%, #ffffff 0%, ${color} 45%, ${color} 100%)`,
+                  boxShadow: `0 0 ${size}px ${color}66`,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      ))}
+
+      <div className="absolute left-1/2 top-1/2 z-10 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full bg-white shadow-[0_12px_40px_-12px_rgba(11,37,69,0.45)] ring-4 ring-white">
         <img
           src="/logo-384.webp?v=2"
           alt=""

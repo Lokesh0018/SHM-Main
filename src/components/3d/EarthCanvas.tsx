@@ -43,7 +43,7 @@ export function EarthCanvas() {
       }>
         <Canvas
           frameloop={isInView ? "always" : "never"}
-          camera={{ position: [0, 0, 275], fov: 45 }}
+          camera={{ position: [0, 0, 300], fov: 45 }}
           dpr={[1, 1.25]} // Performance: limit to 1.25x for rock-solid 60 FPS
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           performance={{ min: 0.5 }}

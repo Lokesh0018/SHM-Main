@@ -1,21 +1,35 @@
 import { useRef, useEffect, useState, useMemo } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 const NAVY = '#0B2545';
 const CYAN = '#00A8E8';
 const MESH_RADIUS = 84;
-const MESH_DETAIL = 6; // geodesic subdivision: 10*(n+1)^2+2 = 492 evenly spaced dots
-const ACCENT_EVERY = 24; // every Nth vertex becomes a cyan accent dot
+const LAT_STEP_DEG = 9; // globe dots sit on latitude rows this far apart
+const DOT_SPACING = 6.4; // arc distance between neighbouring dots on a row (world units)
+const ACCENT_EVERY = 23; // every Nth dot becomes a cyan accent dot
 // Where the round badge sits in the original 1278×1230 logo (measured): centre + radius in px.
 // Scaled at runtime to the texture's real size (we load the 512px /logo-512.webp).
 // The texture is cropped to a square around it so the badge maps onto the circle undistorted,
 // without the image's dark corners. Radius is kept just inside the badge edge.
 const LOGO_BADGE = { cx: 636, cy: 602, r: 553 };
 const LOGO_SOURCE_WIDTH = 1278; // width the LOGO_BADGE values were measured at
-const DUST_COUNT = 260; // faint outer shell of scattered dots
-const DUST_RADIUS = 104;
+
+// ---- Orbits: dotted rings around the logo with planets travelling along them ----
+interface OrbitSpec {
+  radius: number;
+  tiltX: number; // radians; ~PI/2 = seen edge-on
+  tiltZ: number;
+  speed: number; // radians per second (sign = direction)
+  dots: number;
+  planets: { size: number; color: string; offset: number; ring?: boolean }[];
+}
+const ORBITS: OrbitSpec[] = [
+  { radius: 100, tiltX: 1.22, tiltZ: 0.32, speed: 0.42, dots: 150, planets: [{ size: 5.2, color: CYAN, offset: 0 }, { size: 3, color: '#7FD6F7', offset: Math.PI }] },
+  { radius: 112, tiltX: 1.36, tiltZ: -0.42, speed: -0.3, dots: 170, planets: [{ size: 6.6, color: NAVY, offset: 1.4, ring: true }] },
+  { radius: 92, tiltX: 1.05, tiltZ: -1.15, speed: 0.55, dots: 136, planets: [{ size: 3.8, color: '#3FA9DD', offset: 2.6 }] },
+];
+const TRAIL_LENGTH = 1.5; // radians of orbit lit up behind each planet
 
 /** Soft round sprite so dots render as circles instead of GPU squares. */
 function createDotTexture(): THREE.Texture {
@@ -148,8 +162,7 @@ export function ParticleGlobe() {
   const ringRef = useRef<THREE.Mesh>(null);
   const ringRef2 = useRef<THREE.Mesh>(null);
   const accentMatRef = useRef<THREE.PointsMaterial>(null);
-  const dustRef = useRef<THREE.Points>(null);
-  const dustMatRef = useRef<THREE.PointsMaterial>(null);
+  const orbitGroupRef = useRef<THREE.Group>(null);
   const logoRef = useRef<THREE.Group>(null);
   // Ripple timeline: start time + origin; auto-advances, or restarts where the pointer touches the sphere
   const ripple = useRef({ start: INTRO_SECONDS, autoIndex: 0, lastPointer: new THREE.Vector2(9, 9), lastTrigger: -Infinity });
@@ -185,39 +198,93 @@ export function ParticleGlobe() {
   const dotMaterial = useMemo(() => createRippleDotMaterial(dotTexture, rippleUniforms), [dotTexture, rippleUniforms]);
 
 
-  // Geodesic sphere vertices: one evenly spaced dot per vertex, no connecting lines
-  const { vertexGeometry, accentGeometry, dustGeometry } = useMemo(() => {
-    const ico = new THREE.IcosahedronGeometry(MESH_RADIUS, MESH_DETAIL);
-    ico.deleteAttribute('normal');
-    ico.deleteAttribute('uv');
-    const merged = mergeVertices(ico, 1e-3);
-    ico.dispose();
+  // Dotted globe: dots on evenly spaced latitude rows, each row filled at a constant spacing,
+  // so the sphere reads like a classic dotted globe (plus a dot at each pole)
+  const { vertexGeometry, accentGeometry } = useMemo(() => {
+    const pts: number[] = [0, MESH_RADIUS, 0, 0, -MESH_RADIUS, 0];
+    for (let lat = -90 + LAT_STEP_DEG; lat < 90; lat += LAT_STEP_DEG) {
+      const phi = THREE.MathUtils.degToRad(lat);
+      const ringR = Math.cos(phi) * MESH_RADIUS;
+      const y = Math.sin(phi) * MESH_RADIUS;
+      const count = Math.max(6, Math.round((2 * Math.PI * ringR) / DOT_SPACING));
+      const phase = (lat / LAT_STEP_DEG) % 2 ? Math.PI / count : 0; // stagger alternate rows
+      for (let i = 0; i < count; i++) {
+        const th = phase + (i / count) * Math.PI * 2;
+        pts.push(Math.cos(th) * ringR, y, Math.sin(th) * ringR);
+      }
+    }
+    const merged = new THREE.BufferGeometry();
+    merged.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
 
-    const pos = merged.getAttribute('position') as THREE.BufferAttribute;
     const accents: number[] = [];
-    for (let i = 0; i < pos.count; i += ACCENT_EVERY) {
-      accents.push(pos.getX(i), pos.getY(i), pos.getZ(i));
+    for (let i = 0; i < pts.length / 3; i += ACCENT_EVERY) {
+      accents.push(pts[i * 3], pts[i * 3 + 1], pts[i * 3 + 2]);
     }
     const accent = new THREE.BufferGeometry();
     accent.setAttribute('position', new THREE.Float32BufferAttribute(accents, 3));
 
-    // Dust: evenly spread (Fibonacci) but jittered in radius so it reads as a loose haze
-    const dust = new Float32Array(DUST_COUNT * 3);
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < DUST_COUNT; i++) {
-      const y = 1 - (i / (DUST_COUNT - 1)) * 2;
-      const rr = Math.sqrt(1 - y * y);
-      const th = golden * i * 1.7;
-      const rad = DUST_RADIUS + Math.sin(i * 12.9898) * 7;
-      dust[i * 3] = Math.cos(th) * rr * rad;
-      dust[i * 3 + 1] = y * rad;
-      dust[i * 3 + 2] = Math.sin(th) * rr * rad;
-    }
-    const dustGeo = new THREE.BufferGeometry();
-    dustGeo.setAttribute('position', new THREE.BufferAttribute(dust, 3));
-
-    return { vertexGeometry: merged, accentGeometry: accent, dustGeometry: dustGeo };
+    return { vertexGeometry: merged, accentGeometry: accent };
   }, []);
+
+  // Orbit rings: dots on a circle, with a colour attribute the frame loop lights up behind each planet
+  const orbitData = useMemo(
+    () =>
+      ORBITS.map((o) => {
+        const pos = new Float32Array(o.dots * 3);
+        const col = new Float32Array(o.dots * 3);
+        for (let i = 0; i < o.dots; i++) {
+          const th = (i / o.dots) * Math.PI * 2;
+          pos[i * 3] = Math.cos(th) * o.radius;
+          pos[i * 3 + 1] = 0;
+          pos[i * 3 + 2] = Math.sin(th) * o.radius;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        return { spec: o, geo };
+      }),
+    []
+  );
+  const orbitColors = useMemo(() => ({ base: new THREE.Color('#5B7A9C'), lit: new THREE.Color(CYAN), tmp: new THREE.Color() }), []);
+  const planetRefs = useRef<(THREE.Group | null)[]>([]);
+  const planetWorld = useMemo(() => new THREE.Vector3(), []);
+
+  /** Place planets on their orbits and light the orbit dots trailing behind them. */
+  const updateOrbits = (time: number) => {
+    let p = 0;
+    orbitData.forEach(({ spec, geo }) => {
+      const colAttr = geo.getAttribute('color') as THREE.BufferAttribute;
+      const angles = spec.planets.map((pl) => pl.offset + time * spec.speed);
+      for (let i = 0; i < spec.dots; i++) {
+        const th = (i / spec.dots) * Math.PI * 2;
+        let glow = 0;
+        for (const a of angles) {
+          // distance behind the planet along its direction of travel
+          let d = (a - th) * Math.sign(spec.speed);
+          d = ((d % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          if (d < TRAIL_LENGTH) glow = Math.max(glow, 1 - d / TRAIL_LENGTH);
+        }
+        orbitColors.tmp.copy(orbitColors.base).lerp(orbitColors.lit, glow * glow);
+        colAttr.setXYZ(i, orbitColors.tmp.r, orbitColors.tmp.g, orbitColors.tmp.b);
+      }
+      colAttr.needsUpdate = true;
+
+      spec.planets.forEach((_, k) => {
+        const g = planetRefs.current[p++];
+        if (!g) return;
+        g.position.set(Math.cos(angles[k]) * spec.radius, 0, Math.sin(angles[k]) * spec.radius);
+        // Near side passes over the logo; far side tucks behind it
+        g.getWorldPosition(planetWorld);
+        const front = planetWorld.z > 0;
+        g.traverse((o) => {
+          if (o instanceof THREE.Mesh || o instanceof THREE.Sprite) {
+            o.renderOrder = front ? 12 : 1;
+            (o.material as THREE.Material).depthTest = !front;
+          }
+        });
+      });
+    });
+  };
 
   // Asynchronously load the logo texture to avoid Suspense rendering halts
   useEffect(() => {
@@ -254,7 +321,7 @@ export function ParticleGlobe() {
       dotMaterial.dispose();
       vertexGeometry.dispose();
       accentGeometry.dispose();
-      dustGeometry.dispose();
+      orbitData.forEach(({ geo }) => geo.dispose());
       root?.traverse((object) => {
         if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
           object.geometry?.dispose();
@@ -263,11 +330,19 @@ export function ParticleGlobe() {
         }
       });
     };
-  }, [dotTexture, dotMaterial, vertexGeometry, accentGeometry, dustGeometry]);
+  }, [dotTexture, dotMaterial, vertexGeometry, accentGeometry, orbitData]);
 
+  const placedStatic = useRef(false);
   useFrame((state) => {
-    if (reduceMotion) return;
+    if (reduceMotion) {
+      if (!placedStatic.current) {
+        updateOrbits(0);
+        placedStatic.current = true;
+      }
+      return;
+    }
     const time = state.clock.getElapsedTime();
+    updateOrbits(time);
 
     rippleUniforms.uTime.value = time;
 
@@ -323,13 +398,11 @@ export function ParticleGlobe() {
       meshRef.current.rotation.x += (targetX - meshRef.current.rotation.x) * 0.05;
     }
 
-    // Dust drifts the other way, and fades in after the sphere assembles
-    if (dustRef.current) {
-      dustRef.current.rotation.y = -time * 0.035;
-      dustRef.current.rotation.x = 0.25 + Math.sin(time * 0.1) * 0.04;
-    }
-    if (dustMatRef.current) {
-      dustMatRef.current.opacity = 0.4 * Math.min(Math.max((time - 0.8) / 1.2, 0), 1);
+    // Orbits fade in once the globe has assembled
+    if (orbitGroupRef.current) {
+      const k = Math.min(Math.max((time - 0.9) / 1.0, 0), 1);
+      orbitGroupRef.current.scale.setScalar(0.9 + 0.1 * easeOutCubic(k));
+      orbitGroupRef.current.visible = k > 0;
     }
 
     // Accent dots breathe
@@ -378,20 +451,49 @@ export function ParticleGlobe() {
       </group>
 
 
-      {/* ---------- OUTER DUST SHELL ---------- */}
-      <points ref={dustRef} geometry={dustGeometry} rotation={[0.25, 0, 0]}>
-        <pointsMaterial
-          ref={dustMatRef}
-          color="#1E3A5F"
-          map={dotTexture}
-          size={1.7}
-          sizeAttenuation
-          transparent
-          alphaTest={0.02}
-          opacity={reduceMotion ? 0.4 : 0}
-          depthWrite={false}
-        />
-      </points>
+      {/* ---------- ORBITS + PLANETS ---------- */}
+      <group ref={orbitGroupRef} visible={reduceMotion}>
+        {(() => {
+          let p = 0;
+          return orbitData.map(({ spec, geo }, oi) => (
+            <group key={oi} rotation={[spec.tiltX, 0, spec.tiltZ]}>
+              <points geometry={geo}>
+                <pointsMaterial
+                  vertexColors
+                  map={dotTexture}
+                  size={2.6}
+                  sizeAttenuation
+                  transparent
+                  alphaTest={0.05}
+                  opacity={0.9}
+                  depthWrite={false}
+                />
+              </points>
+              {spec.planets.map((pl, k) => {
+                const idx = p++;
+                return (
+                  <group key={k} ref={(g) => { planetRefs.current[idx] = g; }}>
+                    {/* soft halo */}
+                    <sprite scale={[pl.size * 4.6, pl.size * 4.6, 1]}>
+                      <spriteMaterial map={dotTexture} color={pl.color} transparent opacity={0.35} depthWrite={false} fog={false} toneMapped={false} />
+                    </sprite>
+                    <mesh>
+                      <sphereGeometry args={[pl.size, 24, 24]} />
+                      <meshStandardMaterial color={pl.color} emissive={pl.color} emissiveIntensity={0.35} roughness={0.45} metalness={0.1} fog={false} />
+                    </mesh>
+                    {pl.ring && (
+                      <mesh rotation={[Math.PI / 2 - 0.35, 0, 0]}>
+                        <ringGeometry args={[pl.size * 1.45, pl.size * 1.85, 48]} />
+                        <meshBasicMaterial color={CYAN} transparent opacity={0.75} side={THREE.DoubleSide} depthWrite={false} fog={false} toneMapped={false} />
+                      </mesh>
+                    )}
+                  </group>
+                );
+              })}
+            </group>
+          ));
+        })()}
+      </group>
 
       {/* ---------- LOGO CORE (always drawn on top of the mesh) ---------- */}
       <group ref={logoRef} renderOrder={10} scale={reduceMotion ? 1 : 0.88}>

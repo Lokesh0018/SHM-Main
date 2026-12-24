@@ -23,12 +23,12 @@ export const ROUTE_META: Record<string, PageMeta> = {
   '/services': {
     title: 'Services | SHM Technologies',
     description:
-      'Software & web engineering, AI and automation, security and surveillance, cloud and networks, and turnkey delivery — 24 specialist services across 6 practice areas.',
+      'Software & web engineering, AI and automation, security and surveillance, cloud and networks, and turnkey delivery — including SOC monitoring, RFID systems, AI agents and translation.',
   },
   '/products': {
     title: 'Business Software Products – HRMS, Billing, School & Hospital | SHM',
     description:
-      'Digital products for real operations: AI CCTV video analytics and attendance, HRMS, school, hospital and restaurant management, billing and maintenance software, mobile apps, doc scanner, business, portfolio and 3D websites from SHM Technologies.',
+      'Explore SHM products for AI surveillance, ANPR, safety, HR, RFID, automation, cybersecurity, e-commerce, mobile apps and business management.',
   },
   '/clients': {
     title: 'Our Clients | SHM Technologies',

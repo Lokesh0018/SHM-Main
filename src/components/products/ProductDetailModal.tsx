@@ -204,6 +204,7 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
             </div>
 
             {/* Workflow Steps */}
+            {product.note && <p className="mt-4 rounded-xl bg-sky-50 p-4 text-sm text-slate-700">{product.note}</p>}
             {product.howItWorks?.length ? (
               <div className="mt-9">
                 <div className="mb-4 flex items-center gap-2">

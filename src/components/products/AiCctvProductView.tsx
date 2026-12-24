@@ -112,7 +112,7 @@ export function AiCctvProductView({ product }: AiCctvProductViewProps) {
       id: 'rules',
       title: 'Your Own Timing Rules',
       subtitle: 'Custom workplace schedules',
-      description: 'You set what counts as on time, late and absent, along with the required hours of a full day.',
+      description: 'Set shift hours and grace periods, then review late arrivals and early departures against entry and exit times.',
       icon: Sliders,
       highlight: 'Grace Periods'
     },

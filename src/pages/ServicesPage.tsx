@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Sparkles, ArrowRight, ArrowDown, Code2, BrainCircuit, ShieldAlert, CloudFog, Wifi, Palette
 } from 'lucide-react';
-import { Services } from '../components/home/Services';
+import { Services, serviceCount } from '../components/home/Services';
 import { TechStack } from '../components/home/TechStack';
 import { Industries } from '../components/home/Industries';
 
@@ -134,7 +134,7 @@ export function ServicesPage() {
               <div className="h-10 w-px bg-white/10" aria-hidden="true" />
               <div>
                 <dt className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Specialist services</dt>
-                <dd className="mt-1 font-montserrat text-3xl font-extrabold text-white">24</dd>
+                <dd className="mt-1 font-montserrat text-3xl font-extrabold text-white">{serviceCount}</dd>
               </div>
             </m.dl>
           </div>

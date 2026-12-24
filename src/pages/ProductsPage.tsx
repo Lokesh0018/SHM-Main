@@ -1,3 +1,4 @@
+import { matchesCatalog } from '../data/catalogSearch';
 import { useState, useMemo } from 'react';
 import { ProductHero } from '../components/products/ProductHero';
 import { ProductCard } from '../components/products/ProductCard';
@@ -9,16 +10,21 @@ export function ProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState<ProductData | null>(null);
   const [selectedGroup, setSelectedGroup] = useState<ProductGroupId | 'ALL'>('ALL');
 
+  const [query, setQuery] = useState('');
   /** Groups with their products, in catalogue order (empty groups dropped). */
   const groups = useMemo(
     () =>
       productGroups
-        .map((g) => ({ ...g, products: productsData.filter((p) => p.group === g.id) }))
+        .map((g) => ({ ...g, products: productsData.filter((p) => p.group === g.id && matchesCatalog(query, [
+          g.label, p.name, p.slug, p.tagline, p.fullDescription, ...p.targetAudience,
+          ...p.techHighlights, ...p.keyCapabilities.map(c => c.title),
+        ])) }))
         .filter((g) => g.products.length > 0),
-    []
+    [query]
   );
 
-  const visibleGroups = selectedGroup === 'ALL' ? groups : groups.filter((g) => g.id === selectedGroup);
+  const visibleGroups = groups.filter(g => selectedGroup === 'ALL' || g.id === selectedGroup);
+  const count = visibleGroups.reduce((total, g) => total + g.products.length, 0);
 
   return (
     <main className="w-full overflow-hidden bg-white text-left text-[#0B2340]">
@@ -44,10 +50,17 @@ export function ProductsPage() {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-          {/* Group filter */}
-          <div className="mb-8 flex justify-center sm:justify-end">
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-end" role="group" aria-label="Filter products by category">
-              {[{ id: 'ALL' as const, label: 'All Products', count: productsData.length }, ...groups.map((g) => ({ id: g.id, label: g.label, count: g.products.length }))].map((opt) => {
+          <div className="mb-4 flex flex-wrap items-center gap-3">
+            <input type="search" aria-label="Search products" placeholder="Search products, features or industries"
+              className="min-w-0 flex-1 basis-72 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-sky-600"
+              value={query} onChange={e => setQuery(e.target.value)} />
+            <span role="status" className="text-sm">{count ? count + (count === 1 ? ' product' : ' products') : 'No matching products'}</span>
+            {(query || selectedGroup !== 'ALL') && <button type="button" className="p-2 text-sm font-semibold text-sky-800 underline"
+              onClick={() => { setQuery(''); setSelectedGroup('ALL'); }}>Clear filters</button>}
+          </div>
+          <div className="mb-8 flex justify-center sm:justify-start">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start" role="group" aria-label="Filter products by category">
+              {[{ id: 'ALL' as const, label: 'All Products', count: groups.reduce((n, g) => n + g.products.length, 0) }, ...productGroups.map((g) => ({ id: g.id, label: g.label, count: groups.find(item => item.id === g.id)?.products.length ?? 0 }))].map((opt) => {
                 const active = selectedGroup === opt.id;
                 return (
                   <button

@@ -1,3 +1,5 @@
+import { solutions } from '../../data/solutions';
+import { matchesCatalog } from '../../data/catalogSearch';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -28,7 +30,7 @@ import networkingImg from '../../assets/collaboration/networking.webp';
 
 /**
  * Centralized Service Visual Mapping
- * Dedicated animated GIF visuals for all 24 SHM Technologies engineering & digital services.
+ * Dedicated animated GIF visuals for SHM Technologies engineering & digital services.
  */
 // WebM Video Assets — 5-second trimmed clips
 import enterpriseSoftwareVid from '../../assets/services/enterprise_software.webm';
@@ -111,7 +113,7 @@ interface ServiceCategory {
 }
 
 /**
- * 6 Logical Service Domain Categories (4 Services Each = 24 Total Services)
+ * 6 Logical Service Domain Categories
  */
 const SERVICE_CATEGORIES: ServiceCategory[] = [
   {
@@ -120,7 +122,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Software & Web Engineering",
     shortDesc: "Custom web applications, enterprise platforms, mobile apps, and digital storefronts.",
     icon: <Code2 size={18} className="text-brand" />,
-    serviceIds: ["enterprise_software", "custom_web", "mobile_apps", "ecommerce_solutions"]
+    serviceIds: ["enterprise_software", "custom_web", "mobile_apps", "ecommerce_solutions", "canteen-management"]
   },
   {
     id: "ai-automation",
@@ -128,7 +130,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "AI, Automation & Advisory",
     shortDesc: "Neural intelligence, automated workflow pipelines, modernization, and IT consulting.",
     icon: <BrainCircuit size={18} className="text-brand" />,
-    serviceIds: ["ai_solutions", "business_automation", "digital_transformation", "it_consulting"]
+    serviceIds: ["ai_solutions", "business_automation", "digital_transformation", "it_consulting", "ai-agents", "voice-bots", "translator"]
   },
   {
     id: "security-surveillance",
@@ -136,7 +138,7 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     name: "Security, Access & Surveillance",
     shortDesc: "Full-spectrum cyber defense, AI optical surveillance, and perimeter access controls.",
     icon: <ShieldAlert size={18} className="text-brand" />,
-    serviceIds: ["cyber_security", "cctv_surveillance", "intrusion_detection", "access_control"]
+    serviceIds: ["cyber_security", "cctv_surveillance", "intrusion_detection", "access_control", "soc-monitoring"]
   },
   {
     id: "cloud-networks",
@@ -164,8 +166,28 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
   }
 ];
 
-// All 24 Services Master Catalogue (Normalized Map)
+const customServices: Record<string, ServiceItemData> = {};
+for (const [i, id] of ['ai-agents', 'voice-bots', 'translator', 'soc-monitoring', 'canteen-management'].entries()) {
+  const solution = solutions.find(item => item.id === id)!;
+  const security = id === 'soc-monitoring';
+  const software = id === 'canteen-management';
+  customServices[id] = {
+    id, originalNumber: String(25 + i),
+    title: solution.name, desc: solution.summary,
+    icon: security ? <ShieldAlert size={20} /> : software ? <Code2 size={20} /> : <BrainCircuit size={20} />,
+    eyebrow: 'CUSTOM IMPLEMENTATION', themeColor: '#00a8e8',
+    tags: solution.audience,
+    gif: security ? serviceVisuals.cyber_security : software ? serviceVisuals.enterprise_software : serviceVisuals.ai_solutions,
+    modalDetails: {
+      description: solution.summary + ' Contact us to assess compatibility, scope and availability.',
+      whatWeBuild: solution.steps,
+      keyCapabilities: solution.audience.concat(solution.name)
+    }
+  };
+}
+
 const SERVICES_MAP: Record<string, ServiceItemData> = {
+  ...customServices,
   // 01. Enterprise Software Development
   enterprise_software: {
     id: "enterprise_software",
@@ -260,7 +282,7 @@ const SERVICES_MAP: Record<string, ServiceItemData> = {
     icon: <BrainCircuit size={20} strokeWidth={1.75} />,
     eyebrow: "ARTIFICIAL INTELLIGENCE",
     title: "AI Solutions",
-    desc: "Custom large language models (LLMs), automated chatbot integrations, intelligence analytics, and neural data processing engines to replace manual processes.",
+    desc: "Custom large language models (LLMs), document processing, intelligence analytics, and neural data processing engines to replace manual processes.",
     tags: ["LLM INTEGRATION", "RAG PIPELINES", "VECTOR SEARCH", "AI AUTOMATION"],
     themeColor: '#00a8e8',
     gif: serviceVisuals.ai_solutions,
@@ -527,7 +549,7 @@ const SERVICES_MAP: Record<string, ServiceItemData> = {
     image: cctvImg,
     gif: serviceVisuals.cctv_surveillance,
     modalDetails: {
-      description: "Enterprise-grade IP video surveillance architectures integrating high-resolution digital cameras, centralized NVR storage arrays, and real-time AI object detection.",
+      description: "Plan coverage for entrances, reception, parking, loading bays, boundaries, work areas, warehouses, corridors, lifts, staircases and emergency exits. Ask about ANPR, occupancy, PPE, fire and smoke alerts, and incident review. Exclude private spaces, notify staff and define access and retention rules.",
       whatWeBuild: [
         "AI Computer Vision & Motion Detection",
         "Centralized NVR & SAN Storage Arrays",
@@ -640,7 +662,7 @@ const SERVICES_MAP: Record<string, ServiceItemData> = {
     originalNumber: "17",
     icon: <KeyRound size={20} strokeWidth={1.75} />,
     eyebrow: "IDENTITY & ACCESS",
-    title: "Access Control & Biometrics",
+    title: "RFID Systems, Access Control & Biometrics",
     desc: "Biometric readers, smart badge authentication, RFID turnstiles, and role-based physical access management.",
     tags: ["BIOMETRIC READERS", "RFID ENTRY", "SMART BARRIERS"],
     themeColor: '#8b5cf6',
@@ -978,7 +1000,15 @@ function CompactServiceRow({
   );
 }
 
+export const serviceCount = Object.keys(SERVICES_MAP).length;
+
 export function Services() {
+  const [search, setSearch] = useState('');
+  const [domain, setDomain] = useState('');
+  const results = SERVICE_CATEGORIES.filter(cat => !domain || cat.id === domain)
+    .flatMap(cat => cat.serviceIds.map(id => SERVICES_MAP[id]))
+    .filter(item => matchesCatalog(search, [item.title, item.desc, ...item.tags, item.modalDetails.description,
+      ...item.modalDetails.whatWeBuild, ...item.modalDetails.keyCapabilities]));
   const navigate = useNavigate();
   const [activeCategoryId, setActiveCategoryId] = useState<string>(SERVICE_CATEGORIES[0].id);
   const [mobileExpandedCatId, setMobileExpandedCatId] = useState<string | null>(SERVICE_CATEGORIES[0].id);
@@ -1084,7 +1114,7 @@ export function Services() {
                   </span>
                 </div>
                 <div className="h-5 w-px bg-gradient-to-b from-transparent via-slate-300/60 to-transparent dark:via-slate-700/60" />
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest">24 Enterprise Solutions</span>
+                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 uppercase tracking-widest">{serviceCount} Enterprise Solutions</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-extrabold tracking-tight text-navy dark:text-white mb-5 leading-[1.06] font-montserrat">
@@ -1103,7 +1133,7 @@ export function Services() {
             <div className="hidden lg:flex items-center gap-4 shrink-0 pb-2">
               {[
                 { value: '6', label: 'Core Domains', icon: <Layers size={14} /> },
-                { value: '24', label: 'Services', icon: <Sparkles size={14} /> },
+                { value: String(serviceCount), label: 'Services', icon: <Sparkles size={14} /> },
                 { value: '100%', label: 'In-House', icon: <Building2 size={14} /> },
               ].map((stat) => (
                 <div key={stat.label} className="group flex flex-col items-center px-6 py-3.5 rounded-2xl bg-gradient-to-b from-white to-slate-50/80 dark:from-[#0A1424] dark:to-[#0A1424]/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/50 shadow-[0_4px_16px_-4px_rgba(0,20,60,0.08)] dark:shadow-[0_4px_16px_-4px_rgba(0,168,232,0.06)] hover:shadow-[0_8px_24px_-6px_rgba(0,168,232,0.15)] transition-shadow duration-300">
@@ -1121,6 +1151,29 @@ export function Services() {
         {/* ========================================================================= */}
         {/* 1. DESKTOP & TABLET SERVICE EXPLORER (Two-Column Interactive Experience)  */}
         {/* ========================================================================= */}
+        <div className="mb-6 flex flex-wrap items-center gap-3 text-slate-900 dark:text-white">
+          <input type="search" aria-label="Search services" placeholder="Search services or capabilities"
+            value={search} onChange={e => setSearch(e.target.value)}
+            className="min-w-0 flex-1 basis-64 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900" />
+          <select aria-label="Service category" value={domain} onChange={e => setDomain(e.target.value)}
+            className="max-w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900">
+            <option value="">All service categories</option>
+            {SERVICE_CATEGORIES.map(cat => <option key={cat.id} value={cat.id}>{cat.name}</option>)}
+          </select>
+          {(search || domain) && <button type="button" className="p-2 text-sm underline" onClick={() => { setDomain(''); setSearch(''); }}>Clear filters</button>}
+        </div>
+        {search || domain ? (
+          <div>
+            <p role="status" className="mb-4 text-sm dark:text-white">{results.length ? results.length + (results.length === 1 ? ' service' : ' services') : 'No matching services'}</p>
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {results.map(item => <button type="button" key={item.id} onClick={() => setSelectedServiceId(item.id)}
+                className="rounded-2xl border border-slate-200 bg-white p-5 text-left text-slate-900 hover:border-sky-500">
+                <strong className="flex items-center gap-2">{item.icon}{item.title}</strong>
+                <span className="mt-2 block text-sm text-slate-600">{item.desc}</span>
+              </button>)}
+            </div>
+          </div>
+        ) : <>
         <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-start">
 
           {/* LEFT COLUMN: Compact Category Navigation (6 Domain Cards) */}
@@ -1374,7 +1427,7 @@ export function Services() {
             );
           })}
         </div>
-
+        </>}
       </div>
 
       {/* ========================================================================= */}

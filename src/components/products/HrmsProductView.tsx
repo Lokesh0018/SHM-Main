@@ -98,7 +98,7 @@ const modulesData: ModuleDetail[] = [
     keyFeatures: [
       'Touch-free punch-in and punch-out using standard camera feeds',
       'Automated facial matching against encrypted template records',
-      'Zero physical touchpoints eliminating biometric terminal queues',
+      'Ask about reconciling RFID and CCTV attendance with HR records',
       'Real-time attendance status synchronization with HR master ledger'
     ],
     workflowSteps: [
