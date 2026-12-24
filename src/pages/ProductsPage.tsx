@@ -1,12 +1,46 @@
 import { matchesCatalog } from '../data/catalogSearch';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { Search } from 'lucide-react';
 import { ProductHero } from '../components/products/ProductHero';
 import { ProductCard } from '../components/products/ProductCard';
 import { ProductDetailModal } from '../components/products/ProductDetailModal';
-import { ProductCTA } from '../components/products/ProductCTA';
 import { productsData, productGroups, type ProductData, type ProductGroupId } from '../data/productsData';
 
+/** Grid columns at the current width; matches grid-cols-1 / sm:2 / lg:3 / xl:4 below. */
+const COLUMN_QUERIES: [string, number][] = [
+  ['(min-width: 1280px)', 4],
+  ['(min-width: 1024px)', 3],
+  ['(min-width: 640px)', 2],
+];
+
+function readColumns() {
+  if (typeof window === 'undefined') return 4;
+  return COLUMN_QUERIES.find(([q]) => window.matchMedia(q).matches)?.[1] ?? 1;
+}
+
+function useGridColumns() {
+  const [columns, setColumns] = useState(readColumns);
+  useEffect(() => {
+    const lists = COLUMN_QUERIES.map(([q]) => window.matchMedia(q));
+    const update = () => setColumns(readColumns());
+    lists.forEach((l) => l.addEventListener('change', update));
+    return () => lists.forEach((l) => l.removeEventListener('change', update));
+  }, []);
+  return columns;
+}
+
+/**
+ * Checkerboard: light and dark cards alternate along each row and down each column,
+ * starting light at the top left of every group. One column simply alternates.
+ */
+function isDarkPlacement(index: number, columns: number) {
+  const row = Math.floor(index / columns);
+  const col = index % columns;
+  return (row + col) % 2 === 1;
+}
+
 export function ProductsPage() {
+  const columns = useGridColumns();
   const [selectedProduct, setSelectedProduct] = useState<ProductData | null>(null);
   const [selectedGroup, setSelectedGroup] = useState<ProductGroupId | 'ALL'>('ALL');
 
@@ -52,10 +86,13 @@ export function ProductsPage() {
 
         <div className="relative z-10 mx-auto w-full max-w-[1400px]">
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <input type="search" aria-label="Search products" placeholder="Search products, features or industries"
-              className="min-w-0 flex-1 basis-72 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-sky-600"
-              value={query} onChange={e => setQuery(e.target.value)} />
-            <span role="status" className="text-sm">{count ? count + (count === 1 ? ' product' : ' products') : 'No matching products'}</span>
+            <label className="relative min-w-0 flex-1 basis-72">
+              <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#64748B]" aria-hidden="true" />
+              <input type="search" aria-label="Search products" placeholder="Search products, features or industries"
+                className="w-full rounded-xl border border-[#D9EAF5] bg-white py-3 pl-11 pr-4 text-[15px] text-[#0B2340] shadow-[0_4px_14px_rgba(11,35,64,0.04)] transition-colors duration-200 placeholder:text-[#64748B] hover:border-[#9DD7F4] focus:border-[#008FE5] focus:outline-none focus:ring-2 focus:ring-[#008FE5]/25"
+                value={query} onChange={e => setQuery(e.target.value)} />
+            </label>
+            <span role="status" className="text-sm font-medium text-[#475569]">{count ? count + (count === 1 ? ' product' : ' products') : 'No matching products'}</span>
             {(query || selectedGroup !== 'ALL') && <button type="button" className="p-2 text-sm font-semibold text-sky-800 underline"
               onClick={() => { setQuery(''); setSelectedGroup('ALL'); }}>Clear filters</button>}
           </div>
@@ -69,14 +106,14 @@ export function ProductsPage() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedGroup(opt.id)}
-                    className={`inline-flex min-h-[36px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.07em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#008FE5]/50 ${
+                    className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#008FE5]/50 ${
                       active
                         ? 'border-[#008FE5] bg-[#008FE5] text-white shadow-[0_5px_14px_rgba(0,143,229,0.18)]'
                         : 'border-[#D9EAF5] bg-white text-[#526B85] hover:border-[#9DD7F4] hover:bg-[#F4FBFF] hover:text-[#008FE5]'
                     }`}
                   >
                     {opt.label}
-                    <span className={`rounded-full px-1.5 py-px text-[9px] ${active ? 'bg-white/20 text-white' : 'bg-[#EAF7FE] text-[#007DDD]'}`}>{opt.count}</span>
+                    <span className={`rounded-full px-2 py-px text-[11px] font-bold tabular-nums ${active ? 'bg-white/20 text-white' : 'bg-[#EAF7FE] text-[#007DDD]'}`}>{opt.count}</span>
                   </button>
                 );
               })}
@@ -86,27 +123,29 @@ export function ProductsPage() {
           <div className="space-y-14 sm:space-y-16">
             {visibleGroups.map((group) => (
               <section key={group.id} aria-labelledby={`group-${group.id}`}>
-                <div className="mb-6 flex flex-col gap-2 border-b border-[#D9EAF5] pb-4 sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <span className="mb-1.5 block text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#008FE5]">
-                      {group.products.length} {group.products.length === 1 ? 'Product' : 'Products'}
-                    </span>
+                <div className="mb-6 border-b border-[#D9EAF5] pb-4">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span className="h-6 w-1 rounded-full bg-[#008FE5]" aria-hidden="true" />
                     <h2 id={`group-${group.id}`} className="font-montserrat text-[22px] font-extrabold tracking-[-0.02em] text-[#082B55] sm:text-[26px]">
                       {group.label}
                     </h2>
+                    <span className="rounded-full border border-[#BFE3F6] bg-[#EAF7FE] px-2.5 py-0.5 text-[11px] font-bold tabular-nums text-[#007DDD]">
+                      {group.products.length} {group.products.length === 1 ? 'product' : 'products'}
+                    </span>
                   </div>
-                  <p className="max-w-[520px] text-[13px] font-medium leading-relaxed text-[#4A6F97] sm:text-right">
+                  <p className="mt-1.5 max-w-[640px] pl-4 text-[14px] font-medium leading-relaxed text-[#4A6F97]">
                     {group.description}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-[18px]">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-[18px]">
                   {group.products.map((product, index) => (
                     <ProductCard
                       key={product.id}
                       product={product}
                       onOpenDetail={setSelectedProduct}
-                      index={index % 4}
+                      index={index % columns}
+                      dark={isDarkPlacement(index, columns)}
                     />
                   ))}
                 </div>
@@ -115,8 +154,6 @@ export function ProductsPage() {
           </div>
         </div>
       </section>
-
-      <ProductCTA />
 
       <ProductDetailModal
         product={selectedProduct}

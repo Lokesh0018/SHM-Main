@@ -10,10 +10,11 @@ interface ProductCardProps {
   product: ProductData;
   onOpenDetail: (product: ProductData) => void;
   index: number;
+  /** Dark or light background, chosen by the card's place in the grid */
+  dark: boolean;
 }
 
-export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) {
-  const isDark = product.cardTheme === 'dark';
+export function ProductCard({ product, onOpenDetail, index, dark: isDark }: ProductCardProps) {
 
   return (
     <m.article
@@ -21,14 +22,13 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.5, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
-      onClick={() => onOpenDetail(product)}
-      className={`group relative flex min-h-[470px] cursor-pointer flex-col overflow-hidden rounded-[20px] border text-left transition-all duration-300 sm:min-h-[472px] ${isDark
+      className={`group relative row-span-5 grid min-w-0 cursor-pointer grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-[20px] border text-left transition-all duration-300 focus-within:ring-2 focus-within:ring-[#008FE5]/40 ${isDark
           ? 'border-[#0A355C] bg-[#041A34] text-white shadow-[0_16px_40px_rgba(4,26,52,0.20)] hover:-translate-y-1.5 hover:border-[#087CB9] hover:shadow-[0_22px_48px_rgba(0,143,229,0.18)]'
           : 'border-[#D9EAF5] bg-white text-[#0B2340] shadow-[0_14px_38px_rgba(11,35,64,0.06)] hover:-translate-y-1.5 hover:border-[#8ACFF2] hover:shadow-[0_22px_48px_rgba(0,143,229,0.13)]'
         }`}
     >
       {/* top number + category */}
-      <div className="flex items-center justify-between px-5 pb-1.5 pt-2.5 sm:px-5 sm:pt-4">
+      <div className="flex items-center justify-between px-5 pb-3 pt-4">
         <span className={`font-montserrat text-[23px] font-extrabold tracking-[-0.04em] ${isDark ? 'text-[#C5E9FB]' : 'text-[#082B55]'}`}>
           {product.number}
         </span>
@@ -41,7 +41,7 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
       </div>
 
       {/* product image */}
-      <div className="px-5 py-1">
+      <div className="px-5">
         <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] border border-[#D7E9F5] bg-[#EAF5FB]">
           <img
             src={product.heroImage}
@@ -115,16 +115,25 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
         </div>
       </div>
 
-      {/* body */}
-      <div className="flex flex-1 flex-col px-5 pb-4 pt-2.5">
-        <div>
+      {/* title + tagline (row 3, aligned across the row) */}
+      <div className="px-5 pt-4">
           <h3 className={`mb-1.5 font-montserrat text-[17px] font-extrabold leading-[1.18] tracking-[-0.02em] sm:text-[18px] ${isDark ? 'text-white group-hover:text-[#78D5FA]' : 'text-[#082B55] group-hover:text-[#007DDD]'}`}>
-            {product.name}
+            {/* the whole card opens through this button's ::after */}
+            <button
+              type="button"
+              onClick={() => onOpenDetail(product)}
+              className="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus:outline-none"
+            >
+              {product.name}
+            </button>
           </h3>
-          <p className={`mb-3.5 text-[11.5px] font-semibold leading-[1.35] ${isDark ? 'text-[#5DCBFA]' : 'text-[#008FE5]'}`}>
+          <p className={`text-[11.5px] font-semibold leading-[1.35] ${isDark ? 'text-[#5DCBFA]' : 'text-[#008FE5]'}`}>
             {product.tagline}
           </p>
+      </div>
 
+      {/* capabilities (row 4) */}
+      <div className="px-5 pt-3.5">
           <div className="space-y-[7px]">
             {product.keyCapabilities.slice(0, isDark ? 4 : 5).map((cap, cIdx) => (
               <div key={cIdx} className="flex items-start gap-2">
@@ -137,9 +146,11 @@ export function ProductCard({ product, onOpenDetail, index }: ProductCardProps) 
               </div>
             ))}
           </div>
-        </div>
+      </div>
 
-        <div className={`mt-auto flex items-center justify-between gap-3 border-t pt-2.5 ${isDark ? 'border-white/10' : 'border-[#D9EAF5]'}`}>
+      {/* footer (row 5), sits on the same line in every card of a row */}
+      <div className="px-5 pb-4 pt-4">
+        <div className={`flex items-center justify-between gap-3 border-t pt-2.5 ${isDark ? 'border-white/10' : 'border-[#D9EAF5]'}`}>
           <div className="min-w-0 flex-1">
             <span className={`mb-0.5 block text-[9px] font-extrabold uppercase tracking-[0.08em] ${isDark ? 'text-[#43C8FA]' : 'text-[#008FE5]'}`}>Ideal for</span>
             <span className={`block truncate text-[10.5px] font-medium ${isDark ? 'text-slate-300' : 'text-[#315D8D]'}`}>{product.idealFor}</span>
