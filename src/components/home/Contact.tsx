@@ -22,6 +22,7 @@ const INQUIRY_OPTIONS: { id: InquiryType; label: string; icon: typeof FileText; 
 
 const EMAIL = 'info@shmtechnologies.com';
 const PHONE = '+91 8985756795';
+const WHATSAPP_NUMBER = '918985756795';
 const ADDRESS = 'R985+423, Vinayaka Swamy Temple Rd, Krishna Nagar, Srinivasa Nagar, Madhurawada, Visakhapatnam, AP 530048';
 
 const panelClass =
@@ -96,52 +97,36 @@ export function Contact() {
     }
   };
 
-  const onSubmit = async (data: ContactFormData) => {
+  /** WhatsApp link for the last submitted inquiry (shown as a fallback if the new tab was blocked). */
+  const [whatsAppUrl, setWhatsAppUrl] = useState('');
+
+  const onSubmit = (data: ContactFormData) => {
     setStatus('submitting');
     setErrorMessage('');
 
-    try {
-      const response = await fetch('/backend/api/v1/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify({ ...data, turnstileToken: 'bypass' })
-      });
+    const lines = [
+      '*New Inquiry via SHM Website*',
+      '',
+      `*Name:* ${data.name.trim()}`,
+      `*Email:* ${data.email.trim()}`,
+      data.phone?.trim() ? `*Phone:* ${data.phone.trim()}` : null,
+      `*Subject:* ${data.subject.trim()}`,
+      '',
+      '*Requirements:*',
+      data.message.trim(),
+    ].filter((line): line is string => line !== null);
 
-      let result;
-      const contentType = response.headers.get("content-type");
-      if (contentType && contentType.includes("application/json")) {
-        result = await response.json();
-      } else {
-        const rawText = await response.text();
-        throw new Error(rawText.substring(0, 100) || "Server returned a non-JSON response payload.");
-      }
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    setWhatsAppUrl(url);
 
-      if (response.ok && result.success) {
-        setStatus('success');
+    // Open straight from the submit so browsers treat it as a user action, not a pop-up.
+    // If a new tab is blocked, continue in the same tab instead.
+    const tab = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!tab) window.location.href = url;
 
-        // Professional WhatsApp redirect
-        const waMsg = `*New Inquiry via SHM Website*
-*Name:* ${data.name}
-*Email:* ${data.email}
-*Phone:* ${data.phone}
-*Subject:* ${data.subject}
-*Requirements:* ${data.message}`;
-        const waUrl = `https://api.whatsapp.com/send?phone=918985756795&text=${encodeURIComponent(waMsg)}`;
-        window.open(waUrl, '_blank');
-
-        reset();
-        setInquiryType('proposal');
-      } else {
-        setStatus('error');
-        setErrorMessage(result.message || 'Transmission failed. Please verify form details and retry.');
-      }
-    } catch (err: any) {
-      setStatus('error');
-      setErrorMessage(err.message || 'Network connection lost. Please verify form inputs and retry.');
-    }
+    setStatus('success');
+    reset();
+    setInquiryType('proposal');
   };
 
   const copyButton = (value: string, field: string, label: string, hover: string) => (
@@ -270,13 +255,24 @@ export function Contact() {
                     <div className="p-4 bg-emerald-500/10 rounded-full border border-emerald-500/20 text-emerald-600 mb-6 motion-safe:animate-bounce">
                       <CheckCircle size={40} />
                     </div>
-                    <h3 className="text-2xl font-extrabold text-navy mb-3">Message Sent Successfully</h3>
+                    <h3 className="text-2xl font-extrabold text-navy mb-3">Almost Done — Send It on WhatsApp</h3>
                     <p className="text-slate-600 font-medium max-w-sm leading-relaxed">
-                      Thank you. Your message has been received. Our solutions engineer will contact you within 24 hours.
+                      We've opened WhatsApp with your inquiry already typed out. Tap <strong className="text-navy">Send</strong> there and our team will reply within one business day.
                     </p>
-                    <Button variant="secondary" className="mt-8" onClick={() => setStatus('idle')}>
-                      Send Another Message
-                    </Button>
+                    <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
+                      <a
+                        href={whatsAppUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-md transition-colors duration-200 hover:bg-[#1EBE5A] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]/50 focus-visible:ring-offset-2"
+                      >
+                        <MessagesSquare size={16} aria-hidden="true" />
+                        Open WhatsApp Again
+                      </a>
+                      <Button variant="secondary" onClick={() => setStatus('idle')}>
+                        Send Another Message
+                      </Button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
@@ -392,7 +388,7 @@ export function Contact() {
                         className="w-full sm:w-auto sm:min-w-[220px]"
                         isLoading={status === 'submitting'}
                       >
-                        {status === 'submitting' ? 'Sending…' : 'Submit Inquiry'}
+                        {status === 'submitting' ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
                       </Button>
                       <ul className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs font-semibold text-slate-500">
                         <li className="flex items-center gap-1.5">
