@@ -1018,15 +1018,12 @@ export function Services() {
   const handleCategoryChange = useCallback((catId: string) => {
     setActiveCategoryId(catId);
     requestAnimationFrame(() => {
-      if (rightPanelRef.current) {
-        rightPanelRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-        const rect = rightPanelRef.current.getBoundingClientRect();
-        if (rect.top < 80 || rect.top > window.innerHeight * 0.4) {
-          window.scrollTo({
-            top: window.scrollY + rect.top - 96,
-            behavior: 'smooth',
-          });
-        }
+      const panel = rightPanelRef.current;
+      if (!panel) return;
+      // Services now flow with the page: if the reader has scrolled past the top of the list, take them back to it
+      const top = panel.getBoundingClientRect().top;
+      if (top < 80) {
+        window.scrollTo({ top: window.scrollY + top - 104, behavior: 'smooth' });
       }
     });
   }, []);
@@ -1074,7 +1071,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#f0f5fa] via-slate-50 to-[#f0f5fa] dark:from-[#040a14] dark:via-ink-800 dark:to-[#040a14] overflow-hidden border-t border-slate-200/60 dark:border-white/[0.06] transition-colors duration-300"
+      className="relative py-24 sm:py-28 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#f0f5fa] via-slate-50 to-[#f0f5fa] dark:from-[#040a14] dark:via-ink-800 dark:to-[#040a14] overflow-x-clip border-t border-slate-200/60 dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Lighting Layers with Atmospheric Depth */}
       <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
@@ -1174,164 +1171,155 @@ export function Services() {
             </div>
           </div>
         ) : <>
-        <div className="hidden lg:grid lg:grid-cols-12 gap-6 xl:gap-8 items-start">
+        <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-start">
 
-          {/* LEFT COLUMN: Compact Category Navigation (6 Domain Cards) */}
-          <div className="lg:col-span-5 flex flex-col space-y-2 p-3 pt-[88px] rounded-3xl bg-slate-50/60 dark:bg-ink-800/40 border border-slate-100 dark:border-white/[0.03]">
-            {SERVICE_CATEGORIES.map((cat) => {
-              const isSelected = activeCategoryId === cat.id;
+          {/* LEFT: domain navigation, pinned while the services scroll with the page */}
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 self-start">
+            <div className="flex items-center justify-between px-1 mb-3">
+              <span className="font-orbitron font-bold text-[11px] tracking-[0.14em] text-slate-500 dark:text-slate-400 uppercase">
+                Service Domains
+              </span>
+              <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
+                {SERVICE_CATEGORIES.length} domains · {serviceCount} services
+              </span>
+            </div>
+            <nav aria-label="Service domains" className="flex flex-col gap-2 p-2 rounded-3xl bg-white/60 dark:bg-ink-800/40 border border-slate-200/70 dark:border-white/[0.05] shadow-[0_8px_30px_-12px_rgba(0,20,60,0.10)]">
+              {SERVICE_CATEGORIES.map((cat) => {
+                const isSelected = activeCategoryId === cat.id;
 
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat.id)}
-                  aria-expanded={isSelected}
-                  aria-controls={`service-category-panel-${cat.id}`}
-                  className={`group relative text-left p-4 rounded-2xl transition-all duration-300 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
-                    isSelected
-                      ? 'bg-gradient-to-br from-white to-[#f8fbff] dark:from-[#0a1628] dark:to-[#0c1a30] border-brand/60 shadow-[0_8px_32px_-8px_rgba(0,168,232,0.2)] dark:shadow-[0_8px_32px_-8px_rgba(0,168,232,0.12)]'
-                      : 'bg-white/80 dark:bg-ink-700/50 border-slate-200/60 dark:border-white/[0.06] hover:border-brand/35 dark:hover:border-brand/20 hover:bg-white dark:hover:bg-[#0a1628]/60 hover:shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_4px_20px_-6px_rgba(0,168,232,0.08)]'
-                  }`}
-                >
-                  {isSelected && (
-                    <m.div
-                      layoutId="activeCategoryIndicator"
-                      className="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-brand to-brand-deep rounded-r-full"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    />
-                  )}
-
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => handleCategoryChange(cat.id)}
+                    aria-pressed={isSelected}
+                    aria-controls="service-category-panel"
+                    className={`group relative flex items-center gap-3 text-left px-3.5 py-3 rounded-2xl transition-colors duration-200 cursor-pointer border focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 ${
+                      isSelected
+                        ? 'bg-white dark:bg-[#0a1628] border-brand/50 shadow-[0_8px_24px_-10px_rgba(0,168,232,0.35)]'
+                        : 'bg-transparent border-transparent hover:bg-white dark:hover:bg-[#0a1628]/60 hover:border-slate-200 dark:hover:border-white/[0.06]'
+                    }`}
+                  >
+                    {isSelected && (
+                      <m.div
+                        layoutId="activeCategoryIndicator"
+                        className="absolute left-0 top-3 bottom-3 w-[3px] bg-gradient-to-b from-brand to-brand-deep rounded-r-full"
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                      />
+                    )}
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors duration-200 ${
                       isSelected
                         ? 'bg-gradient-to-br from-brand to-brand-deep text-white [&_svg]:text-white shadow-md shadow-brand/25'
-                        : 'bg-slate-100 dark:bg-slate-800/70 text-slate-400 dark:text-slate-500 group-hover:text-brand'
+                        : 'bg-slate-100 dark:bg-slate-800/70'
                     }`}>
                       {cat.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className={`font-montserrat font-extrabold text-[14px] transition-colors leading-snug truncate ${
-                          isSelected
-                            ? 'text-navy dark:text-white'
-                            : 'text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light'
-                        }`}>
-                          {cat.name}
-                        </h3>
-                        <span className={`shrink-0 font-orbitron text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider transition-all duration-300 ${
-                          isSelected
-                            ? 'bg-gradient-to-r from-navy to-[#0a3060] text-white dark:from-navy/90 dark:to-[#0a3060]/90 dark:text-sky-200'
-                            : 'bg-slate-50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500'
-                        }`}>
-                          {cat.serviceIds.length.toString().padStart(2, '0')}
+                      <span className="block font-montserrat font-extrabold text-[14px] leading-snug text-navy dark:text-white">
+                        {cat.name}
+                      </span>
+                      <span className="text-[12px] leading-snug text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">
+                        {cat.shortDesc}
+                      </span>
+                    </div>
+                    <span className={`shrink-0 min-w-[28px] text-center font-orbitron text-[11px] font-bold px-2 py-1 rounded-lg tabular-nums transition-colors duration-200 ${
+                      isSelected
+                        ? 'bg-navy text-white dark:bg-brand/20 dark:text-sky-200'
+                        : 'bg-slate-100 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400'
+                    }`}>
+                      {cat.serviceIds.length}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+
+          {/* RIGHT: services of the active domain, in normal page flow (nothing hidden behind an inner scroll) */}
+          <div ref={rightPanelRef} id="service-category-panel" className="lg:col-span-8 scroll-mt-28">
+            {/* Domain header */}
+            <div className="flex items-start gap-4 p-5 mb-6 rounded-2xl bg-white dark:bg-[#0a1628] border border-slate-200/70 dark:border-white/[0.05] shadow-[0_8px_30px_-14px_rgba(0,20,60,0.12)]">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand to-brand-deep text-white [&_svg]:text-white flex items-center justify-center shrink-0 shadow-[0_4px_16px_-4px_rgba(0,168,232,0.4)]">
+                {activeCategory.icon}
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 mb-1">
+                  <span className="font-orbitron text-[11px] font-bold text-brand tracking-wide">
+                    Domain {activeCategory.number}
+                  </span>
+                  <span className="h-3.5 w-px bg-slate-300/70 dark:bg-slate-700/70" aria-hidden="true" />
+                  <span className="text-[12px] font-semibold text-slate-500 dark:text-slate-400">
+                    {activeCategory.serviceIds.length} services
+                  </span>
+                </div>
+                <h3 className="font-montserrat font-extrabold text-[22px] text-navy dark:text-white leading-tight">
+                  {activeCategory.name}
+                </h3>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-slate-600 dark:text-slate-300/80 max-w-2xl">
+                  {activeCategory.shortDesc}
+                </p>
+              </div>
+            </div>
+
+            {/* Service cards */}
+            <AnimatePresence mode="popLayout" initial={false}>
+              <m.div
+                key={activeCategory.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
+                className="grid grid-cols-2 gap-5"
+              >
+                {activeCategory.serviceIds.map((sId) => {
+                  const service = SERVICES_MAP[sId];
+                  if (!service) return null;
+
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => setSelectedServiceId(service.id)}
+                      className="group relative flex flex-col h-full text-left rounded-2xl bg-white dark:bg-[#0b1729] border border-slate-200/70 dark:border-white/[0.06] hover:border-brand/40 dark:hover:border-brand/25 shadow-[0_4px_18px_-8px_rgba(0,20,60,0.10)] hover:shadow-[0_16px_40px_-14px_rgba(0,168,232,0.28)] transition-[border-color,box-shadow,transform] duration-300 cursor-pointer overflow-hidden motion-safe:hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
+                      aria-label={`View details for ${service.title}`}
+                    >
+                      {/* Visual */}
+                      <div className="relative aspect-[16/9] overflow-hidden bg-slate-100 dark:bg-slate-800/60">
+                        <ControlledServiceGif
+                          src={service.gif}
+                          alt={service.title}
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                        <span className="absolute top-3 left-3 font-orbitron text-[11px] font-bold text-white bg-gradient-to-r from-brand to-brand-deep px-2.5 py-1 rounded-lg shadow-md shadow-brand/30">
+                          {service.originalNumber}
                         </span>
                       </div>
-                      <p className={`text-[11px] leading-relaxed line-clamp-1 mt-0.5 transition-colors ${
-                        isSelected ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400 dark:text-slate-500'
-                      }`}>
-                        {cat.shortDesc}
-                      </p>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
 
-          {/* RIGHT COLUMN: Active Category Services Panel — 2-Column Card Grid with GIF Thumbnails */}
-          <div ref={rightPanelRef} className="lg:col-span-7 flex flex-col lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" style={{ scrollbarWidth: 'none' }}>
-            <div
-              id={`service-category-panel-${activeCategory.id}`}
-              className="relative overflow-hidden"
-            >
-              {/* Active Category Header Bar */}
-              <div className="flex items-center justify-between p-4 mb-5 rounded-2xl bg-gradient-to-r from-slate-50 to-white dark:from-[#0a1628] dark:to-[#0c1a30] border border-slate-100 dark:border-white/[0.05]">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand to-brand-deep text-white [&_svg]:text-white flex items-center justify-center shadow-[0_4px_16px_-4px_rgba(0,168,232,0.4)]">
-                    {activeCategory.icon}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2.5 mb-1">
-                      <span className="font-orbitron text-[11px] font-bold text-brand tracking-wide">
-                        Domain {activeCategory.number}
-                      </span>
-                      <div className="h-3.5 w-px bg-gradient-to-b from-transparent via-slate-300/50 to-transparent dark:via-slate-700/50" />
-                      <span className="text-[11px] font-mono text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                        {activeCategory.serviceIds.length} Available Services
-                      </span>
-                    </div>
-                    <h3 className="font-montserrat font-extrabold text-xl sm:text-[22px] text-navy dark:text-white leading-tight">
-                      {activeCategory.name}
-                    </h3>
-                  </div>
-                </div>
-                <div className="hidden xl:flex items-center gap-1.5 text-[10px] font-orbitron font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
-                  <Check size={12} className="text-emerald-500" />
-                  Active Domain
-                </div>
-              </div>
-
-              {/* 2-Column Service Card Grid */}
-              <AnimatePresence mode="popLayout" initial={false}>
-                <m.div
-                  key={activeCategory.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.14, ease: "easeOut" }}
-                  className="grid grid-cols-2 gap-4"
-                >
-                  {activeCategory.serviceIds.map((sId) => {
-                    const service = SERVICES_MAP[sId];
-                    if (!service) return null;
-
-                    return (
-                      <button
-                        key={service.id}
-                        type="button"
-                        onClick={() => setSelectedServiceId(service.id)}
-                        className="group relative text-left rounded-2xl bg-white dark:bg-[#0b1729] border border-slate-200/60 dark:border-white/[0.06] hover:border-brand/40 dark:hover:border-brand/25 shadow-sm hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.18)] dark:hover:shadow-[0_12px_36px_-10px_rgba(0,168,232,0.1)] transition-all duration-300 cursor-pointer overflow-hidden hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 flex flex-col"
-                        aria-label={`View details for ${service.title}`}
-                      >
-                        {/* GIF Thumbnail */}
-                        <div className="relative h-36 xl:h-40 overflow-hidden bg-slate-100 dark:bg-slate-800/60">
-                          <ControlledServiceGif
-                            src={service.gif}
-                            alt={service.title}
-                            className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                          <span className="absolute top-3 left-3 font-orbitron text-[10px] font-bold text-white bg-gradient-to-r from-brand to-brand-deep px-2.5 py-1 rounded-lg shadow-md shadow-brand/30">
-                            {service.originalNumber}
+                      {/* Content */}
+                      <div className="flex flex-1 flex-col p-5">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 w-8 h-8 rounded-lg bg-brand/[0.08] dark:bg-brand/15 text-brand flex items-center justify-center shrink-0">
+                            {service.icon}
                           </span>
-                          <div className="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-brand flex items-center justify-center opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
-                            <ArrowRight size={15} />
-                          </div>
+                          <h4 className="font-montserrat font-bold text-[16px] text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light transition-colors leading-snug line-clamp-2">
+                            {service.title}
+                          </h4>
                         </div>
-
-                        {/* Card Content */}
-                        <div className="flex-1 px-4 py-3.5 border-t border-slate-100 dark:border-white/[0.04]">
-                          <div className="flex items-center gap-2 mb-1.5">
-                            <span className="text-brand shrink-0">
-                              {service.icon}
-                            </span>
-                            <h4 className="font-montserrat font-bold text-[13px] text-navy dark:text-white group-hover:text-brand dark:group-hover:text-brand-light transition-colors leading-snug truncate">
-                              {service.title}
-                            </h4>
-                          </div>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400/70 leading-relaxed line-clamp-2 pl-7">
-                            {service.desc}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </m.div>
-              </AnimatePresence>
-            </div>
+                        <p className="mt-3 text-[13.5px] text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+                          {service.desc}
+                        </p>
+                        <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-brand">
+                          View details
+                          <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </m.div>
+            </AnimatePresence>
           </div>
-
         </div>
 
         {/* ========================================================================= */}

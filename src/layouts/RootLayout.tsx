@@ -54,7 +54,7 @@ export function RootLayout() {
   }, [isLoading]);
 
   return (
-    <div className="relative min-h-screen bg-slate-50 text-navy flex flex-col overflow-x-hidden">
+    <div className="relative min-h-screen bg-slate-50 text-navy flex flex-col overflow-x-clip">
       {/* Page content mounts immediately so it loads in parallel with the intro;
           the loader is just an overlay on top that fades out (first visit per session only). */}
       <div className="flex flex-col min-h-screen w-full relative z-10">
