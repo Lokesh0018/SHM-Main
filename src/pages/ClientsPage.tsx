@@ -506,15 +506,12 @@ export function ClientsPage() {
                     )}
                   </div>
 
-                  {/* Bottom Footer: Client Name & Verified Tag */}
+                  {/* Bottom Footer: Client Name */}
                   <div className="mt-3 pt-2.5 border-t border-slate-200/50 dark:border-white/10 flex items-center justify-between gap-2">
                     <h3 className={`font-bold text-xs sm:text-[12.5px] leading-tight truncate ${isNavy ? 'text-white' : 'text-navy dark:text-white'
                       }`}>
                       {client.name}
                     </h3>
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono shrink-0">
-                      SST Network
-                    </span>
                   </div>
                 </m.div>
               );
@@ -601,18 +598,12 @@ export function ClientsPage() {
               </p>
 
               {/* Information Footprint Strip */}
-              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs mb-6">
+              <div className="grid grid-cols-1 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 text-xs mb-6">
                 <div>
                   <span className="text-slate-400 dark:text-slate-500 block text-[10.5px] uppercase font-mono font-bold">
                     DOMAIN
                   </span>
                   <span className="font-bold text-slate-700 dark:text-slate-200">{selectedClient.category}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 dark:text-slate-500 block text-[10.5px] uppercase font-mono font-bold">
-                    NETWORK
-                  </span>
-                  <span className="font-bold text-slate-700 dark:text-slate-200">{selectedClient.source || 'SST Network'}</span>
                 </div>
               </div>
 
