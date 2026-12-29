@@ -25,6 +25,22 @@
     </FilesMatch>
 </IfModule>
 
+# 2b. Security headers ("always" so they're also sent on redirects and 404 pages)
+<IfModule mod_headers.c>
+    # Clickjacking: no other site may show these pages inside a frame
+    Header always set X-Frame-Options "DENY"
+    # Keeps Hostinger's upgrade-insecure-requests and adds frame-ancestors (the modern clickjacking control)
+    Header always set Content-Security-Policy "upgrade-insecure-requests; frame-ancestors 'none'"
+    # HTTPS only for a year, on every subdomain too (all of them already serve HTTPS)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    # Browsers must not guess file types (stops a file being run as a script it isn't)
+    Header always set X-Content-Type-Options "nosniff"
+    # Other sites only see the domain a visitor came from, not the full page address
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # The site uses none of these, so no page (or anything embedded in it) can ask for them
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
+
 # 3. HTML5 History API Routing (React Router Fallback)
 <IfModule mod_rewrite.c>
     RewriteEngine On
