@@ -30,6 +30,10 @@
     RewriteEngine On
     RewriteBase /
 
+    # One address for the whole site: www.shmtechnologies.com -> shmtechnologies.com (permanent redirect)
+    RewriteCond %{HTTP_HOST} ^www\.shmtechnologies\.com$ [NC]
+    RewriteRule ^(.*)$ https://shmtechnologies.com/$1 [R=301,L]
+
     # Pass all /backend/* requests directly to backend - do NOT rewrite them
     RewriteRule ^backend/ - [L]
 
@@ -38,9 +42,8 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
     RewriteRule ^(.+?)/?$ /_pages/$1.html [L]
-
-    # If the target file or directory is not physical on disk, route to index.html
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /index.html [L]
 </IfModule>
+
+# Any other URL doesn't exist: answer with a real 404 status (and a noindex page) instead of a copy
+# of the homepage, so search engines don't index made-up or old URLs.
+ErrorDocument 404 /404.html

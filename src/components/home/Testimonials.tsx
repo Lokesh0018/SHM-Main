@@ -154,7 +154,7 @@ export function Testimonials() {
                   <div className="flex items-center gap-3.5 pt-4 border-t border-slate-100">
                     <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center text-xl shadow-sm shrink-0">
                       {rev.avatar && (rev.avatar.startsWith('http') || rev.avatar.includes('/')) ? (
-                        <img src={rev.avatar} alt={rev.author} className="w-full h-full object-cover" />
+                        <img src={rev.avatar} alt={rev.author} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                       ) : (
                         rev.avatar || "💼"
                       )}

@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-// Self-hosted variable fonts (one file per family covers every weight; served from our own origin)
-import '@fontsource-variable/inter/wght.css'
-import '@fontsource-variable/space-grotesk/wght.css'
+// Self-hosted variable fonts, Latin only (see fonts.css)
+import './fonts.css'
 import './index.css'
 import App from './App.tsx'
+import { router } from './router/AppRouter'
 
 // Disable automatic browser scroll restoration on refresh so page always starts at top
 if (typeof window !== 'undefined') {
@@ -19,8 +19,26 @@ if (typeof window !== 'undefined' && window.location.pathname === '/') {
   void import('./pages/Home');
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const rootEl = document.getElementById('root')!;
+
+const render = () => {
+  rootEl.removeAttribute('data-prerendered');
+  createRoot(rootEl).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+};
+
+// Pages are pre-rendered to HTML at build time (scripts/prerender.mjs). Wait until the router has
+// loaded the current page's code, so React swaps in the same page instead of flashing a loader.
+if (rootEl.hasAttribute('data-prerendered') && !router.state.initialized) {
+  const unsubscribe = router.subscribe((state) => {
+    if (state.initialized) {
+      unsubscribe();
+      render();
+    }
+  });
+} else {
+  render();
+}

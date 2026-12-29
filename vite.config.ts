@@ -77,8 +77,13 @@ function routeHtml(): Plugin {
       const productSeo: Record<string, { title: string; description: string }> = JSON.parse(
         fs.readFileSync(path.resolve(__dirname, 'src/data/productSeo.json'), 'utf8')
       );
-      const pages: { route: string; title: string; description: string; product?: string }[] = [
-        ...readRouteMeta(),
+      const routeMeta = readRouteMeta();
+      const pages: { route: string; title: string; description: string; product?: string; canonical?: string }[] = [
+        ...routeMeta,
+        // Old alias URLs still work; their canonical points at the main page so Google keeps one copy
+        ...routeMeta
+          .filter((p) => p.route === '/clients' || p.route === '/gallery')
+          .map((p) => ({ ...p, route: `/our-${p.route.slice(1)}`, canonical: p.route })),
         ...readProducts().map((p) => ({
           route: `/products/${p.slug}`,
           title: productSeo[p.slug]?.title ?? `${p.name} | SHM Technologies`,
@@ -87,7 +92,7 @@ function routeHtml(): Plugin {
         })),
       ];
       for (const page of pages) {
-        const url = `${SITE_URL}${page.route}`;
+        const url = `${SITE_URL}${page.canonical ?? page.route}`;
         const title = escapeAttr(page.title);
         const desc = escapeAttr(page.description);
         let html = template
@@ -120,6 +125,13 @@ function routeHtml(): Plugin {
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, html);
       }
+
+      // 404 page for URLs that don't exist (.htaccess ErrorDocument): same app, told not to be indexed
+      const notFound = template
+        .replace(/<title>[^<]*<\/title>/, '<title>Page not found | SHM Technologies</title>')
+        .replace(/<link rel="canonical" href="[^"]*"\s*\/?>\s*/, '')
+        .replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>');
+      fs.writeFileSync(path.join(outDir, '404.html'), notFound);
     },
   };
 }

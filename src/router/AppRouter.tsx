@@ -1,81 +1,49 @@
-import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { RootLayout } from '../layouts/RootLayout';
-import { lazy } from 'react';
 import { ErrorPage } from '../pages/ErrorPage';
 
-// All pages are lazy so each one only ships its own code.
-// (Home is prefetched early from main.tsx when the visitor lands on "/".)
-const Home = lazy(() => import('../pages/Home').then(m => ({ default: m.Home })));
-const AboutPage = lazy(() => import('../pages/AboutPage').then(m => ({ default: m.AboutPage })));
-const ServicesPage = lazy(() => import('../pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
-const ProductsPage = lazy(() => import('../pages/ProductsPage').then(m => ({ default: m.ProductsPage })));
-const ProductDetailPage = lazy(() => import('../pages/ProductDetailPage').then(m => ({ default: m.ProductDetailPage })));
-const ClientsPage = lazy(() => import('../pages/ClientsPage').then(m => ({ default: m.ClientsPage })));
-const GalleryPage = lazy(() => import('../pages/GalleryPage').then(m => ({ default: m.GalleryPage })));
-const InternshipsPage = lazy(() => import('../pages/InternshipsPage').then(m => ({ default: m.InternshipsPage })));
-const ContactPage = lazy(() => import('../pages/ContactPage').then(m => ({ default: m.ContactPage })));
+// Every page is loaded on demand (route-level `lazy`), so each one only ships its own code.
+// The router loads a page's code before showing it, so the current page stays on screen meanwhile,
+// and on first load main.tsx waits for it so the pre-rendered HTML is swapped for the same page.
+// Route chunks are also prefetched on navbar hover/focus (see Navbar.tsx).
+const page = <T extends Record<string, unknown>>(load: () => Promise<T>, name: keyof T) => async () => ({
+  Component: (await load())[name] as React.ComponentType,
+});
 
-// Route chunks are prefetched on navbar hover/focus (see Navbar.tsx) instead of eagerly on idle.
+const home = page(() => import('../pages/Home'), 'Home');
+const about = page(() => import('../pages/AboutPage'), 'AboutPage');
+const services = page(() => import('../pages/ServicesPage'), 'ServicesPage');
+const products = page(() => import('../pages/ProductsPage'), 'ProductsPage');
+const productDetail = page(() => import('../pages/ProductDetailPage'), 'ProductDetailPage');
+const clients = page(() => import('../pages/ClientsPage'), 'ClientsPage');
+const gallery = page(() => import('../pages/GalleryPage'), 'GalleryPage');
+const internships = page(() => import('../pages/InternshipsPage'), 'InternshipsPage');
+const contact = page(() => import('../pages/ContactPage'), 'ContactPage');
 
-const router = createBrowserRouter([
+const notFound = () => {
+  throw new Response('Not Found', { status: 404, statusText: 'Not Found' });
+};
+
+export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
     errorElement: <ErrorPage />,
     children: [
-      {
-        index: true,
-        element: <Home />,
-      },
-      {
-        path: 'about',
-        element: <AboutPage />,
-      },
-      {
-        path: 'services',
-        element: <ServicesPage />,
-      },
-      {
-        path: 'products',
-        element: <ProductsPage />,
-      },
-      {
-        path: 'products/:productId',
-        element: <ProductDetailPage />,
-      },
-      {
-        path: 'clients',
-        element: <ClientsPage />,
-      },
-      {
-        path: 'our-clients',
-        element: <ClientsPage />,
-      },
-      {
-        path: 'gallery',
-        element: <GalleryPage />,
-      },
-      {
-        path: 'our-gallery',
-        element: <GalleryPage />,
-      },
-      {
-        path: 'internships',
-        element: <InternshipsPage />,
-      },
-      {
-        path: 'contact',
-        element: <ContactPage />,
-      },
-      {
-        path: '*',
-        element: <Navigate to="/" replace />,
-      },
+      { index: true, lazy: home },
+      { path: 'about', lazy: about },
+      { path: 'services', lazy: services },
+      { path: 'products', lazy: products },
+      { path: 'products/:productId', lazy: productDetail },
+      { path: 'clients', lazy: clients },
+      { path: 'our-clients', lazy: clients },
+      { path: 'gallery', lazy: gallery },
+      { path: 'our-gallery', lazy: gallery },
+      { path: 'internships', lazy: internships },
+      { path: 'contact', lazy: contact },
+      // Unknown URLs show the 404 page (the server also answers them with a 404 status)
+      { path: '*', loader: notFound },
     ],
-  },
-  {
-    path: '*',
-    element: <Navigate to="/" replace />,
   },
 ]);
 
